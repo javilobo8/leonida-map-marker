@@ -3,6 +3,7 @@ import { useMap } from 'react-map-gl/maplibre';
 import { CopyIcon } from './icons';
 import { formatCoords, type LngLatLike } from './format';
 import { copyCoords } from '../annotations/actions';
+import { useT } from '../i18n';
 
 interface Readout {
   cursor: LngLatLike | null;
@@ -17,6 +18,7 @@ interface Readout {
  */
 function StatusBarImpl() {
   const { main } = useMap();
+  const t = useT();
   const [readout, setReadout] = useState<Readout | null>(null);
 
   useEffect(() => {
@@ -61,14 +63,14 @@ function StatusBarImpl() {
         type="button"
         className="status__coords"
         onClick={() => copyCoords(coords.lng, coords.lat)}
-        title={readout.cursor ? 'Copiar coordenadas del cursor' : 'Copiar coordenadas del centro'}
+        title={readout.cursor ? t('status.copyCursor') : t('status.copyCenter')}
       >
         <span className="status__value">{formatCoords(coords)}</span>
         <CopyIcon width={15} height={15} />
       </button>
       <span className="status__sep" aria-hidden="true" />
-      <span className="status__zoom" title="Nivel de zoom">
-        Zoom <span className="status__value">{readout.zoom.toFixed(1)}</span>
+      <span className="status__zoom" title={t('status.zoomLevel')}>
+        {t('status.zoom')} <span className="status__value">{readout.zoom.toFixed(1)}</span>
       </span>
     </div>
   );

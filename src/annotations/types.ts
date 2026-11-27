@@ -1,20 +1,23 @@
 export type CategoryId = 'interes' | 'mision' | 'coleccionable' | 'tienda' | 'vehiculo' | 'otro';
 
 export interface Category {
+  /** Stored in annotations: never rename. The visible label is translated. */
   id: CategoryId;
-  label: string;
   /** Pin fill. Chosen to stay legible on ocean, land and city, day and night. */
   color: string;
 }
 
 export const CATEGORIES: readonly Category[] = [
-  { id: 'interes', label: 'Interés', color: '#ff5c8a' },
-  { id: 'mision', label: 'Misión', color: '#ffb020' },
-  { id: 'coleccionable', label: 'Coleccionable', color: '#a47bff' },
-  { id: 'tienda', label: 'Tienda', color: '#2fd08a' },
-  { id: 'vehiculo', label: 'Vehículo', color: '#ff7a3d' },
-  { id: 'otro', label: 'Otro', color: '#e8eef3' },
+  { id: 'interes', color: '#ff5c8a' },
+  { id: 'mision', color: '#ffb020' },
+  { id: 'coleccionable', color: '#a47bff' },
+  { id: 'tienda', color: '#2fd08a' },
+  { id: 'vehiculo', color: '#ff7a3d' },
+  { id: 'otro', color: '#e8eef3' },
 ];
+
+/** Translation key of a category's visible name. */
+export const categoryKey = (id: CategoryId) => `category.${id}` as const;
 
 export const CATEGORY_BY_ID: Record<CategoryId, Category> = Object.fromEntries(
   CATEGORIES.map((c) => [c.id, c]),

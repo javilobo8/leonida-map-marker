@@ -13,7 +13,8 @@ export type MapLayerId = 'day' | 'night';
 
 export interface MapLayerConfig {
   id: MapLayerId;
-  label: string;
+  /** Translation key of the visible name. */
+  labelKey: 'layer.day' | 'layer.night';
   /** Folder under TILE_BASE_URL. Tile pattern is {z}/{y}/{x} (y before x). */
   path: string;
   /** Ocean colour, shown outside the tiled area so the edges blend in. */
@@ -25,14 +26,14 @@ export interface MapLayerConfig {
 export const MAP_LAYERS: Record<MapLayerId, MapLayerConfig> = {
   day: {
     id: 'day',
-    label: 'Día',
+    labelKey: 'layer.day',
     path: 'day-v2',
     background: '#2f90b0',
     thumbnail: { z: 11, x: 1020, y: 1021 },
   },
   night: {
     id: 'night',
-    label: 'Noche',
+    labelKey: 'layer.night',
     path: 'night-v3',
     background: '#272963',
     thumbnail: { z: 11, x: 1020, y: 1021 },

@@ -14,6 +14,7 @@ import {
 } from '../annotations/actions';
 import { MAX_ZOOM } from '../map/config';
 import { prefersReducedMotion } from '../map/camera';
+import { useT } from '../i18n';
 
 interface Item {
   label: string;
@@ -23,6 +24,7 @@ interface Item {
 }
 
 function ContextMenuImpl() {
+  const t = useT();
   const menu = useUi((s) => s.menu);
   const closeMenu = useUi((s) => s.closeMenu);
   const annotation = useAnnotation(menu?.annotationId ?? null);
@@ -82,31 +84,31 @@ function ContextMenuImpl() {
   const items: Item[] = annotation
     ? [
         {
-          label: annotation.completed ? 'Marcar como pendiente' : 'Marcar como completada',
+          label: annotation.completed ? t('menu.markPending') : t('menu.markDone'),
           icon: <CheckIcon width={17} height={17} />,
           run: () => toggleCompleted(annotation.id),
         },
-        { label: 'Ver detalles', icon: <CrosshairIcon width={17} height={17} />, run: () => focusAnnotation(annotation.id, { fly: false }) },
-        { label: 'Editar', icon: <EditIcon width={17} height={17} />, run: () => editAnnotation(annotation.id) },
+        { label: t('menu.details'), icon: <CrosshairIcon width={17} height={17} />, run: () => focusAnnotation(annotation.id, { fly: false }) },
+        { label: t('menu.edit'), icon: <EditIcon width={17} height={17} />, run: () => editAnnotation(annotation.id) },
         {
-          label: 'Copiar coordenadas',
+          label: t('menu.copyCoords'),
           icon: <CopyIcon width={17} height={17} />,
           run: () => copyCoords(annotation.lng, annotation.lat),
         },
-        { label: 'Eliminar', icon: <TrashIcon width={17} height={17} />, run: () => deleteAnnotation(annotation.id), danger: true },
+        { label: t('menu.delete'), icon: <TrashIcon width={17} height={17} />, run: () => deleteAnnotation(annotation.id), danger: true },
       ]
     : [
         ...(editing
-          ? [{ label: 'Mover la anotación aquí', icon: <PinPlusIcon width={17} height={17} />, run: () => useUi.getState().moveDraft(lng, lat) }]
-          : [{ label: 'Añadir anotación aquí', icon: <PinPlusIcon width={17} height={17} />, run: () => createDraftAt(lng, lat) }]),
-        { label: 'Copiar coordenadas', icon: <CopyIcon width={17} height={17} />, run: () => copyCoords(lng, lat) },
+          ? [{ label: t('menu.moveHere'), icon: <PinPlusIcon width={17} height={17} />, run: () => useUi.getState().moveDraft(lng, lat) }]
+          : [{ label: t('menu.addHere'), icon: <PinPlusIcon width={17} height={17} />, run: () => createDraftAt(lng, lat) }]),
+        { label: t('menu.copyCoords'), icon: <CopyIcon width={17} height={17} />, run: () => copyCoords(lng, lat) },
         {
-          label: 'Centrar aquí',
+          label: t('menu.centerHere'),
           icon: <CrosshairIcon width={17} height={17} />,
           run: () => map?.easeTo({ center: [lng, lat], duration: prefersReducedMotion() ? 0 : 450 }),
         },
         {
-          label: 'Acercar aquí',
+          label: t('menu.zoomHere'),
           icon: <ZoomHereIcon width={17} height={17} />,
           run: () =>
             map?.easeTo({
@@ -122,7 +124,7 @@ function ContextMenuImpl() {
       ref={ref}
       className="ctx glass"
       role="menu"
-      aria-label={annotation ? annotation.title : 'Opciones del mapa'}
+      aria-label={annotation ? annotation.title : t('menu.mapOptions')}
       style={{ left: pos?.left ?? menu.x, top: pos?.top ?? menu.y, visibility: pos ? 'visible' : 'hidden' }}
     >
       <div className="ctx__head">{annotation ? annotation.title : formatCoords(menu)}</div>

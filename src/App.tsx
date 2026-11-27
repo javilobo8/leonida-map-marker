@@ -12,8 +12,11 @@ import { ContextMenu } from './components/ContextMenu';
 import { Toast } from './components/Toast';
 import { PlacingBanner } from './components/PlacingBanner';
 import { CollapseIcon, ExpandIcon } from './components/icons';
+import { GitHubLink } from './components/GitHubLink';
+import { t as translate, useT } from './i18n';
 
 const FullscreenButton = memo(function FullscreenButton() {
+  const t = useT();
   const [isFullscreen, setIsFullscreen] = useState(false);
 
   useEffect(() => {
@@ -27,11 +30,11 @@ const FullscreenButton = memo(function FullscreenButton() {
       if (document.fullscreenElement) await document.exitFullscreen();
       else await document.documentElement.requestFullscreen();
     } catch {
-      useUi.getState().showToast('El navegador no permite pantalla completa aquí.');
+      useUi.getState().showToast(translate('fullscreen.denied'));
     }
   };
 
-  const label = isFullscreen ? 'Salir de pantalla completa' : 'Pantalla completa';
+  const label = isFullscreen ? t('fullscreen.exit') : t('fullscreen.enter');
   return (
     <button type="button" className="icon-btn glass fullscreen" onClick={toggle} title={label}>
       {isFullscreen ? <CollapseIcon /> : <ExpandIcon />}
@@ -41,6 +44,7 @@ const FullscreenButton = memo(function FullscreenButton() {
 });
 
 function Shell() {
+  const t = useT();
   const panelOpen = useUi((s) => s.panelOpen);
   const ocean = useUi((s) => MAP_LAYERS[s.layer].background);
   useShortcuts();
@@ -58,10 +62,13 @@ function Shell() {
       <MapControls />
       <StatusBar />
       <p className="attribution">
-        Imagen del mapa: Rockstar Games, vía{' '}
-        <a href="https://mapgenie.io/grand-theft-auto-6/maps/leonida" target="_blank" rel="noreferrer">
-          MapGenie
-        </a>
+        <span>
+          {t('attribution.imagery')}{' '}
+          <a href="https://mapgenie.io/grand-theft-auto-6/maps/leonida" target="_blank" rel="noopener noreferrer">
+            MapGenie
+          </a>
+        </span>
+        <GitHubLink />
       </p>
       <ContextMenu />
       <Toast />

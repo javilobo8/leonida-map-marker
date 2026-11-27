@@ -2,12 +2,14 @@ import { memo, useEffect, useId, useRef, useState } from 'react';
 import { useShallow } from 'zustand/react/shallow';
 import { useUi } from '../../state/ui';
 import { useAnnotations } from '../../annotations/store';
-import { CATEGORIES, DESCRIPTION_MAX, TITLE_MAX } from '../../annotations/types';
+import { CATEGORIES, DESCRIPTION_MAX, TITLE_MAX, categoryKey } from '../../annotations/types';
 import { cancelDraft, deleteAnnotation, saveDraft } from '../../annotations/actions';
 import { CheckIcon, TrashIcon } from '../icons';
 import { formatCoords } from '../format';
+import { useT } from '../../i18n';
 
 function EditorViewImpl() {
+  const t = useT();
   const draft = useUi(
     useShallow((s) => (s.draft ? { id: s.draft.id, category: s.draft.category } : { id: null, category: null })),
   );
@@ -66,13 +68,13 @@ function EditorViewImpl() {
       }}
     >
       <div className="view-bar">
-        <h2 className="view-bar__title">{draft.id ? 'Editar anotación' : 'Nueva anotación'}</h2>
+        <h2 className="view-bar__title">{draft.id ? t('editor.edit') : t('editor.new')}</h2>
       </div>
 
       <div className="editor">
         <div className="field">
           <label className="field__label" htmlFor={ids.title}>
-            Título
+            {t('editor.title')}
           </label>
           <input
             ref={titleRef}
@@ -80,7 +82,7 @@ function EditorViewImpl() {
             className={touched && titleMissing ? 'input is-invalid' : 'input'}
             value={title}
             maxLength={TITLE_MAX}
-            placeholder="Ej.: Tienda de armas del puerto"
+            placeholder={t('editor.titlePlaceholder')}
             onChange={(e) => setTitle(e.target.value)}
             aria-invalid={touched && titleMissing}
             aria-describedby={touched && titleMissing ? ids.error : undefined}
@@ -88,14 +90,14 @@ function EditorViewImpl() {
           />
           {touched && titleMissing && (
             <p id={ids.error} className="field__error">
-              Escribe un título para guardar la anotación.
+              {t('editor.titleRequired')}
             </p>
           )}
         </div>
 
         <div className="field">
           <label className="field__label" htmlFor={ids.desc}>
-            Descripción <span className="field__optional">opcional</span>
+            {t('editor.description')} <span className="field__optional">{t('editor.optional')}</span>
           </label>
           <textarea
             ref={descRef}
@@ -104,13 +106,13 @@ function EditorViewImpl() {
             value={description}
             maxLength={DESCRIPTION_MAX}
             rows={3}
-            placeholder="Qué hay aquí, cómo llegar, qué falta por hacer…"
+            placeholder={t('editor.descriptionPlaceholder')}
             onChange={(e) => setDescription(e.target.value)}
           />
         </div>
 
         <fieldset className="field">
-          <legend className="field__label">Categoría</legend>
+          <legend className="field__label">{t('editor.category')}</legend>
           <div className="cat-picker">
             {CATEGORIES.map((c) => (
               <label key={c.id} className="cat-option" style={{ ['--chip-color' as string]: c.color }}>
@@ -122,7 +124,7 @@ function EditorViewImpl() {
                   onChange={() => setCategory(c.id)}
                 />
                 <span className="cat-dot" style={{ background: c.color }} aria-hidden="true" />
-                {c.label}
+                {t(categoryKey(c.id))}
               </label>
             ))}
           </div>
@@ -133,32 +135,32 @@ function EditorViewImpl() {
           <span className="check-field__box" aria-hidden="true">
             <CheckIcon width={13} height={13} strokeWidth={3} />
           </span>
-          Completada
+          {t('editor.completed')}
         </label>
 
         <div className="position-hint">
           <span className="position-hint__coords">{formatCoords(position)}</span>
-          <span>Arrastra el pin o haz clic en el mapa para moverla.</span>
+          <span>{t('editor.moveHint')}</span>
         </div>
       </div>
 
       <div className="view-actions">
         <button type="submit" className="btn btn--primary">
-          Guardar
+          {t('editor.save')}
           <kbd className="btn__kbd">Ctrl ↵</kbd>
         </button>
         <button type="button" className="btn btn--ghost" onClick={cancelDraft}>
-          Cancelar
+          {t('editor.cancel')}
         </button>
         {draft.id && (
           <button
             type="button"
             className="btn btn--danger btn--icon"
             onClick={() => draft.id && deleteAnnotation(draft.id)}
-            title="Eliminar anotación"
+            title={t('detail.delete')}
           >
             <TrashIcon width={16} height={16} />
-            <span className="sr-only">Eliminar</span>
+            <span className="sr-only">{t('detail.delete')}</span>
           </button>
         )}
       </div>

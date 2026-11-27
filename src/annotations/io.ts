@@ -2,7 +2,7 @@ import { parseDocument } from './schema';
 import { useAnnotations } from './store';
 import { useUi } from '../state/ui';
 import type { AnnotationsDocument } from './types';
-import { plural } from '../components/format';
+import { t } from '../i18n';
 
 export function exportAnnotations() {
   const { annotations, updatedAt } = useAnnotations.getState();
@@ -11,12 +11,12 @@ export function exportAnnotations() {
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;
-  a.download = `leonida-anotaciones-${new Date().toISOString().slice(0, 10)}.json`;
+  a.download = `${t('export.filename')}-${new Date().toISOString().slice(0, 10)}.json`;
   document.body.append(a);
   a.click();
   a.remove();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
-  useUi.getState().showToast(`${plural(annotations.length, 'anotación exportada', 'anotaciones exportadas')}`);
+  useUi.getState().showToast(t('toast.exported', { n: annotations.length }));
 }
 
 export async function importAnnotations(file: File) {
@@ -25,14 +25,12 @@ export async function importAnnotations(file: File) {
     const doc = parseDocument(JSON.parse(await file.text()));
     if (!doc) throw new Error('format');
     if (doc.annotations.length === 0) {
-      ui.showToast('El archivo no contiene anotaciones válidas.');
+      ui.showToast(t('toast.importEmpty'));
       return;
     }
     const { added, updated } = useAnnotations.getState().importMany(doc.annotations);
-    ui.showToast(
-      `Importadas: ${plural(added, 'nueva', 'nuevas')}${updated ? `, ${plural(updated, 'actualizada', 'actualizadas')}` : ''}`,
-    );
+    ui.showToast(t('toast.imported', { added, updated }));
   } catch {
-    ui.showToast('No se pudo leer el archivo. Debe ser un JSON exportado desde este mapa.');
+    ui.showToast(t('toast.importFailed'));
   }
 }

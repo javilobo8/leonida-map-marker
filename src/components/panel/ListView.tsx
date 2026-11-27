@@ -2,38 +2,47 @@ import { memo, useDeferredValue, useEffect, useRef } from 'react';
 import { useVirtualizer } from '@tanstack/react-virtual';
 import { useUi, type SortOrder, type StatusFilter } from '../../state/ui';
 import { hasActiveFilters, useCounts, useFilters, useVisibleAnnotations } from '../../annotations/query';
-import { CATEGORIES } from '../../annotations/types';
+import { CATEGORIES, categoryKey } from '../../annotations/types';
+import { formatNumber, useLocale, useT } from '../../i18n';
 import { CloseIcon, SearchIcon, SortIcon } from '../icons';
 import { AnnotationRow } from './AnnotationRow';
-import { plural } from '../format';
 
-const STATUS_OPTIONS: { id: StatusFilter; label: string }[] = [
-  { id: 'all', label: 'Todas' },
-  { id: 'pending', label: 'Pendientes' },
-  { id: 'completed', label: 'Completadas' },
-];
+const STATUS_OPTIONS = [
+  { id: 'all', labelKey: 'list.all' },
+  { id: 'pending', labelKey: 'list.pending' },
+  { id: 'completed', labelKey: 'list.done' },
+] as const satisfies readonly { id: StatusFilter; labelKey: string }[];
 
-const SORT_OPTIONS: { id: SortOrder; label: string }[] = [
-  { id: 'recent', label: 'Más recientes' },
-  { id: 'pending', label: 'Pendientes primero' },
-  { id: 'title', label: 'Por nombre' },
-];
+const SORT_OPTIONS = [
+  { id: 'recent', labelKey: 'list.sortRecent' },
+  { id: 'pending', labelKey: 'list.sortPending' },
+  { id: 'title', labelKey: 'list.sortTitle' },
+] as const satisfies readonly { id: SortOrder; labelKey: string }[];
 
 function Progress() {
+  const t = useT();
+  const locale = useLocale();
   const { total, completed } = useCounts();
-  const pct = total === 0 ? 0 : Math.round((completed / total) * 100);
   if (total === 0) return null;
+  const pct = Math.round((completed / total) * 100);
   return (
     <div className="progress">
       <div className="progress__text">
         <span className="progress__count">
-          {completed.toLocaleString('es')}
-          <span className="progress__of"> de {total.toLocaleString('es')}</span>
+          {formatNumber(completed, locale)}
+          <span className="progress__of"> {t('list.of', { total: formatNumber(total, locale) })}</span>
         </span>
-        <span className="progress__label">completadas</span>
+        <span className="progress__label">{t('list.completed')}</span>
         <span className="progress__pct">{pct}%</span>
       </div>
-      <div className="progress__bar" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={pct} aria-label="Progreso">
+      <div
+        className="progress__bar"
+        role="progressbar"
+        aria-valuemin={0}
+        aria-valuemax={100}
+        aria-valuenow={pct}
+        aria-label={t('list.progress')}
+      >
         <div className="progress__fill" style={{ transform: `scaleX(${pct / 100})` }} />
       </div>
     </div>
@@ -41,6 +50,7 @@ function Progress() {
 }
 
 function SearchField() {
+  const t = useT();
   const search = useUi((s) => s.search);
   const setSearch = useUi((s) => s.setSearch);
   const focusTick = useUi((s) => s.focusSearchTick);
@@ -53,12 +63,12 @@ function SearchField() {
   return (
     <label className="search">
       <SearchIcon width={17} height={17} className="search__icon" />
-      <span className="sr-only">Buscar anotaciones</span>
+      <span className="sr-only">{t('list.search')}</span>
       <input
         ref={ref}
         type="search"
         className="search__input"
-        placeholder="Buscar por título o descripción"
+        placeholder={t('list.searchPlaceholder')}
         value={search}
         onChange={(e) => setSearch(e.target.value)}
         onKeyDown={(e) => {
@@ -70,7 +80,7 @@ function SearchField() {
         spellCheck={false}
       />
       {search ? (
-        <button type="button" className="search__clear" onClick={() => setSearch('')} title="Borrar búsqueda">
+        <button type="button" className="search__clear" onClick={() => setSearch('')} title={t('list.clearSearch')}>
           <CloseIcon width={15} height={15} />
         </button>
       ) : (
@@ -81,6 +91,8 @@ function SearchField() {
 }
 
 function Filters() {
+  const t = useT();
+  const locale = useLocale();
   const statusFilter = useUi((s) => s.statusFilter);
   const setStatusFilter = useUi((s) => s.setStatusFilter);
   const categoryFilter = useUi((s) => s.categoryFilter);
@@ -90,7 +102,7 @@ function Filters() {
 
   return (
     <>
-      <div className="segmented" role="radiogroup" aria-label="Estado">
+      <div className="segmented" role="radiogroup" aria-label={t('list.statusGroup')}>
         {STATUS_OPTIONS.map((o) => (
           <button
             key={o.id}
@@ -100,12 +112,12 @@ function Filters() {
             className={statusFilter === o.id ? 'segmented__btn is-active' : 'segmented__btn'}
             onClick={() => setStatusFilter(o.id)}
           >
-            {o.label}
-            <span className="segmented__count">{statusCount[o.id].toLocaleString('es')}</span>
+            {t(o.labelKey)}
+            <span className="segmented__count">{formatNumber(statusCount[o.id], locale)}</span>
           </button>
         ))}
       </div>
-      <div className="chips" role="group" aria-label="Categorías">
+      <div className="chips" role="group" aria-label={t('list.categoriesGroup')}>
         {CATEGORIES.map((c) => {
           const active = categoryFilter.includes(c.id);
           return (
@@ -118,8 +130,8 @@ function Filters() {
               onClick={() => toggleCategory(c.id)}
             >
               <span className="cat-dot" style={{ background: c.color }} aria-hidden="true" />
-              {c.label}
-              <span className="chip__count">{counts.byCategory[c.id]}</span>
+              {t(categoryKey(c.id))}
+              <span className="chip__count">{formatNumber(counts.byCategory[c.id], locale)}</span>
             </button>
           );
         })}
@@ -129,6 +141,7 @@ function Filters() {
 }
 
 function EmptyState({ filtered }: { filtered: boolean }) {
+  const t = useT();
   const clearFilters = useUi((s) => s.clearFilters);
   const search = useUi((s) => s.search);
 
@@ -136,25 +149,24 @@ function EmptyState({ filtered }: { filtered: boolean }) {
     return (
       <div className="empty">
         <p className="empty__title">
-          {search.trim() ? `Ninguna anotación coincide con «${search.trim()}»` : 'Ninguna anotación con estos filtros'}
+          {search.trim() ? t('list.noMatch', { query: search.trim() }) : t('list.noFilterMatch')}
         </p>
         <button type="button" className="btn btn--ghost" onClick={clearFilters}>
-          Quitar filtros
+          {t('list.clearFilters')}
         </button>
       </div>
     );
   }
   return (
     <div className="empty">
-      <p className="empty__title">Aún no hay anotaciones</p>
-      <p className="empty__text">
-        Pulsa «Nueva anotación» y haz clic en el mapa, o haz clic derecho en cualquier punto.
-      </p>
+      <p className="empty__title">{t('list.emptyTitle')}</p>
+      <p className="empty__text">{t('list.emptyText')}</p>
     </div>
   );
 }
 
 function ListViewImpl() {
+  const t = useT();
   // Filtering thousands of rows yields to typing in the search field.
   const visible = useDeferredValue(useVisibleAnnotations());
   const filters = useFilters();
@@ -179,15 +191,15 @@ function ListViewImpl() {
         <Filters />
         <div className="results">
           <span className="results__count">
-            {filtered ? plural(visible.length, 'resultado', 'resultados') : plural(visible.length, 'anotación', 'anotaciones')}
+            {filtered ? t('list.results', { n: visible.length }) : t('list.count', { n: visible.length })}
           </span>
           <label className="sort">
             <SortIcon width={15} height={15} />
-            <span className="sr-only">Ordenar</span>
+            <span className="sr-only">{t('list.sort')}</span>
             <select value={sort} onChange={(e) => setSort(e.target.value as SortOrder)}>
               {SORT_OPTIONS.map((o) => (
                 <option key={o.id} value={o.id}>
-                  {o.label}
+                  {t(o.labelKey)}
                 </option>
               ))}
             </select>

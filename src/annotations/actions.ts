@@ -8,6 +8,7 @@ import { DEFAULT_CATEGORY, type Annotation, type CategoryId } from './types';
 import { useUi } from '../state/ui';
 import { ensureVisible, flyToPoint } from '../map/camera';
 import { formatCoords } from '../components/format';
+import { t } from '../i18n';
 
 let mapInstance: MapLibreMap | null = null;
 
@@ -72,7 +73,7 @@ export function saveDraft(fields: DraftFields): string | null {
     });
     ui.closeDraft();
     ui.select(draft.id);
-    ui.showToast('Cambios guardados');
+    ui.showToast(t('toast.saved'));
     return draft.id;
   }
 
@@ -92,7 +93,7 @@ export function saveDraft(fields: DraftFields): string | null {
   store.add(annotation);
   ui.closeDraft();
   ui.select(annotation.id);
-  ui.showToast('Anotación creada');
+  ui.showToast(t('toast.created'));
   return annotation.id;
 }
 
@@ -110,8 +111,8 @@ export function toggleCompleted(id: string) {
   store.toggleCompleted(id);
   useUi
     .getState()
-    .showToast(before.completed ? 'Marcada como pendiente' : 'Marcada como completada', {
-      label: 'Deshacer',
+    .showToast(before.completed ? t('toast.markedPending') : t('toast.markedDone'), {
+      label: t('toast.undo'),
       run: () => useAnnotations.getState().update(id, { completed: before.completed }),
     });
 }
@@ -123,8 +124,8 @@ export function deleteAnnotation(id: string) {
   if (ui.selectedId === id) ui.select(null);
   if (ui.hoveredId === id) ui.setHovered(null);
   if (ui.draft?.id === id) ui.closeDraft();
-  ui.showToast(`«${removed.annotation.title}» eliminada`, {
-    label: 'Deshacer',
+  ui.showToast(t('toast.deleted', { title: removed.annotation.title }), {
+    label: t('toast.undo'),
     run: () => {
       useAnnotations.getState().restore(removed.annotation, removed.index);
       useUi.getState().select(removed.annotation.id);
@@ -146,11 +147,11 @@ export async function copyText(text: string, message: string) {
     await navigator.clipboard.writeText(text);
     useUi.getState().showToast(message);
   } catch {
-    useUi.getState().showToast(`No se pudo acceder al portapapeles: ${text}`);
+    useUi.getState().showToast(t('toast.clipboardFailed', { text }));
   }
 }
 
 export function copyCoords(lng: number, lat: number) {
   const text = formatCoords({ lng, lat });
-  return copyText(text, `Coordenadas copiadas: ${text}`);
+  return copyText(text, t('toast.copied', { coords: text }));
 }

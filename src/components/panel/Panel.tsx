@@ -7,6 +7,9 @@ import { ListView } from './ListView';
 import { DetailView } from './DetailView';
 import { EditorView } from './EditorView';
 import { SaveStatus } from './SaveStatus';
+import { formatNumber, useLocale, useT } from '../../i18n';
+import { LanguageSwitch } from '../LanguageSwitch';
+import { GitHubLink } from '../GitHubLink';
 
 function BrandMark() {
   return (
@@ -18,6 +21,7 @@ function BrandMark() {
 }
 
 function OverflowMenu() {
+  const t = useT();
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
   const fileRef = useRef<HTMLInputElement>(null);
@@ -49,10 +53,10 @@ function OverflowMenu() {
         aria-haspopup="menu"
         aria-expanded={open}
         onClick={() => setOpen((v) => !v)}
-        title="Más opciones"
+        title={t('panel.more')}
       >
         <MoreIcon width={18} height={18} />
-        <span className="sr-only">Más opciones</span>
+        <span className="sr-only">{t('panel.more')}</span>
       </button>
       {open && (
         <div className="overflow__menu glass" role="menu">
@@ -66,7 +70,7 @@ function OverflowMenu() {
             }}
           >
             <DownloadIcon width={17} height={17} />
-            Exportar a JSON
+            {t('panel.export')}
           </button>
           <button
             type="button"
@@ -78,7 +82,7 @@ function OverflowMenu() {
             }}
           >
             <UploadIcon width={17} height={17} />
-            Importar desde JSON
+            {t('panel.import')}
           </button>
         </div>
       )}
@@ -98,6 +102,8 @@ function OverflowMenu() {
 }
 
 function PanelImpl() {
+  const t = useT();
+  const locale = useLocale();
   const panelOpen = useUi((s) => s.panelOpen);
   const setPanelOpen = useUi((s) => s.setPanelOpen);
   const startPlacing = useUi((s) => s.startPlacing);
@@ -111,23 +117,25 @@ function PanelImpl() {
       <div className="compact glass">
         <BrandMark />
         <div className="compact__text">
-          <span className="brand__name">Leonida</span>
+          <span className="brand__name">{t('app.name')}</span>
           <span className="compact__sub">
-            {total === 0 ? 'Sin anotaciones' : `${completed.toLocaleString('es')} de ${total.toLocaleString('es')} completadas`}
+            {total === 0
+              ? t('panel.none')
+              : t('panel.progressShort', { done: formatNumber(completed, locale), total: formatNumber(total, locale) })}
           </span>
         </div>
-        <button type="button" className="icon-btn icon-btn--sm" onClick={() => setPanelOpen(true)} title="Mostrar anotaciones (L)">
+        <button type="button" className="icon-btn icon-btn--sm" onClick={() => setPanelOpen(true)} title={`${t('panel.show')} (L)`}>
           <ListIcon width={18} height={18} />
-          <span className="sr-only">Mostrar anotaciones</span>
+          <span className="sr-only">{t('panel.show')}</span>
         </button>
         <button
           type="button"
           className={placing ? 'icon-btn icon-btn--sm is-accent is-active' : 'icon-btn icon-btn--sm is-accent'}
           onClick={startPlacing}
-          title="Nueva anotación (N)"
+          title={`${t('panel.new')} (N)`}
         >
           <PinPlusIcon width={18} height={18} />
-          <span className="sr-only">Nueva anotación</span>
+          <span className="sr-only">{t('panel.new')}</span>
         </button>
       </div>
     );
@@ -139,13 +147,13 @@ function PanelImpl() {
   else view = <ListView />;
 
   return (
-    <aside className="panel-shell glass" aria-label="Anotaciones">
+    <aside className="panel-shell glass" aria-label={t('panel.label')}>
       <header className="panel-head">
         <div className="brand">
           <BrandMark />
           <div className="brand__text">
-            <h1 className="brand__name">Leonida</h1>
-            <span className="brand__sub">Mis anotaciones</span>
+            <h1 className="brand__name">{t('app.name')}</h1>
+            <span className="brand__sub">{t('app.subtitle')}</span>
           </div>
         </div>
         <div className="panel-head__actions">
@@ -154,17 +162,17 @@ function PanelImpl() {
               type="button"
               className={placing ? 'icon-btn icon-btn--sm is-accent is-active only-narrow' : 'icon-btn icon-btn--sm is-accent only-narrow'}
               onClick={placing ? useUi.getState().cancelPlacing : startPlacing}
-              title="Nueva anotación"
+              title={t('panel.new')}
             >
               <PinPlusIcon width={18} height={18} />
-              <span className="sr-only">Nueva anotación</span>
+              <span className="sr-only">{t('panel.new')}</span>
             </button>
           )}
           <OverflowMenu />
           {!draftKey && (
-            <button type="button" className="icon-btn icon-btn--sm" onClick={() => setPanelOpen(false)} title="Ocultar panel (L)">
+            <button type="button" className="icon-btn icon-btn--sm" onClick={() => setPanelOpen(false)} title={`${t('panel.hide')} (L)`}>
               <ChevronLeftIcon width={18} height={18} />
-              <span className="sr-only">Ocultar panel</span>
+              <span className="sr-only">{t('panel.hide')}</span>
             </button>
           )}
         </div>
@@ -179,7 +187,7 @@ function PanelImpl() {
             aria-pressed={placing}
           >
             <PinPlusIcon width={18} height={18} />
-            {placing ? 'Haz clic en el mapa…' : 'Nueva anotación'}
+            {placing ? t('panel.placing') : t('panel.new')}
             {!placing && <kbd className="btn__kbd">N</kbd>}
           </button>
         </div>
@@ -189,6 +197,10 @@ function PanelImpl() {
 
       <footer className="panel-foot">
         <SaveStatus />
+        <div className="panel-foot__end">
+          <GitHubLink variant="icon" />
+          <LanguageSwitch />
+        </div>
       </footer>
     </aside>
   );

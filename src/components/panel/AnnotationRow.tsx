@@ -1,15 +1,17 @@
 import { memo } from 'react';
 import { useUi } from '../../state/ui';
-import { CATEGORY_BY_ID, type Annotation } from '../../annotations/types';
+import { CATEGORY_BY_ID, categoryKey, type Annotation } from '../../annotations/types';
 import { focusAnnotation, toggleCompleted } from '../../annotations/actions';
 import { CompleteToggle } from './CompleteToggle';
-import { formatRelative } from '../format';
+import { formatRelative, useLocale, useT } from '../../i18n';
 
 interface AnnotationRowProps {
   annotation: Annotation;
 }
 
 function AnnotationRowImpl({ annotation: a }: AnnotationRowProps) {
+  const t = useT();
+  const locale = useLocale();
   const hovered = useUi((s) => s.hoveredId === a.id);
   const selected = useUi((s) => s.selectedId === a.id);
   const category = CATEGORY_BY_ID[a.category];
@@ -32,7 +34,7 @@ function AnnotationRowImpl({ annotation: a }: AnnotationRowProps) {
       <CompleteToggle
         checked={a.completed}
         onToggle={() => toggleCompleted(a.id)}
-        label={a.completed ? `Marcar «${a.title}» como pendiente` : `Marcar «${a.title}» como completada`}
+        label={a.completed ? t('row.markPending', { title: a.title }) : t('row.markDone', { title: a.title })}
       />
       <button type="button" className="row__main" onClick={() => focusAnnotation(a.id)}>
         <span className="row__title">{a.title}</span>
@@ -40,9 +42,11 @@ function AnnotationRowImpl({ annotation: a }: AnnotationRowProps) {
         <span className="row__meta">
           <span className="row__cat">
             <span className="cat-dot" style={{ background: category.color }} aria-hidden="true" />
-            {category.label}
+            {t(categoryKey(category.id))}
           </span>
-          <span className="row__time">{formatRelative(a.completed && a.completedAt ? a.completedAt : a.createdAt)}</span>
+          <span className="row__time">
+            {formatRelative(a.completed && a.completedAt ? a.completedAt : a.createdAt, locale)}
+          </span>
         </span>
       </button>
     </div>

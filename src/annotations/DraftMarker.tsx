@@ -3,6 +3,7 @@ import { Marker } from 'react-map-gl/maplibre';
 import { useShallow } from 'zustand/react/shallow';
 import { useUi } from '../state/ui';
 import { CATEGORY_BY_ID } from './types';
+import { useT } from '../i18n';
 
 /** The pin being placed or edited: a single draggable DOM marker. */
 function DraftMarkerImpl() {
@@ -10,6 +11,7 @@ function DraftMarkerImpl() {
     useShallow((s) => (s.draft ? { lng: s.draft.lng, lat: s.draft.lat, category: s.draft.category } : null)),
   );
   const moveDraft = useUi((s) => s.moveDraft);
+  const t = useT();
   if (!draft) return null;
 
   return (
@@ -25,7 +27,7 @@ function DraftMarkerImpl() {
       <div
         className="draft-pin"
         style={{ ['--pin-color' as string]: CATEGORY_BY_ID[draft.category].color }}
-        title="Arrastra para mover la anotación"
+        title={t('editor.dragPin')}
       >
         <svg viewBox="0 0 30 40" aria-hidden="true">
           <path

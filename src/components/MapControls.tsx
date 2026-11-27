@@ -4,6 +4,7 @@ import { FitIcon, MinusIcon, PlusIcon } from './icons';
 import { ISLAND_BOUNDS, MAX_BOUNDS, MAX_ZOOM, MIN_ZOOM } from '../map/config';
 import { PANEL_GAP, PANEL_WIDTH, isNarrowViewport, prefersReducedMotion } from '../map/camera';
 import { useUi } from '../state/ui';
+import { useT } from '../i18n';
 
 /** Web Mercator y in 0..1 (0 = north edge of the world). */
 function mercatorY(lat: number): number {
@@ -23,6 +24,7 @@ function effectiveMinZoom(width: number, height: number): number {
 
 function MapControlsImpl() {
   const { main } = useMap();
+  const t = useT();
   const [zoom, setZoom] = useState(MIN_ZOOM);
   const [floor, setFloor] = useState(MIN_ZOOM);
 
@@ -68,10 +70,10 @@ function MapControlsImpl() {
   };
 
   return (
-    <div className="controls" role="group" aria-label="Controles del mapa">
-      <button type="button" className="icon-btn glass" onClick={fit} title="Ver toda Leonida">
+    <div className="controls" role="group" aria-label={t('controls.group')}>
+      <button type="button" className="icon-btn glass" onClick={fit} title={t('controls.fit')}>
         <FitIcon />
-        <span className="sr-only">Ver toda Leonida</span>
+        <span className="sr-only">{t('controls.fit')}</span>
       </button>
 
       <div className="zoom glass">
@@ -80,15 +82,15 @@ function MapControlsImpl() {
           className="icon-btn"
           onClick={() => map()?.zoomIn({ duration: duration(250) })}
           disabled={zoom >= MAX_ZOOM - 0.01}
-          title="Acercar (+)"
+          title={`${t('controls.zoomIn')} (+)`}
         >
           <PlusIcon />
-          <span className="sr-only">Acercar</span>
+          <span className="sr-only">{t('controls.zoomIn')}</span>
         </button>
         <div
           className="zoom__track"
           role="meter"
-          aria-label="Nivel de zoom"
+          aria-label={t('status.zoomLevel')}
           aria-valuemin={Number(floor.toFixed(1))}
           aria-valuemax={MAX_ZOOM}
           aria-valuenow={Number(zoom.toFixed(1))}
@@ -100,10 +102,10 @@ function MapControlsImpl() {
           className="icon-btn"
           onClick={() => map()?.zoomOut({ duration: duration(250) })}
           disabled={zoom <= floor + 0.01}
-          title="Alejar (−)"
+          title={`${t('controls.zoomOut')} (−)`}
         >
           <MinusIcon />
-          <span className="sr-only">Alejar</span>
+          <span className="sr-only">{t('controls.zoomOut')}</span>
         </button>
       </div>
     </div>

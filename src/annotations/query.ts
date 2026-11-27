@@ -3,10 +3,11 @@ import { useShallow } from 'zustand/react/shallow';
 import { useAnnotations } from './store';
 import { CATEGORIES, type Annotation, type CategoryId } from './types';
 import { useUi, type SortOrder, type StatusFilter } from '../state/ui';
+import { collator, useLocale, type Locale } from '../i18n';
 
 /** Lower-case and strip accents so "mision" finds "Misión". */
 export function normalize(text: string): string {
-  return text.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+  return text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 }
 
 const searchIndexCache = new WeakMap<Annotation, string>();
@@ -41,12 +42,12 @@ export function searchTerms(search: string): string[] {
   return normalize(search).split(/\s+/).filter(Boolean);
 }
 
-const collator = new Intl.Collator('es', { sensitivity: 'base', numeric: true });
-
-function sortAnnotations(list: Annotation[], sort: SortOrder): Annotation[] {
+function sortAnnotations(list: Annotation[], sort: SortOrder, locale: Locale): Annotation[] {
   const out = [...list];
-  if (sort === 'title') out.sort((a, b) => collator.compare(a.title, b.title));
-  else if (sort === 'pending')
+  if (sort === 'title') {
+    const c = collator(locale);
+    out.sort((a, b) => c.compare(a.title, b.title));
+  } else if (sort === 'pending')
     out.sort((a, b) => Number(a.completed) - Number(b.completed) || b.createdAt - a.createdAt);
   else out.sort((a, b) => b.createdAt - a.createdAt);
   return out;
@@ -67,13 +68,15 @@ export function useVisibleAnnotations(): Annotation[] {
   const annotations = useAnnotations((s) => s.annotations);
   const filters = useFilters();
   const sort = useUi((s) => s.sort);
+  const locale = useLocale();
   return useMemo(() => {
     const terms = searchTerms(filters.search);
     return sortAnnotations(
       annotations.filter((a) => matches(a, filters, terms)),
       sort,
+      locale,
     );
-  }, [annotations, filters, sort]);
+  }, [annotations, filters, sort, locale]);
 }
 
 export interface Counts {
