@@ -18,6 +18,7 @@ import { MapEvents } from './MapEvents';
 import { AnnotationsLayer } from '../annotations/AnnotationsLayer';
 import { DraftMarker } from '../annotations/DraftMarker';
 import { PinTooltip } from '../annotations/PinTooltip';
+import { EggTooltip, EggsLayer } from '../eggs/EggsLayer';
 import { registerMap } from '../annotations/actions';
 import { PANEL_GAP, PANEL_WIDTH, isNarrowViewport } from './camera';
 
@@ -90,9 +91,11 @@ function MapCanvasImpl() {
           />
         </Source>
       ))}
+      <EggsLayer />
       <AnnotationsLayer />
       <DraftMarker />
       <PinTooltip />
+      <EggTooltip />
       <MapEvents />
     </Map>
   );

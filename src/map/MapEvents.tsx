@@ -4,12 +4,14 @@ import type { Map as MapLibreMap, MapMouseEvent } from 'maplibre-gl';
 import { useUi } from '../state/ui';
 import { INTERACTIVE_LAYERS } from '../annotations/AnnotationsLayer';
 import { createDraftAt, focusAnnotation } from '../annotations/actions';
+import { EGG_INTERACTIVE_LAYERS } from '../eggs/EggsLayer';
+import { focusEgg } from '../eggs/actions';
 
 /** Hit-test with a small tolerance so pins are easy to click and tap. */
-function pinAt(map: MapLibreMap, e: MapMouseEvent) {
+function pinAt(map: MapLibreMap, e: MapMouseEvent, layerIds: readonly string[] = INTERACTIVE_LAYERS) {
   const tolerance = 6;
   const { x, y } = e.point;
-  const layers = INTERACTIVE_LAYERS.filter((id) => map.getLayer(id));
+  const layers = layerIds.filter((id) => map.getLayer(id) && map.getLayoutProperty(id, 'visibility') !== 'none');
   if (layers.length === 0) return null;
   const hits = map.queryRenderedFeatures(
     [
@@ -45,8 +47,14 @@ function MapEventsImpl() {
         return;
       }
       const id = pinAt(map, e);
-      if (id) focusAnnotation(id, { fly: false });
+      if (id) {
+        focusAnnotation(id, { fly: false });
+        return;
+      }
+      const eggId = pinAt(map, e, EGG_INTERACTIVE_LAYERS);
+      if (eggId) focusEgg(eggId, { fly: false });
       else if (ui.selectedId) ui.select(null);
+      else if (ui.selectedEggId) ui.selectEgg(null);
     };
 
     const onContextMenu = (e: MapMouseEvent) => {

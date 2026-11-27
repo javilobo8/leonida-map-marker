@@ -49,6 +49,7 @@ export function useShortcuts() {
           if (ui.menu) return;
           if (ui.placing) ui.cancelPlacing();
           else if (ui.selectedId && !ui.draft) ui.select(null);
+          else if (ui.selectedEggId) ui.selectEgg(null);
           getMap()?.getCanvas().focus({ preventScroll: true });
           break;
       }

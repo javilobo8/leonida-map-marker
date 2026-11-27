@@ -10,6 +10,7 @@ import {
   type Annotation,
   type AnnotationsDocument,
   type CategoryId,
+  type EggProgress,
 } from './types.ts';
 
 const CATEGORY_IDS = new Set<string>(CATEGORIES.map((c) => c.id));
@@ -68,13 +69,25 @@ export function sanitizeAnnotations(input: unknown): Annotation[] {
   return out;
 }
 
+/** Found easter eggs, by id. Anything malformed is dropped. */
+export function sanitizeEggProgress(input: unknown): Record<string, EggProgress> {
+  const out: Record<string, EggProgress> = {};
+  if (!input || typeof input !== 'object' || Array.isArray(input)) return out;
+  for (const [id, value] of Object.entries(input as Record<string, unknown>)) {
+    if (!id || id.length > 80 || !value || typeof value !== 'object') continue;
+    const foundAt = (value as Record<string, unknown>).foundAt;
+    if (isFiniteNumber(foundAt) && foundAt > 0) out[id] = { foundAt };
+  }
+  return out;
+}
+
 /**
  * Accepts the document format, or a bare array (hand-written or older
  * exports). Returns null when the input is not recognisable at all.
  */
 export function parseDocument(input: unknown): AnnotationsDocument | null {
   if (Array.isArray(input)) {
-    return { version: 1, updatedAt: 0, annotations: sanitizeAnnotations(input) };
+    return { version: 1, updatedAt: 0, annotations: sanitizeAnnotations(input), eggs: {} };
   }
   if (!input || typeof input !== 'object') return null;
   const raw = input as Record<string, unknown>;
@@ -83,5 +96,6 @@ export function parseDocument(input: unknown): AnnotationsDocument | null {
     version: 1,
     updatedAt: isFiniteNumber(raw.updatedAt) ? raw.updatedAt : 0,
     annotations: sanitizeAnnotations(raw.annotations),
+    eggs: sanitizeEggProgress(raw.eggs),
   };
 }

@@ -3,6 +3,8 @@ import type { MapLayerId } from '../map/config';
 import { DEFAULT_CATEGORY, type CategoryId } from '../annotations/types';
 
 export type StatusFilter = 'all' | 'pending' | 'completed';
+export type PanelTab = 'annotations' | 'eggs';
+export type EggFilter = 'all' | 'pending' | 'found';
 export type SortOrder = 'recent' | 'title' | 'pending';
 
 export interface Draft {
@@ -45,6 +47,17 @@ interface UiState {
   /** Incremented to ask the search field to take focus. */
   focusSearchTick: number;
 
+  tab: PanelTab;
+  selectedEggId: string | null;
+  hoveredEggId: string | null;
+  eggSearch: string;
+  eggFilter: EggFilter;
+  /** Also list eggs shown to be fake. */
+  showDebunked: boolean;
+  eggsOnMap: boolean;
+  /** Eggs whose spoilers are on screen. Never saved: every visit starts hidden. */
+  revealed: Record<string, true>;
+
   setLayer: (layer: MapLayerId) => void;
   setPanelOpen: (open: boolean) => void;
   startPlacing: () => void;
@@ -65,6 +78,15 @@ interface UiState {
   showToast: (text: string, action?: ToastState['action']) => void;
   dismissToast: () => void;
   focusSearch: () => void;
+
+  setTab: (tab: PanelTab) => void;
+  selectEgg: (id: string | null) => void;
+  setHoveredEgg: (id: string | null) => void;
+  setEggSearch: (search: string) => void;
+  setEggFilter: (filter: EggFilter) => void;
+  setShowDebunked: (show: boolean) => void;
+  setEggsOnMap: (show: boolean) => void;
+  setRevealed: (id: string, revealed: boolean) => void;
 }
 
 const PREFS_KEY = 'gta6map.prefs.v1';
@@ -73,6 +95,8 @@ interface Prefs {
   layer: MapLayerId;
   panelOpen: boolean;
   sort: SortOrder;
+  tab: PanelTab;
+  eggsOnMap: boolean;
 }
 
 function readPrefs(): Partial<Prefs> {
@@ -82,6 +106,8 @@ function readPrefs(): Partial<Prefs> {
       layer: raw.layer === 'night' ? 'night' : 'day',
       panelOpen: typeof raw.panelOpen === 'boolean' ? raw.panelOpen : undefined,
       sort: raw.sort === 'title' || raw.sort === 'pending' ? raw.sort : 'recent',
+      tab: raw.tab === 'eggs' ? 'eggs' : 'annotations',
+      eggsOnMap: typeof raw.eggsOnMap === 'boolean' ? raw.eggsOnMap : undefined,
     };
   } catch {
     return {};
@@ -107,11 +133,21 @@ export const useUi = create<UiState>()((set, get) => ({
   toast: null,
   focusSearchTick: 0,
 
+  tab: prefs.tab ?? 'annotations',
+  selectedEggId: null,
+  hoveredEggId: null,
+  eggSearch: '',
+  eggFilter: 'all',
+  showDebunked: false,
+  eggsOnMap: prefs.eggsOnMap ?? true,
+  revealed: {},
+
   setLayer: (layer) => set({ layer }),
   setPanelOpen: (panelOpen) => set({ panelOpen }),
-  startPlacing: () => set({ placing: true, draft: null, menu: null }),
+  startPlacing: () => set({ placing: true, draft: null, menu: null, tab: 'annotations', selectedEggId: null }),
   cancelPlacing: () => set({ placing: false }),
-  openDraft: (draft) => set({ draft, placing: false, panelOpen: true, menu: null, selectedId: draft.id }),
+  openDraft: (draft) =>
+    set({ draft, placing: false, panelOpen: true, menu: null, selectedId: draft.id, tab: 'annotations', selectedEggId: null }),
   moveDraft: (lng, lat) => {
     const draft = get().draft;
     if (draft) set({ draft: { ...draft, lng, lat } });
@@ -121,7 +157,12 @@ export const useUi = create<UiState>()((set, get) => ({
     if (draft) set({ draft: { ...draft, category } });
   },
   closeDraft: () => set({ draft: null }),
-  select: (selectedId) => set({ selectedId, placing: false, ...(selectedId ? { panelOpen: true } : {}) }),
+  select: (selectedId) =>
+    set({
+      selectedId,
+      placing: false,
+      ...(selectedId ? { panelOpen: true, tab: 'annotations' as const, selectedEggId: null } : {}),
+    }),
   setHovered: (hoveredId) => {
     if (get().hoveredId !== hoveredId) set({ hoveredId });
   },
@@ -143,16 +184,62 @@ export const useUi = create<UiState>()((set, get) => ({
   },
   showToast: (text, action) => set({ toast: { id: Date.now() + Math.random(), text, action } }),
   dismissToast: () => set({ toast: null }),
-  focusSearch: () => set((s) => ({ panelOpen: true, selectedId: null, draft: null, focusSearchTick: s.focusSearchTick + 1 })),
+  focusSearch: () =>
+    set((s) => ({
+      panelOpen: true,
+      selectedId: null,
+      selectedEggId: null,
+      draft: null,
+      focusSearchTick: s.focusSearchTick + 1,
+    })),
+
+  setTab: (tab) => {
+    if (get().tab === tab) return;
+    // Leaving the annotations tab ends placing; an open draft keeps its tab.
+    set({ tab, placing: false, menu: null, ...(tab === 'eggs' ? { selectedId: null } : { selectedEggId: null }) });
+  },
+  selectEgg: (selectedEggId) =>
+    set({
+      selectedEggId,
+      placing: false,
+      ...(selectedEggId ? { panelOpen: true, tab: 'eggs' as const, selectedId: null } : {}),
+    }),
+  setHoveredEgg: (hoveredEggId) => {
+    if (get().hoveredEggId !== hoveredEggId) set({ hoveredEggId });
+  },
+  setEggSearch: (eggSearch) => set({ eggSearch }),
+  setEggFilter: (eggFilter) => set({ eggFilter }),
+  setShowDebunked: (showDebunked) => set({ showDebunked }),
+  setEggsOnMap: (eggsOnMap) => set({ eggsOnMap }),
+  setRevealed: (id, revealed) => {
+    const next = { ...get().revealed };
+    if (revealed) next[id] = true;
+    else delete next[id];
+    set({ revealed: next });
+  },
 }));
 
 export const NEW_DRAFT_CATEGORY: CategoryId = DEFAULT_CATEGORY;
 
 // Remember a few view preferences across visits (per browser).
 useUi.subscribe((state, prev) => {
-  if (state.layer === prev.layer && state.panelOpen === prev.panelOpen && state.sort === prev.sort) return;
+  if (
+    state.layer === prev.layer &&
+    state.panelOpen === prev.panelOpen &&
+    state.sort === prev.sort &&
+    state.tab === prev.tab &&
+    state.eggsOnMap === prev.eggsOnMap
+  ) {
+    return;
+  }
   try {
-    const next: Prefs = { layer: state.layer, panelOpen: state.panelOpen, sort: state.sort };
+    const next: Prefs = {
+      layer: state.layer,
+      panelOpen: state.panelOpen,
+      sort: state.sort,
+      tab: state.tab,
+      eggsOnMap: state.eggsOnMap,
+    };
     localStorage.setItem(PREFS_KEY, JSON.stringify(next));
   } catch {
     /* preferences just aren't remembered */

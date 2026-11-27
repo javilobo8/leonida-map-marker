@@ -2,7 +2,7 @@ import { memo, useEffect, useRef, useState } from 'react';
 import { useUi } from '../../state/ui';
 import { useCounts } from '../../annotations/query';
 import { exportAnnotations, importAnnotations } from '../../annotations/io';
-import { ChevronLeftIcon, DownloadIcon, ListIcon, MoreIcon, PinPlusIcon, UploadIcon } from '../icons';
+import { ChevronLeftIcon, DownloadIcon, EggIcon, ListIcon, MoreIcon, PinPlusIcon, UploadIcon } from '../icons';
 import { ListView } from './ListView';
 import { DetailView } from './DetailView';
 import { EditorView } from './EditorView';
@@ -10,6 +10,10 @@ import { SaveStatus } from './SaveStatus';
 import { formatNumber, useLocale, useT } from '../../i18n';
 import { LanguageSwitch } from '../LanguageSwitch';
 import { GitHubLink } from '../GitHubLink';
+import { EggsView } from './EggsView';
+import { EggDetailView } from './EggDetailView';
+import { useEggCounts } from '../../eggs/query';
+import type { PanelTab } from '../../state/ui';
 
 function BrandMark() {
   return (
@@ -101,16 +105,70 @@ function OverflowMenu() {
   );
 }
 
-function PanelImpl() {
+const TABS = [
+  { id: 'annotations', labelKey: 'tabs.annotations' },
+  { id: 'eggs', labelKey: 'tabs.eggs' },
+] as const satisfies readonly { id: PanelTab; labelKey: string }[];
+
+function PanelTabs() {
   const t = useT();
   const locale = useLocale();
+  const tab = useUi((s) => s.tab);
+  const setTab = useUi((s) => s.setTab);
+  const { total } = useCounts();
+  const eggs = useEggCounts();
+  const counts = { annotations: total, eggs: eggs.total };
+
+  return (
+    <div className="tabs" role="tablist" aria-label={t('tabs.label')}>
+      {TABS.map((item) => (
+        <button
+          key={item.id}
+          type="button"
+          role="tab"
+          id={`tab-${item.id}`}
+          aria-selected={tab === item.id}
+          aria-controls="panel-body"
+          className={tab === item.id ? 'tabs__btn is-active' : 'tabs__btn'}
+          onClick={() => setTab(item.id)}
+        >
+          {item.id === 'eggs' ? <EggIcon width={15} height={15} /> : <ListIcon width={15} height={15} />}
+          {t(item.labelKey)}
+          <span className="tabs__count">{formatNumber(counts[item.id], locale)}</span>
+        </button>
+      ))}
+    </div>
+  );
+}
+
+function CompactSummary() {
+  const t = useT();
+  const locale = useLocale();
+  const tab = useUi((s) => s.tab);
+  const { total, completed } = useCounts();
+  const eggs = useEggCounts();
+  if (tab === 'eggs' && eggs.total > 0) {
+    return <>{t('eggs.compact', { found: formatNumber(eggs.found, locale), total: formatNumber(eggs.total, locale) })}</>;
+  }
+  return (
+    <>
+      {total === 0
+        ? t('panel.none')
+        : t('panel.progressShort', { done: formatNumber(completed, locale), total: formatNumber(total, locale) })}
+    </>
+  );
+}
+
+function PanelImpl() {
+  const t = useT();
   const panelOpen = useUi((s) => s.panelOpen);
   const setPanelOpen = useUi((s) => s.setPanelOpen);
   const startPlacing = useUi((s) => s.startPlacing);
   const placing = useUi((s) => s.placing);
   const selectedId = useUi((s) => s.selectedId);
+  const selectedEggId = useUi((s) => s.selectedEggId);
+  const tab = useUi((s) => s.tab);
   const draftKey = useUi((s) => (s.draft ? (s.draft.id ?? 'new') : null));
-  const { total, completed } = useCounts();
 
   if (!panelOpen) {
     return (
@@ -119,9 +177,7 @@ function PanelImpl() {
         <div className="compact__text">
           <span className="brand__name">{t('app.name')}</span>
           <span className="compact__sub">
-            {total === 0
-              ? t('panel.none')
-              : t('panel.progressShort', { done: formatNumber(completed, locale), total: formatNumber(total, locale) })}
+            <CompactSummary />
           </span>
         </div>
         <button type="button" className="icon-btn icon-btn--sm" onClick={() => setPanelOpen(true)} title={`${t('panel.show')} (L)`}>
@@ -143,8 +199,10 @@ function PanelImpl() {
 
   let view: React.ReactNode;
   if (draftKey) view = <EditorView key={draftKey} />;
+  else if (tab === 'eggs') view = selectedEggId ? <EggDetailView key={selectedEggId} id={selectedEggId} /> : <EggsView />;
   else if (selectedId) view = <DetailView key={selectedId} id={selectedId} />;
   else view = <ListView />;
+  const showCta = !draftKey && tab === 'annotations';
 
   return (
     <aside className="panel-shell glass" aria-label={t('panel.label')}>
@@ -157,7 +215,7 @@ function PanelImpl() {
           </div>
         </div>
         <div className="panel-head__actions">
-          {!draftKey && (
+          {showCta && (
             <button
               type="button"
               className={placing ? 'icon-btn icon-btn--sm is-accent is-active only-narrow' : 'icon-btn icon-btn--sm is-accent only-narrow'}
@@ -178,7 +236,9 @@ function PanelImpl() {
         </div>
       </header>
 
-      {!draftKey && (
+      {!draftKey && <PanelTabs />}
+
+      {showCta && (
         <div className="panel-cta">
           <button
             type="button"
@@ -193,7 +253,14 @@ function PanelImpl() {
         </div>
       )}
 
-      <div className="panel-body">{view}</div>
+      <div
+        className="panel-body"
+        id="panel-body"
+        role={draftKey ? undefined : 'tabpanel'}
+        aria-labelledby={draftKey ? undefined : `tab-${tab}`}
+      >
+        {view}
+      </div>
 
       <footer className="panel-foot">
         <SaveStatus />

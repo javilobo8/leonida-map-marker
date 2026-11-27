@@ -39,11 +39,19 @@ export interface Annotation {
   completedAt: number | null;
 }
 
+/** The user's progress with one easter egg (see src/eggs), keyed by egg id. */
+export interface EggProgress {
+  /** Epoch milliseconds when it was marked as found. */
+  foundAt: number;
+}
+
 export interface AnnotationsDocument {
   version: 1;
   /** Epoch milliseconds of the last change. */
   updatedAt: number;
   annotations: Annotation[];
+  /** Easter eggs marked as found. Optional in files written before it existed. */
+  eggs: Record<string, EggProgress>;
 }
 
 export const TITLE_MAX = 120;

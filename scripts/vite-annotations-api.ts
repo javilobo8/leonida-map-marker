@@ -59,7 +59,7 @@ export function annotationsApi({ file, route = '/api/annotations' }: Annotations
       return doc;
     } catch (err) {
       if ((err as NodeJS.ErrnoException).code === 'ENOENT') {
-        return { version: 1, updatedAt: 0, annotations: [] };
+        return { version: 1, updatedAt: 0, annotations: [], eggs: {} };
       }
       throw err;
     }

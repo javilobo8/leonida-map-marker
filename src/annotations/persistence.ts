@@ -47,8 +47,8 @@ async function fetchFile(): Promise<AnnotationsDocument | null> {
 }
 
 function currentDocument(): AnnotationsDocument {
-  const { annotations, updatedAt } = useAnnotations.getState();
-  return { version: 1, updatedAt, annotations };
+  const { annotations, eggs, updatedAt } = useAnnotations.getState();
+  return { version: 1, updatedAt, annotations, eggs };
 }
 
 let started = false;
@@ -72,10 +72,10 @@ export async function startPersistence() {
     // copy; if it is newer, adopt it and write it back to the file.
     const localIsNewer = localDoc !== null && localDoc.updatedAt > fileDoc.updatedAt;
     const doc = localIsNewer ? localDoc : fileDoc;
-    hydrate(doc.annotations, 'file', doc.updatedAt, localIsNewer);
+    hydrate(doc.annotations, doc.eggs, 'file', doc.updatedAt, localIsNewer);
   } else {
-    const doc = localDoc ?? { version: 1 as const, updatedAt: 0, annotations: [] };
-    hydrate(doc.annotations, 'browser', doc.updatedAt);
+    const doc = localDoc ?? { version: 1 as const, updatedAt: 0, annotations: [], eggs: {} };
+    hydrate(doc.annotations, doc.eggs, 'browser', doc.updatedAt);
   }
 
   let timer: number | undefined;

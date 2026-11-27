@@ -1,5 +1,5 @@
 import { create } from 'zustand';
-import type { Annotation } from './types';
+import type { Annotation, EggProgress } from './types';
 
 export type StorageKind = 'file' | 'browser';
 export type SaveState = 'idle' | 'saving' | 'saved' | 'error';
@@ -16,15 +16,24 @@ interface AnnotationsState {
    */
   revision: number;
   updatedAt: number;
+  /** Easter eggs the user marked as found, by egg id. Saved with the annotations. */
+  eggs: Record<string, EggProgress>;
 
-  hydrate: (annotations: Annotation[], storage: StorageKind, updatedAt: number, dirty?: boolean) => void;
+  hydrate: (
+    annotations: Annotation[],
+    eggs: Record<string, EggProgress>,
+    storage: StorageKind,
+    updatedAt: number,
+    dirty?: boolean,
+  ) => void;
   setSaveState: (state: SaveState) => void;
   add: (annotation: Annotation) => void;
   update: (id: string, patch: Partial<Omit<Annotation, 'id' | 'createdAt'>>) => void;
   toggleCompleted: (id: string) => void;
   remove: (id: string) => { annotation: Annotation; index: number } | null;
   restore: (annotation: Annotation, index: number) => void;
-  importMany: (incoming: Annotation[]) => { added: number; updated: number };
+  importMany: (incoming: Annotation[], eggs?: Record<string, EggProgress>) => { added: number; updated: number };
+  setEggFound: (id: string, found: boolean) => void;
 }
 
 export const useAnnotations = create<AnnotationsState>()((set, get) => {
@@ -39,10 +48,12 @@ export const useAnnotations = create<AnnotationsState>()((set, get) => {
     saveState: 'idle',
     revision: 0,
     updatedAt: 0,
+    eggs: {},
 
-    hydrate: (annotations, storage, updatedAt, dirty = false) =>
+    hydrate: (annotations, eggs, storage, updatedAt, dirty = false) =>
       set((s) => ({
         annotations,
+        eggs,
         storage,
         updatedAt,
         loaded: true,
@@ -87,7 +98,7 @@ export const useAnnotations = create<AnnotationsState>()((set, get) => {
       commit(list);
     },
 
-    importMany: (incoming) => {
+    importMany: (incoming, eggs) => {
       const byId = new Map(get().annotations.map((a) => [a.id, a]));
       let added = 0;
       let updated = 0;
@@ -96,8 +107,18 @@ export const useAnnotations = create<AnnotationsState>()((set, get) => {
         else added++;
         byId.set(a.id, a);
       }
+      if (eggs) set({ eggs: { ...get().eggs, ...eggs } });
       commit([...byId.values()]);
       return { added, updated };
+    },
+
+    setEggFound: (id, found) => {
+      const current = get().eggs;
+      if (Boolean(current[id]) === found) return;
+      const eggs = { ...current };
+      if (found) eggs[id] = { foundAt: Date.now() };
+      else delete eggs[id];
+      set((s) => ({ eggs, revision: s.revision + 1, updatedAt: Date.now() }));
     },
   };
 });

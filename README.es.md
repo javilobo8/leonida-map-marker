@@ -2,7 +2,7 @@
 
 [English](README.md) · **Español**
 
-Mapa interactivo de Leonida (GTA VI) para llevar tus propias anotaciones. Pon un pin donde quieras, dale título y descripción, elige una categoría, márcalo como completado y sigue todo desde una lista con búsqueda y filtros.
+Mapa interactivo de Leonida (GTA VI) para llevar tus propias anotaciones y buscar easter eggs. Pon un pin donde quieras, dale título y descripción, elige una categoría, márcalo como completado y sigue todo desde una lista con búsqueda y filtros. Al lado de tus notas tienes una guía de easter eggs sin spoilers, hecha a partir de artículos y guías de la comunidad.
 
 **Demo:** https://javilobo8.github.io/leonida-map-marker/ · **Código:** https://github.com/javilobo8/leonida-map-marker
 
@@ -16,7 +16,8 @@ La interfaz está en **español e inglés**. Usa el idioma de tu navegador, y pu
 - **Editar** en el panel lateral. Arrastra el pin o haz clic en otro punto para moverla. <kbd>Ctrl</kbd>+<kbd>Enter</kbd> guarda y <kbd>Esc</kbd> cancela.
 - **Completar** desde la lista, desde la ficha de la anotación o con clic derecho en su pin. Completar y borrar se pueden deshacer.
 - **Lista** con barra de progreso, búsqueda sin distinguir tildes (<kbd>/</kbd>), filtros por estado y categoría (también filtran el mapa) y orden.
-- **Importar y exportar** todas las anotaciones en JSON.
+- **Easter eggs sin spoilers**: una segunda pestaña reúne los easter eggs que ha encontrado la comunidad. De cada uno solo ves dónde empieza y qué necesitas (hora, clima, progreso de la historia…). Qué es, los pasos y la recompensa quedan tras el botón *Mostrar spoilers*. Márcalos como encontrados, fíltralos y míralos en el mapa (punto exacto o zona aproximada).
+- **Importar y exportar** todas las anotaciones (y los easter eggs que hayas encontrado) en JSON.
 - **Adaptado al móvil**: en el teléfono el panel se abre como una hoja desde abajo.
 - **Rápido con miles de anotaciones**:
   - Los pines se dibujan con WebGL desde una sola fuente GeoJSON, que se actualiza con pequeñas diferencias.
@@ -62,6 +63,50 @@ Cada anotación tiene esta forma:
 
 Los identificadores de categoría se guardan en español (`interes`, `mision`, `coleccionable`, `tienda`, `vehiculo`, `otro`) sea cual sea el idioma de la interfaz. Las coordenadas son latitud y longitud en el espacio Web Mercator del mapa: los mismos valores que copia el clic derecho › *Copiar coordenadas*.
 
+## Easter eggs
+
+La lista está en `public/easter-eggs.json`, así que funciona igual en local y en GitHub Pages. Para buscar novedades:
+
+```bash
+npm run eggs:update
+```
+
+o pulsa **Buscar novedades** en la pestaña Easter eggs (solo en local, con `npm run dev` o `npm start`).
+
+Cómo funciona:
+
+- La búsqueda la hace [Claude Code](https://claude.com/claude-code) en modo automático (`claude -p`), así que necesitas el comando `claude` instalado y con la sesión iniciada. Solo puede buscar y leer páginas web: no toca tus archivos.
+- El script ejecuta TypeScript directamente, así que necesita Node.js 22.18 o posterior (la aplicación funciona desde la 20.19).
+- La **fase 1** busca a lo grande (en inglés y en español, en medios, wikis, Reddit…) y anota los easter eggs que aún no están en la lista.
+- La **fase 2** investiga esos candidatos en grupos pequeños y en paralelo. Lee las fuentes, busca una confirmación independiente y redacta cada uno en español y en inglés, en dos partes:
+  - sin spoilers: título neutro, dónde empezar y requisitos;
+  - con spoilers: nombre, resumen, pasos, recompensa, notas y fuentes.
+- Cada easter egg queda como *confirmado* (dos o más fuentes independientes, o un vídeo claro), *sin confirmar* o *descartado*. Los que están sin confirmar se vuelven a revisar en las siguientes búsquedas.
+- La respuesta se valida contra un esquema JSON y se **fusiona** con la lista. Nunca se borra nada ni cambian los identificadores, así que tu progreso se conserva.
+- La posición en el mapa nunca la inventa el modelo:
+  - El modelo elige la zona, y el lugar exacto cuando está claro que es el mismo sitio, de una lista de nombres de lugares del mapa.
+  - El script lo convierte en un punto exacto o en una zona aproximada.
+  - Esa lista se descarga de los datos públicos del mapa de MapGenie en `data/places.json` (excluido de git) y se renueva cada semana.
+- Una búsqueda tarda entre 5 y 15 minutos.
+- Con el modelo por defecto cuesta unos pocos dólares a precio de lista de la API; la terminal muestra la estimación. Con una suscripción a Claude, ese gasto cuenta para el uso de tu plan.
+- Si se acaba el presupuesto, los candidatos que falten quedan para la siguiente búsqueda.
+
+Opciones:
+
+| Opción | Qué hace |
+| --- | --- |
+| `--model opus` | Búsqueda más exhaustiva y más lenta |
+| `--budget 6` | Límite de gasto por búsqueda, en dólares (10 por defecto) |
+| `--parallel 4` | Grupos que se investigan a la vez |
+| `--dry-run` | Busca, pero no guarda nada |
+| `--replay data/easter-eggs/runs/<archivo>.json` | Vuelve a fusionar una búsqueda guardada |
+| `--refresh-places` | Vuelve a descargar los nombres de lugares |
+| `--verbose` | Muestra cada búsqueda y cada página; destripa los easter eggs |
+
+La respuesta completa de cada búsqueda se guarda en `data/easter-eggs/runs/`.
+
+Los resúmenes salen de guías públicas y siempre enlazan a ellas. Ten cuidado con los *sin confirmar*: a veces las guías no coinciden.
+
 ## Teselas del mapa
 
 La imagen del mapa **no** forma parte de este repositorio.
@@ -91,10 +136,12 @@ Se activa en *Settings › Pages › Source: GitHub Actions*.
 
 ```
 src/annotations/   modelo de datos, validación, estado (zustand), guardado, capa WebGL de pines
-src/components/    panel lateral (lista, ficha, editor), controles, menú contextual, avisos
+src/eggs/          datos de easter eggs, validación, filtros, capa del mapa, botón de búsqueda
+src/components/    panel lateral (lista, ficha, editor, easter eggs), controles, menú contextual, avisos
 src/i18n/          textos en inglés y español, detección de idioma, formato de números y fechas
 src/map/           configuración de teselas, cámara, eventos del mapa
-scripts/           plugins de Vite: carpeta local de teselas y API de anotaciones
+scripts/           plugins de Vite: carpeta local de teselas, API de anotaciones y búsqueda de easter eggs
+scripts/easter-eggs/  el script de búsqueda: lugares, instrucciones, llamadas a Claude y fusión
 ```
 
 Hecho con React 19, Vite, MapLibre GL JS (mediante react-map-gl), zustand y @tanstack/react-virtual.

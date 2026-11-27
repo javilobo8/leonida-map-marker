@@ -18,7 +18,8 @@
     "start": "vite build && vite preview --port 5173 --host 127.0.0.1",
     "build": "tsc -b && vite build",
     "preview": "vite preview",
-    "typecheck": "tsc -b --noEmit"
+    "typecheck": "tsc -b --noEmit",
+    "eggs:update": "node scripts/easter-eggs/update.ts"
   },
   "dependencies": {
     "@tanstack/react-virtual": "^3.14.28",

@@ -2,7 +2,7 @@
 
 **English** · [Español](README.es.md)
 
-An interactive map of Leonida (GTA VI) for keeping your own annotations. Drop a pin anywhere, give it a title and a description, pick a category, mark it as done, and track everything from a searchable, filterable list.
+An interactive map of Leonida (GTA VI) for keeping your own annotations and hunting easter eggs. Drop a pin anywhere, give it a title and a description, pick a category, mark it as done, and track everything from a searchable, filterable list. A spoiler-free easter egg guide, researched from articles and community guides, sits right next to your notes.
 
 **Live demo:** https://javilobo8.github.io/leonida-map-marker/ · **Source:** https://github.com/javilobo8/leonida-map-marker
 
@@ -16,7 +16,8 @@ The interface is available in **English and Spanish**. It follows your browser l
 - **Edit** in a side panel. Drag the pin or click elsewhere to move it. <kbd>Ctrl</kbd>+<kbd>Enter</kbd> saves and <kbd>Esc</kbd> cancels.
 - **Mark as done** from the list, from the annotation's detail view, or by right-clicking its pin. Undo is offered for completing and deleting.
 - **List** with a progress bar, accent-insensitive search (<kbd>/</kbd>), status and category filters (also applied to the map), and sorting.
-- **Import/export** of all annotations as JSON.
+- **Easter eggs without spoilers**: a second tab lists the easter eggs players have found, showing only where each one starts and what you need (time, weather, story progress…). What it is, the steps and the reward stay behind a *Show spoilers* button. Mark them as found, filter, and see them on the map (exact spot, or the approximate area).
+- **Import/export** of all annotations (and your found easter eggs) as JSON.
 - **Responsive**: on phones the panel becomes a bottom sheet.
 - **Fast with thousands of annotations**:
   - Pins are drawn by WebGL from a single GeoJSON source, updated with small diffs.
@@ -62,6 +63,31 @@ Each annotation looks like this:
 
 Category ids are stored in Spanish (`interes`, `mision`, `coleccionable`, `tienda`, `vehiculo`, `otro`) whatever the interface language. Coordinates are plain latitude/longitude in the map's Web Mercator space: the same values the app copies with right-click › *Copy coordinates*.
 
+## Easter eggs
+
+The list lives in `public/easter-eggs.json`, so it works locally and on GitHub Pages alike. To look for new ones:
+
+```bash
+npm run eggs:update
+```
+
+or click **Check for new ones** in the Easter eggs tab (only when running locally with `npm run dev` or `npm start`).
+
+How it works:
+
+- The research is done by [Claude Code](https://claude.com/claude-code) in headless mode (`claude -p`), so you need the `claude` CLI installed and logged in. It only gets web search and web fetch: it can't touch your files.
+- The script runs TypeScript directly, so it needs Node.js 22.18 or newer (the app itself works with 20.19+).
+- **Phase 1** searches broadly (English and Spanish, outlets, wikis, Reddit…) and lists candidate easter eggs that aren't in the list yet.
+- **Phase 2** researches the candidates in small batches, in parallel: it reads the sources, looks for an independent confirmation, and writes each one up in English and Spanish, split into a spoiler-free part (label, where to start, requirements) and a spoiler part (name, summary, steps, reward, notes, sources).
+- Each egg is marked *confirmed* (two or more independent sources, or clear video), *unconfirmed* or *debunked*. Unconfirmed ones are checked again on later runs.
+- Answers are validated against a JSON schema and **merged**: nothing is ever deleted and ids never change, so your progress survives every update.
+- Map positions are never guessed by the model. It picks the region (and, when it is clearly the same spot, a named place) from a list of the map's place names. The script turns that into an exact point or an approximate area. That list is downloaded from MapGenie's public map data into `data/places.json` (git-ignored) and refreshed weekly.
+- A run takes about 5–15 minutes and, with the default model, costs a few dollars at API list prices (the terminal shows the estimate). With a Claude subscription it counts toward your plan's usage instead. When the budget runs out, the remaining candidates are left for the next run.
+
+Options: `--model opus` (more thorough, slower), `--budget 6` (spending cap per run in USD, default 10), `--parallel 4`, `--dry-run`, `--replay data/easter-eggs/runs/<file>.json` (merge a saved run again), `--refresh-places`, `--verbose` (prints every search and page, which spoils the eggs). Each run's raw answer is saved in `data/easter-eggs/runs/`.
+
+The summaries are written from public guides and always link to them. Treat *unconfirmed* entries with care: guides sometimes disagree.
+
 ## Map tiles
 
 The map imagery is **not** part of this repository.
@@ -91,10 +117,12 @@ Enable it under *Settings › Pages › Source: GitHub Actions*.
 
 ```
 src/annotations/   data model, validation, store (zustand), persistence, WebGL pin layer
-src/components/    side panel (list, detail, editor), map controls, context menu, toasts
+src/eggs/          easter egg data, validation, filters, map layer, update button client
+src/components/    side panel (list, detail, editor, easter eggs), map controls, context menu, toasts
 src/i18n/          English/Spanish UI strings, locale detection, number/date formatting
 src/map/           tile configuration, camera helpers, map events
-scripts/           Vite plugins: local tile folder and the annotations API
+scripts/           Vite plugins: local tile folder, annotations API, easter egg update endpoint
+scripts/easter-eggs/  the research script: place names, prompts, Claude runs, merging
 ```
 
 Built with React 19, Vite, MapLibre GL JS (via react-map-gl), zustand and @tanstack/react-virtual.

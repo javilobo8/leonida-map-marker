@@ -1,0 +1,62 @@
+import type { Map as MapLibreMap } from 'maplibre-gl';
+import { useAnnotations } from '../annotations/store';
+import { getMap } from '../annotations/actions';
+import { useUi } from '../state/ui';
+import { PANEL_GAP, PANEL_WIDTH, flyToPoint, isNarrowViewport, prefersReducedMotion } from '../map/camera';
+import { t } from '../i18n';
+import { useEggData } from './data';
+import type { EasterEgg } from './types';
+
+function findEgg(id: string): EasterEgg | undefined {
+  return useEggData.getState().doc.eggs.find((egg) => egg.id === id);
+}
+
+/** Frames an area circle (zoom to fit it) or flies to an exact point. */
+function showOnMap(map: MapLibreMap, egg: EasterEgg) {
+  const location = egg.location;
+  if (!location) return;
+  if (location.precision === 'exact' || location.radius === 0) {
+    flyToPoint(map, location.lng, location.lat, { panelOpen: true, minZoom: 14 });
+    return;
+  }
+  // Fit the area into the part of the map the panel (or bottom sheet) leaves free.
+  const r = location.radius;
+  const padding = { top: 56, right: 56, bottom: 56, left: 56 };
+  if (useUi.getState().panelOpen) {
+    if (isNarrowViewport()) {
+      const sheet = document.querySelector<HTMLElement>('.panel-shell');
+      padding.top = 24;
+      padding.bottom = (sheet?.offsetHeight ?? map.getContainer().clientHeight * 0.6) + 24;
+    } else {
+      padding.left += PANEL_WIDTH + PANEL_GAP;
+    }
+  }
+  map.fitBounds(
+    [
+      [location.lng - r, location.lat - r],
+      [location.lng + r, location.lat + r],
+    ],
+    { padding, maxZoom: 14, duration: prefersReducedMotion() ? 0 : 900 },
+  );
+}
+
+/** Opens an egg in the panel; from the list it also moves the map to it. */
+export function focusEgg(id: string, { fly = true } = {}) {
+  const egg = findEgg(id);
+  if (!egg) return;
+  const ui = useUi.getState();
+  ui.selectEgg(id);
+  if (!ui.eggsOnMap && egg.location) ui.setEggsOnMap(true);
+  const map = getMap();
+  if (map && fly) showOnMap(map, egg);
+}
+
+export function toggleEggFound(id: string) {
+  const store = useAnnotations.getState();
+  const wasFound = Boolean(store.eggs[id]);
+  store.setEggFound(id, !wasFound);
+  useUi.getState().showToast(wasFound ? t('eggs.toastPending') : t('eggs.toastFound'), {
+    label: t('toast.undo'),
+    run: () => useAnnotations.getState().setEggFound(id, wasFound),
+  });
+}
