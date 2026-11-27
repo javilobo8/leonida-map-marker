@@ -1,0 +1,22 @@
+# Dependencies and build output
+node_modules
+dist
+*.tsbuildinfo
+*.log
+
+# Local environment (e.g. VITE_TILE_BASE_URL=/tiles for a local tile mirror)
+.env.local
+.env.*.local
+
+# Map imagery is third-party (Rockstar Games / MapGenie): never committed
+tiles/
+
+# Your own annotations (written by the local server)
+data/
+
+# Local-only tooling for maintaining a personal tile mirror
+scripts/download-tiles.mjs
+scripts/verify-tiles.mjs
+
+# Test artifacts
+.playwright-mcp
