@@ -18,7 +18,13 @@ import { MapEvents } from './MapEvents';
 import { AnnotationsLayer } from '../annotations/AnnotationsLayer';
 import { DraftMarker } from '../annotations/DraftMarker';
 import { PinTooltip } from '../annotations/PinTooltip';
-import { EggTooltip, EggsLayer } from '../eggs/EggsLayer';
+import { EGG_LAYERS, EggTooltip, EggsLayer } from '../eggs/EggsLayer';
+import { ANNOTATION_LAYERS } from '../annotations/AnnotationsLayer';
+import { REGION_LABEL_LAYERS, REGION_SHAPE_LAYERS, RegionsLayer } from '../regions/RegionsLayer';
+import { keepLayerOrder } from './layerOrder';
+
+/** Overlay layers above the map tiles, bottom to top. */
+const LAYER_STACK = [...REGION_SHAPE_LAYERS, ...EGG_LAYERS, ...REGION_LABEL_LAYERS, ...ANNOTATION_LAYERS];
 import { registerMap } from '../annotations/actions';
 import { PANEL_GAP, PANEL_WIDTH, isNarrowViewport } from './camera';
 
@@ -50,6 +56,7 @@ function MapCanvasImpl() {
     // Flat map: no rotation or tilt from touch or keyboard.
     map.touchZoomRotate.disableRotation();
     map.keyboard.disableRotation();
+    keepLayerOrder(map, LAYER_STACK);
     registerMap(map);
   }, []);
 
@@ -91,6 +98,7 @@ function MapCanvasImpl() {
           />
         </Source>
       ))}
+      <RegionsLayer />
       <EggsLayer />
       <AnnotationsLayer />
       <DraftMarker />

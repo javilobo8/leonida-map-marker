@@ -1,6 +1,6 @@
 import { memo, useEffect, useState } from 'react';
 import { useMap } from 'react-map-gl/maplibre';
-import { FitIcon, MinusIcon, PlusIcon } from './icons';
+import { FitIcon, MinusIcon, PlusIcon, ZonesIcon } from './icons';
 import { ISLAND_BOUNDS, MAX_BOUNDS, MAX_ZOOM, MIN_ZOOM } from '../map/config';
 import { PANEL_GAP, PANEL_WIDTH, isNarrowViewport, prefersReducedMotion } from '../map/camera';
 import { useUi } from '../state/ui';
@@ -20,6 +20,25 @@ function effectiveMinZoom(width: number, height: number): number {
   const byWidth = Math.log2((width * 360) / (512 * (east - west)));
   const byHeight = Math.log2(height / (512 * (mercatorY(south) - mercatorY(north))));
   return Math.max(MIN_ZOOM, byWidth, byHeight);
+}
+
+function ZonesToggle() {
+  const t = useT();
+  const on = useUi((s) => s.regionsOnMap);
+  const setOn = useUi((s) => s.setRegionsOnMap);
+  const label = on ? t('controls.zonesHide') : t('controls.zonesShow');
+  return (
+    <button
+      type="button"
+      className={on ? 'icon-btn glass is-on' : 'icon-btn glass'}
+      aria-pressed={on}
+      onClick={() => setOn(!on)}
+      title={`${label} (Z)`}
+    >
+      <ZonesIcon />
+      <span className="sr-only">{label}</span>
+    </button>
+  );
 }
 
 function MapControlsImpl() {
@@ -71,6 +90,7 @@ function MapControlsImpl() {
 
   return (
     <div className="controls" role="group" aria-label={t('controls.group')}>
+      <ZonesToggle />
       <button type="button" className="icon-btn glass" onClick={fit} title={t('controls.fit')}>
         <FitIcon />
         <span className="sr-only">{t('controls.fit')}</span>

@@ -55,6 +55,8 @@ interface UiState {
   /** Also list eggs shown to be fake. */
   showDebunked: boolean;
   eggsOnMap: boolean;
+  /** Zone borders and names on the map. */
+  regionsOnMap: boolean;
   /** Eggs whose spoilers are on screen. Never saved: every visit starts hidden. */
   revealed: Record<string, true>;
 
@@ -86,6 +88,7 @@ interface UiState {
   setEggFilter: (filter: EggFilter) => void;
   setShowDebunked: (show: boolean) => void;
   setEggsOnMap: (show: boolean) => void;
+  setRegionsOnMap: (show: boolean) => void;
   setRevealed: (id: string, revealed: boolean) => void;
 }
 
@@ -97,6 +100,7 @@ interface Prefs {
   sort: SortOrder;
   tab: PanelTab;
   eggsOnMap: boolean;
+  regionsOnMap: boolean;
 }
 
 function readPrefs(): Partial<Prefs> {
@@ -108,6 +112,7 @@ function readPrefs(): Partial<Prefs> {
       sort: raw.sort === 'title' || raw.sort === 'pending' ? raw.sort : 'recent',
       tab: raw.tab === 'eggs' ? 'eggs' : 'annotations',
       eggsOnMap: typeof raw.eggsOnMap === 'boolean' ? raw.eggsOnMap : undefined,
+      regionsOnMap: typeof raw.regionsOnMap === 'boolean' ? raw.regionsOnMap : undefined,
     };
   } catch {
     return {};
@@ -140,6 +145,7 @@ export const useUi = create<UiState>()((set, get) => ({
   eggFilter: 'all',
   showDebunked: false,
   eggsOnMap: prefs.eggsOnMap ?? true,
+  regionsOnMap: prefs.regionsOnMap ?? true,
   revealed: {},
 
   setLayer: (layer) => set({ layer }),
@@ -211,6 +217,7 @@ export const useUi = create<UiState>()((set, get) => ({
   setEggFilter: (eggFilter) => set({ eggFilter }),
   setShowDebunked: (showDebunked) => set({ showDebunked }),
   setEggsOnMap: (eggsOnMap) => set({ eggsOnMap }),
+  setRegionsOnMap: (regionsOnMap) => set({ regionsOnMap }),
   setRevealed: (id, revealed) => {
     const next = { ...get().revealed };
     if (revealed) next[id] = true;
@@ -228,7 +235,8 @@ useUi.subscribe((state, prev) => {
     state.panelOpen === prev.panelOpen &&
     state.sort === prev.sort &&
     state.tab === prev.tab &&
-    state.eggsOnMap === prev.eggsOnMap
+    state.eggsOnMap === prev.eggsOnMap &&
+    state.regionsOnMap === prev.regionsOnMap
   ) {
     return;
   }
@@ -239,6 +247,7 @@ useUi.subscribe((state, prev) => {
       sort: state.sort,
       tab: state.tab,
       eggsOnMap: state.eggsOnMap,
+      regionsOnMap: state.regionsOnMap,
     };
     localStorage.setItem(PREFS_KEY, JSON.stringify(next));
   } catch {

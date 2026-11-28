@@ -4,11 +4,29 @@ import { CopyIcon } from './icons';
 import { formatCoords, type LngLatLike } from './format';
 import { copyCoords } from '../annotations/actions';
 import { useT } from '../i18n';
+import { regionAt, useRegions } from '../regions/data';
 
 interface Readout {
   cursor: LngLatLike | null;
   center: LngLatLike;
   zoom: number;
+}
+
+/** "Downtown · Vice City": the zone under the cursor (or the map centre). */
+function ZoneName({ lng, lat }: LngLatLike) {
+  const t = useT();
+  const ready = useRegions((s) => s.doc !== null);
+  const region = ready ? regionAt(lng, lat) : null;
+  if (!region) return null;
+  return (
+    <>
+      <span className="status__zone" title={t('status.zone')}>
+        <span className="status__zone-name">{region.name}</span>
+        {region.parent && <span className="status__zone-parent">{region.parent}</span>}
+      </span>
+      <span className="status__sep" aria-hidden="true" />
+    </>
+  );
 }
 
 /**
@@ -59,6 +77,7 @@ function StatusBarImpl() {
 
   return (
     <div className="status glass">
+      <ZoneName lng={coords.lng} lat={coords.lat} />
       <button
         type="button"
         className="status__coords"

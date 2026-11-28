@@ -158,6 +158,12 @@ kbd {
   color: var(--flamingo);
 }
 
+/* Map overlay toggles (zones): lit when the overlay is on. */
+.icon-btn.is-on {
+  color: var(--flamingo);
+  border-color: color-mix(in srgb, var(--flamingo) 45%, transparent);
+}
+
 .icon-btn:disabled {
   color: var(--text-muted);
   opacity: 0.4;
@@ -1563,6 +1569,29 @@ kbd {
   background: var(--line);
 }
 
+.status__zone {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  max-width: 260px;
+  padding-left: 12px;
+  overflow: hidden;
+}
+
+.status__zone-name {
+  color: var(--text);
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.status__zone-parent {
+  color: var(--text-faint);
+  font-size: 12px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
 /* ---------- Attribution ---------- */
 .attribution {
   position: absolute;
@@ -2372,6 +2401,17 @@ h4.egg-section__title {
     left: var(--gutter);
     transform: none;
     bottom: calc(var(--gutter) + 4px);
+  }
+
+  /* Little room: the zone replaces the zoom readout. */
+  .status__zone-parent,
+  .status__sep:has(+ .status__zoom),
+  .status__zoom {
+    display: none;
+  }
+
+  .status__zone {
+    max-width: 130px;
   }
 
   .attribution {

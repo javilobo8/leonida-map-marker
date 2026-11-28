@@ -19,7 +19,8 @@
     "build": "tsc -b && vite build",
     "preview": "vite preview",
     "typecheck": "tsc -b --noEmit",
-    "eggs:update": "node scripts/easter-eggs/update.ts"
+    "eggs:update": "node scripts/easter-eggs/update.ts",
+    "regions:update": "node scripts/regions.ts"
   },
   "dependencies": {
     "@tanstack/react-virtual": "^3.14.28",

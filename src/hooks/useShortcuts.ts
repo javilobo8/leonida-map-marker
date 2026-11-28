@@ -14,7 +14,7 @@ function isTyping(target: EventTarget | null): boolean {
 
 /**
  * Global keyboard shortcuts. Ignored while typing in a field.
- *   N  new annotation      /  search      L  show/hide panel
+ *   N  new annotation      /  search      L  show/hide panel      Z  zones
  *   Esc cancel placing, close the open annotation
  */
 export function useShortcuts() {
@@ -44,6 +44,11 @@ export function useShortcuts() {
           if (ui.draft) return;
           e.preventDefault();
           ui.setPanelOpen(!ui.panelOpen);
+          break;
+        case 'z':
+        case 'Z':
+          e.preventDefault();
+          ui.setRegionsOnMap(!ui.regionsOnMap);
           break;
         case 'Escape':
           if (ui.menu) return;

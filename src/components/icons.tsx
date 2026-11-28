@@ -267,3 +267,10 @@ export const AreaIcon = (p: IconProps) => (
     <circle cx="12" cy="12" r="2" />
   </svg>
 );
+
+export const ZonesIcon = (p: IconProps) => (
+  <svg {...base(p)}>
+    <path d="M3.5 6.5l5-2 7 2.5 5-2v13l-5 2-7-2.5-5 2z" />
+    <path d="M8.5 4.5v13M15.5 7v13" strokeDasharray="2.5 2" />
+  </svg>
+);

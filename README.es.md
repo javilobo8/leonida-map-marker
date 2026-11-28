@@ -16,6 +16,7 @@ La interfaz está en **español e inglés**. Usa el idioma de tu navegador, y pu
 - **Editar** en el panel lateral. Arrastra el pin o haz clic en otro punto para moverla. <kbd>Ctrl</kbd>+<kbd>Enter</kbd> guarda y <kbd>Esc</kbd> cancela.
 - **Completar** desde la lista, desde la ficha de la anotación o con clic derecho en su pin. Completar y borrar se pueden deshacer.
 - **Lista** con barra de progreso, búsqueda sin distinguir tildes (<kbd>/</kbd>), filtros por estado y categoría (también filtran el mapa) y orden.
+- **Zonas y barrios**: los nombres de condados, áreas y barrios aparecen sobre el mapa con una tipografía de estilo GTA, con más detalle cuanto más te acercas. Los bordes son discretos y la zona bajo el cursor se resalta. La barra inferior indica en qué zona estás. Se muestran u ocultan con el botón del mapa o con <kbd>Z</kbd>.
 - **Easter eggs sin spoilers**: una segunda pestaña reúne los easter eggs que ha encontrado la comunidad. De cada uno solo ves dónde empieza y qué necesitas (hora, clima, progreso de la historia…). Qué es, los pasos y la recompensa quedan tras el botón *Mostrar spoilers*. Márcalos como encontrados, fíltralos y míralos en el mapa (punto exacto o zona aproximada).
 - **Importar y exportar** todas las anotaciones (y los easter eggs que hayas encontrado) en JSON.
 - **Adaptado al móvil**: en el teléfono el panel se abre como una hoja desde abajo.
@@ -40,6 +41,7 @@ npm start        # build de producción + servidor local (más rápido con mucha
 | <kbd>N</kbd> | Nueva anotación (después, clic en el mapa) |
 | <kbd>/</kbd> | Buscar |
 | <kbd>L</kbd> | Mostrar u ocultar el panel |
+| <kbd>Z</kbd> | Mostrar u ocultar zonas y barrios |
 | <kbd>Esc</kbd> | Cancelar la colocación, cerrar la anotación abierta |
 | Clic derecho | Menú del mapa: añadir aquí, copiar coordenadas, centrar, acercar |
 
@@ -107,6 +109,16 @@ La respuesta completa de cada búsqueda se guarda en `data/easter-eggs/runs/`.
 
 Los resúmenes salen de guías públicas y siempre enlazan a ellas. Ten cuidado con los *sin confirmar*: a veces las guías no coinciden.
 
+## Zonas
+
+`public/regions.json` contiene los límites y nombres de los 5 condados, 51 áreas y 55 barrios y lugares de Leonida. Salen de los datos del mapa de MapGenie; su API no se puede leer desde otra web, así que se guarda una copia en el repositorio. Para actualizarla:
+
+```bash
+npm run regions:update
+```
+
+Los límites los dibujó MapGenie a mano y solo siguen aproximadamente costas y calles. Por eso el mapa los traza finos y da protagonismo a los nombres. Los nombres usan la tipografía de estilo GTA de MapGenie, que se carga desde sus servidores igual que las teselas.
+
 ## Teselas del mapa
 
 La imagen del mapa **no** forma parte de este repositorio.
@@ -137,11 +149,13 @@ Se activa en *Settings › Pages › Source: GitHub Actions*.
 ```
 src/annotations/   modelo de datos, validación, estado (zustand), guardado, capa WebGL de pines
 src/eggs/          datos de easter eggs, validación, filtros, capa del mapa, botón de búsqueda
+src/regions/       zonas y barrios: datos, búsqueda de la zona de un punto, capas del mapa
 src/components/    panel lateral (lista, ficha, editor, easter eggs), controles, menú contextual, avisos
 src/i18n/          textos en inglés y español, detección de idioma, formato de números y fechas
 src/map/           configuración de teselas, cámara, eventos del mapa
 scripts/           plugins de Vite: carpeta local de teselas, API de anotaciones y búsqueda de easter eggs
 scripts/easter-eggs/  el script de búsqueda: lugares, instrucciones, llamadas a Claude y fusión
+scripts/regions.ts exportación de zonas (public/regions.json)
 ```
 
 Hecho con React 19, Vite, MapLibre GL JS (mediante react-map-gl), zustand y @tanstack/react-virtual.
@@ -151,7 +165,7 @@ Hecho con React 19, Vite, MapLibre GL JS (mediante react-map-gl), zustand y @tan
 Proyecto no oficial hecho por fans, sin relación con Rockstar Games, Take-Two Interactive ni MapGenie, y sin su respaldo.
 
 - Grand Theft Auto, el mapa de Leonida y todas las imágenes relacionadas pertenecen a sus respectivos propietarios.
-- Las teselas del mapa las sirve MapGenie y siguen siendo propiedad suya y de Rockstar.
+- Las teselas del mapa las sirve MapGenie y siguen siendo propiedad suya y de Rockstar. Los límites de las zonas y la tipografía de los nombres también vienen de MapGenie.
 - La licencia MIT de este repositorio cubre solo el código fuente.
 
 Si representas a un titular de derechos y quieres que se cambie o retire algo, [abre una incidencia](https://github.com/javilobo8/leonida-map-marker/issues).

@@ -9,11 +9,8 @@
  */
 import { mkdir, readFile, rename, writeFile } from 'node:fs/promises';
 import { dirname } from 'node:path';
+import { fetchCategories, fetchMapData, type RawRegion } from '../mapgenie.ts';
 
-const MAP_PAGE = 'https://mapgenie.io/grand-theft-auto-6/maps/leonida';
-const MAP_DATA = 'https://mapgenie.io/api/v1/maps/1100/data';
-const USER_AGENT =
-  'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36';
 const MAX_AGE_MS = 7 * 24 * 60 * 60 * 1000;
 
 /** Categories that are generic or numbered collectibles: no use as a place name. */
@@ -77,70 +74,6 @@ export interface Places {
   places: Place[];
 }
 
-interface RawRegion {
-  id: number;
-  parent_region_id: number | null;
-  title: string;
-  center_x: string;
-  center_y: string;
-  features?: { geometry?: { type?: string; coordinates?: number[][][] | number[][][][] } }[];
-}
-
-interface RawLocation {
-  id: number;
-  category_id: number;
-  region_id: number | null;
-  title: string;
-  latitude: string;
-  longitude: string;
-}
-
-interface RawCategory {
-  id: number;
-  title: string;
-  group: string;
-}
-
-async function fetchText(url: string, accept: string): Promise<string> {
-  const res = await fetch(url, {
-    headers: { 'User-Agent': USER_AGENT, Accept: accept, Referer: MAP_PAGE },
-    signal: AbortSignal.timeout(30_000),
-  });
-  if (!res.ok) throw new Error(`${url}: HTTP ${res.status}`);
-  return res.text();
-}
-
-/** Category names live in the map page (`window.mapData = {...}`), not in the data API. */
-async function fetchCategories(): Promise<Map<number, RawCategory>> {
-  const html = await fetchText(MAP_PAGE, 'text/html');
-  const marker = html.indexOf('window.mapData');
-  if (marker < 0) throw new Error('mapData not found in the map page');
-  const start = html.indexOf('{', marker);
-  // Walk to the matching brace; strings may contain braces, so track quotes.
-  let depth = 0;
-  let inString = false;
-  let end = start;
-  for (; end < html.length; end++) {
-    const ch = html[end];
-    if (inString) {
-      if (ch === '\\') end++;
-      else if (ch === '"') inString = false;
-    } else if (ch === '"') inString = true;
-    else if (ch === '{') depth++;
-    else if (ch === '}' && --depth === 0) break;
-  }
-  const mapData = JSON.parse(html.slice(start, end + 1)) as {
-    groups: { title: string; categories: { id: number; title: string }[] }[];
-  };
-  const out = new Map<number, RawCategory>();
-  for (const group of mapData.groups) {
-    for (const category of group.categories) {
-      out.set(category.id, { id: category.id, title: category.title, group: group.title });
-    }
-  }
-  return out;
-}
-
 function polygonArea(ring: number[][]): number {
   let sum = 0;
   for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
@@ -166,12 +99,7 @@ function regionRadius(region: RawRegion): number {
 const round = (value: number) => Math.round(value * 1e6) / 1e6;
 
 async function download(): Promise<Places> {
-  const [categories, data] = await Promise.all([
-    fetchCategories(),
-    fetchText(MAP_DATA, 'application/json').then(
-      (body) => JSON.parse(body) as { regions: RawRegion[]; locations: RawLocation[] },
-    ),
-  ]);
+  const [categories, data] = await Promise.all([fetchCategories(), fetchMapData()]);
 
   const rawById = new Map(data.regions.map((region) => [region.id, region]));
   const pathOf = (region: RawRegion): string[] => {

@@ -16,6 +16,7 @@ The interface is available in **English and Spanish**. It follows your browser l
 - **Edit** in a side panel. Drag the pin or click elsewhere to move it. <kbd>Ctrl</kbd>+<kbd>Enter</kbd> saves and <kbd>Esc</kbd> cancels.
 - **Mark as done** from the list, from the annotation's detail view, or by right-clicking its pin. Undo is offered for completing and deleting.
 - **List** with a progress bar, accent-insensitive search (<kbd>/</kbd>), status and category filters (also applied to the map), and sorting.
+- **Zones and neighbourhoods**: county, area and neighbourhood names on top of the map in a GTA-style typeface, more detail as you zoom in, with soft borders and the zone under the cursor highlighted. The status bar tells you which zone you're in. Toggle them with the map button or <kbd>Z</kbd>.
 - **Easter eggs without spoilers**: a second tab lists the easter eggs players have found, showing only where each one starts and what you need (time, weather, story progress…). What it is, the steps and the reward stay behind a *Show spoilers* button. Mark them as found, filter, and see them on the map (exact spot, or the approximate area).
 - **Import/export** of all annotations (and your found easter eggs) as JSON.
 - **Responsive**: on phones the panel becomes a bottom sheet.
@@ -40,6 +41,7 @@ npm start        # production build + local server (faster with many annotations
 | <kbd>N</kbd> | New annotation (then click on the map) |
 | <kbd>/</kbd> | Search |
 | <kbd>L</kbd> | Show / hide the side panel |
+| <kbd>Z</kbd> | Show / hide zones and neighbourhoods |
 | <kbd>Esc</kbd> | Cancel placing, close the open annotation |
 | Right-click | Map menu: add here, copy coordinates, center, zoom in |
 
@@ -88,6 +90,16 @@ Options: `--model opus` (more thorough, slower), `--budget 6` (spending cap per 
 
 The summaries are written from public guides and always link to them. Treat *unconfirmed* entries with care: guides sometimes disagree.
 
+## Zones
+
+`public/regions.json` holds the borders and names of Leonida's 5 counties, 51 areas and 55 neighbourhoods and places, taken from MapGenie's map data (their API can't be read from another website, so a copy is kept in the repository). Refresh it with:
+
+```bash
+npm run regions:update
+```
+
+The borders are hand-drawn by MapGenie and only roughly follow coasts and streets, so the map draws them thin and keeps the names prominent. Names use MapGenie's GTA-style font, loaded from their servers like the map tiles.
+
 ## Map tiles
 
 The map imagery is **not** part of this repository.
@@ -118,11 +130,13 @@ Enable it under *Settings › Pages › Source: GitHub Actions*.
 ```
 src/annotations/   data model, validation, store (zustand), persistence, WebGL pin layer
 src/eggs/          easter egg data, validation, filters, map layer, update button client
+src/regions/       zones and neighbourhoods: data, point-in-zone lookup, map layers
 src/components/    side panel (list, detail, editor, easter eggs), map controls, context menu, toasts
 src/i18n/          English/Spanish UI strings, locale detection, number/date formatting
 src/map/           tile configuration, camera helpers, map events
 scripts/           Vite plugins: local tile folder, annotations API, easter egg update endpoint
 scripts/easter-eggs/  the research script: place names, prompts, Claude runs, merging
+scripts/regions.ts the zones export (public/regions.json)
 ```
 
 Built with React 19, Vite, MapLibre GL JS (via react-map-gl), zustand and @tanstack/react-virtual.
@@ -132,7 +146,7 @@ Built with React 19, Vite, MapLibre GL JS (via react-map-gl), zustand and @tanst
 This is an unofficial fan project, not affiliated with or endorsed by Rockstar Games, Take-Two Interactive or MapGenie.
 
 - Grand Theft Auto, the map of Leonida and all related imagery are the property of their respective owners.
-- The map tiles are served by MapGenie and remain their and Rockstar's property.
+- The map tiles are served by MapGenie and remain their and Rockstar's property. The zone borders and the label font also come from MapGenie.
 - The MIT license in this repository applies to the source code only.
 
 If you represent a rights holder and want something changed or removed, please [open an issue](https://github.com/javilobo8/leonida-map-marker/issues).

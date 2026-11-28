@@ -18,6 +18,8 @@ const AREA_FILL_LAYER = 'eggs-area-fill';
 const AREA_LINE_LAYER = 'eggs-area-line';
 /** Hit-test order for clicks: topmost first. */
 export const EGG_INTERACTIVE_LAYERS = [EGG_SELECTED_LAYER, EGG_PIN_LAYER];
+/** Drawing order, bottom to top. */
+export const EGG_LAYERS = [AREA_FILL_LAYER, AREA_LINE_LAYER, EGG_PIN_LAYER, EGG_SELECTED_LAYER];
 
 interface EggPointProps {
   id: string;
@@ -43,7 +45,12 @@ function offsetExpression(offsets: Map<string, [number, number]>) {
   return pairs.length ? ['match', ['get', 'slot'], ...pairs, ['literal', [0, 0]]] : ['literal', [0, 0]];
 }
 
-/** Eggs that share a position are spread on a small ring, so each stays clickable. */
+/**
+ * Pixel offsets for the egg markers. Area eggs sit at their zone's centre,
+ * which is exactly where the zone's name is drawn: move them just below it.
+ * Eggs sharing a position are fanned out on a small ring, so each stays
+ * clickable.
+ */
 function spreadOffsets(eggs: EasterEgg[]): Map<string, [number, number]> {
   const groups = new Map<string, EasterEgg[]>();
   for (const egg of eggs) {
@@ -55,14 +62,11 @@ function spreadOffsets(eggs: EasterEgg[]): Map<string, [number, number]> {
   }
   const out = new Map<string, [number, number]>();
   for (const group of groups.values()) {
-    if (group.length === 1) {
-      out.set(group[0].id, [0, 0]);
-      continue;
-    }
-    const radius = Math.min(12 + group.length * 2.5, 30);
+    const radius = group.length === 1 ? 0 : Math.min(12 + group.length * 2.5, 30);
+    const belowLabel = group[0].location!.precision === 'area' ? 26 + radius : 0;
     group.forEach((egg, index) => {
       const angle = (index / group.length) * Math.PI * 2 - Math.PI / 2;
-      out.set(egg.id, [Math.round(Math.cos(angle) * radius), Math.round(Math.sin(angle) * radius)]);
+      out.set(egg.id, [Math.round(Math.cos(angle) * radius), Math.round(Math.sin(angle) * radius + belowLabel)]);
     });
   }
   return out;
@@ -164,26 +168,6 @@ function EggsLayerImpl() {
     () => ['==', ['get', 'id'], selectedId ?? ''] as FilterSpecification,
     [selectedId],
   );
-
-  // Layers are added in whatever order their sources become ready: keep the
-  // egg layers right below the annotations (and so above the map tiles).
-  useEffect(() => {
-    const map = mapRef?.getMap();
-    if (!map) return;
-    const order = [AREA_FILL_LAYER, AREA_LINE_LAYER, EGG_PIN_LAYER, EGG_SELECTED_LAYER];
-    const fix = () => {
-      const ids = map.getStyle()?.layers.map((layer) => layer.id) ?? [];
-      const anchor = ids.findIndex((id) => id.startsWith('annotations-'));
-      if (anchor < 0 || order.some((id) => !ids.includes(id))) return;
-      const inPlace = order.every((id, i) => ids[anchor - order.length + i] === id);
-      if (!inPlace) for (const id of order) map.moveLayer(id, ids[anchor]);
-    };
-    fix();
-    map.on('styledata', fix);
-    return () => {
-      map.off('styledata', fix);
-    };
-  }, [mapRef]);
 
   useEffect(() => {
     const map = mapRef?.getMap();

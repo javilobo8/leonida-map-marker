@@ -22,6 +22,8 @@ const HALO_LAYER = 'annotations-halo';
 const DOT_LAYER = 'annotations-dots';
 /** Hit-test order: topmost first. */
 export const INTERACTIVE_LAYERS = [SELECTED_LAYER, PIN_LAYER, DOT_LAYER];
+/** Drawing order, bottom to top. */
+export const ANNOTATION_LAYERS = [HALO_LAYER, DOT_LAYER, PIN_LAYER, SELECTED_LAYER];
 /** Below this zoom, colliding pins are hidden (their dot stays visible). */
 const DECLUTTER_UNTIL_ZOOM = 13;
 

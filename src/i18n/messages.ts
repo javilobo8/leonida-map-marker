@@ -28,7 +28,7 @@ const es = {
   'fullscreen.exit': 'Salir de pantalla completa',
   'fullscreen.denied': 'El navegador no permite pantalla completa aquí.',
 
-  'attribution.imagery': 'Imagen del mapa: Rockstar Games, vía',
+  'attribution.imagery': 'Mapa y zonas: Rockstar Games, vía',
   'github.source': 'Código en GitHub',
   'github.short': 'GitHub',
   'language.label': 'Idioma',
@@ -42,6 +42,9 @@ const es = {
   'controls.fit': 'Ver toda Leonida',
   'controls.zoomIn': 'Acercar',
   'controls.zoomOut': 'Alejar',
+  'controls.zonesShow': 'Mostrar zonas y barrios',
+  'controls.zonesHide': 'Ocultar zonas y barrios',
+  'status.zone': 'Zona',
 
   'menu.mapOptions': 'Opciones del mapa',
   'menu.addHere': 'Añadir anotación aquí',
@@ -251,7 +254,7 @@ const en: Messages = {
   'fullscreen.exit': 'Exit full screen',
   'fullscreen.denied': 'The browser doesn’t allow full screen here.',
 
-  'attribution.imagery': 'Map imagery: Rockstar Games, via',
+  'attribution.imagery': 'Map and zones: Rockstar Games, via',
   'github.source': 'Source on GitHub',
   'github.short': 'GitHub',
   'language.label': 'Language',
@@ -265,6 +268,9 @@ const en: Messages = {
   'controls.fit': 'Show all of Leonida',
   'controls.zoomIn': 'Zoom in',
   'controls.zoomOut': 'Zoom out',
+  'controls.zonesShow': 'Show zones and neighbourhoods',
+  'controls.zonesHide': 'Hide zones and neighbourhoods',
+  'status.zone': 'Zone',
 
   'menu.mapOptions': 'Map options',
   'menu.addHere': 'Add annotation here',

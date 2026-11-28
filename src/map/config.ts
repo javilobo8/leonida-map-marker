@@ -87,8 +87,16 @@ export const MAX_BOUNDS: [number, number, number, number] = [
 export const MIN_ZOOM = 7.4;
 export const MAX_ZOOM = 16.5;
 
+/**
+ * Fonts for map labels (zone names), as MapLibre glyph tiles. MapGenie serves
+ * the GTA-style "gtaartdeco-bold" face openly, like the map tiles.
+ */
+export const GLYPHS_URL = 'https://media.mapgenie.io/v2/assets/prod/glyphs/{fontstack}/{range}.pbf';
+export const LABEL_FONT = ['gtaartdeco-bold'];
+
 export const BASE_STYLE: StyleSpecification = {
   version: 8,
+  glyphs: GLYPHS_URL,
   sources: {},
   layers: [],
 };

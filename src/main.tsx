@@ -6,9 +6,11 @@ import './styles.css';
 import App from './App';
 import { startPersistence } from './annotations/persistence';
 import { loadEggs } from './eggs/data';
+import { loadRegions } from './regions/data';
 
 void startPersistence();
 loadEggs();
+loadRegions();
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
