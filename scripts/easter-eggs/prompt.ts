@@ -58,6 +58,8 @@ export const discoverySchema = {
 export interface DiscoveryInput {
   today: string;
   existing: EasterEgg[];
+  /** Optional theme to dig into this run, e.g. "references to films and TV". */
+  focus?: string;
 }
 
 function knownList(existing: EasterEgg[]): string {
@@ -67,7 +69,16 @@ function knownList(existing: EasterEgg[]): string {
     .join('\n');
 }
 
-export function buildDiscoveryPrompt({ today, existing }: DiscoveryInput): string {
+function focusSection(focus?: string): string {
+  if (!focus) return '';
+  return `
+FOCUS FOR THIS RUN
+Dig deep into this kind of easter egg: ${focus}.
+Spend most of your searches on it, in English and Spanish, with several different phrasings and specific sub-themes, and follow the leads you find (threads, videos, wiki categories). Still report any other new easter egg you come across. Keep it to about 25 searches and 30 pages, then answer.
+`;
+}
+
+export function buildDiscoveryPrompt({ today, existing, focus }: DiscoveryInput): string {
   return `${CONTEXT(today)}
 
 YOUR JOB (phase 1 of 2: discovery)
@@ -82,6 +93,7 @@ HOW TO SEARCH
 
 ${SOURCE_RULES}
 
+${focusSection(focus)}
 KNOWN EASTER EGGS (already in the dataset)
 ${knownList(existing)}
 

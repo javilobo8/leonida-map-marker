@@ -111,7 +111,8 @@ export function mergeEggs(
   now = Date.now(),
 ): MergeResult {
   const eggs = current.eggs.map((egg) => ({ ...egg }));
-  const byId = new Map(eggs.map((egg) => [egg.id, egg]));
+  // Ids of merged duplicates point at the egg they were merged into.
+  const byId = new Map(eggs.flatMap((egg) => [egg.id, ...egg.aliases].map((id) => [id, egg] as const)));
   const byName = new Map(eggs.map((egg) => [normalizeName(egg.name.en), egg]));
   const added: EasterEgg[] = [];
   const updated: EasterEgg[] = [];
@@ -170,6 +171,7 @@ export function mergeEggs(
         egg.area = target.area;
       }
       egg.sources = mergeSources(egg.sources, target.sources);
+      egg.aliases = target.aliases;
     }
     // "Confirmed" needs two different sites, whatever the model says.
     if (egg.status === 'confirmed' && new Set(egg.sources.map((source) => hostOf(source.url))).size < 2) {

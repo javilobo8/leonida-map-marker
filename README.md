@@ -86,7 +86,9 @@ How it works:
 - Map positions are never guessed by the model. It picks the region (and, when it is clearly the same spot, a named place) from a list of the map's place names. The script turns that into an exact point or an approximate area. That list is downloaded from MapGenie's public map data into `data/places.json` (git-ignored) and refreshed weekly.
 - A run takes about 5–15 minutes and, with the default model, costs a few dollars at API list prices (the terminal shows the estimate). With a Claude subscription it counts toward your plan's usage instead. When the budget runs out, the remaining candidates are left for the next run.
 
-Options: `--model opus` (more thorough, slower), `--budget 6` (spending cap per run in USD, default 10), `--parallel 4`, `--dry-run`, `--replay data/easter-eggs/runs/<file>.json` (merge a saved run again), `--refresh-places`, `--verbose` (prints every search and page, which spoils the eggs). Each run's raw answer is saved in `data/easter-eggs/runs/`.
+Options: `--focus "references to films and TV"` (dig into one kind of easter egg), `--model opus` (more thorough, slower), `--budget 6` (spending cap per run in USD, default 10), `--parallel 4`, `--dry-run`, `--replay data/easter-eggs/runs/<file>.json` (merge a saved run again), `--refresh-places`, `--verbose` (prints every search and page, which spoils the eggs). Each run's raw answer is saved in `data/easter-eggs/runs/`.
+
+Sometimes two guides describe the same easter egg under different names. Merge them with `npm run eggs:merge -- <id-to-keep> <duplicate-id>`. The kept egg takes the better-sourced description and all the sources. The duplicate's id becomes an alias, so progress saved under it still counts, and a later run that finds it again updates the kept egg.
 
 The summaries are written from public guides and always link to them. Treat *unconfirmed* entries with care: guides sometimes disagree.
 

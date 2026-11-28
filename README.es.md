@@ -97,6 +97,7 @@ Opciones:
 
 | Opción | Qué hace |
 | --- | --- |
+| `--focus "referencias a películas"` | Centra la búsqueda en un tipo de easter egg |
 | `--model opus` | Búsqueda más exhaustiva y más lenta |
 | `--budget 6` | Límite de gasto por búsqueda, en dólares (10 por defecto) |
 | `--parallel 4` | Grupos que se investigan a la vez |
@@ -106,6 +107,12 @@ Opciones:
 | `--verbose` | Muestra cada búsqueda y cada página; destripa los easter eggs |
 
 La respuesta completa de cada búsqueda se guarda en `data/easter-eggs/runs/`.
+
+A veces dos guías describen el mismo easter egg con nombres distintos. Se fusionan con `npm run eggs:merge -- <id-que-se-queda> <id-duplicado>`:
+
+- el que se queda toma la descripción con mejores fuentes y todas las fuentes de los dos;
+- el identificador del duplicado pasa a ser un alias, así que el progreso guardado con él sigue contando;
+- si una búsqueda posterior lo vuelve a encontrar, actualiza el que se quedó.
 
 Los resúmenes salen de guías públicas y siempre enlazan a ellas. Ten cuidado con los *sin confirmar*: a veces las guías no coinciden.
 

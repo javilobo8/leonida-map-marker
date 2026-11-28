@@ -1,7 +1,7 @@
 import { memo, useEffect, useRef } from 'react';
 import { useUi } from '../../state/ui';
 import { useAnnotations } from '../../annotations/store';
-import { text, useEgg } from '../../eggs/query';
+import { foundOf, text, useEgg } from '../../eggs/query';
 import { focusEgg, toggleEggFound } from '../../eggs/actions';
 import type { EasterEgg } from '../../eggs/types';
 import { formatDate, useLocale, useT } from '../../i18n';
@@ -90,7 +90,7 @@ function EggDetailViewImpl({ id }: { id: string }) {
   const t = useT();
   const locale = useLocale();
   const egg = useEgg(id);
-  const found = useAnnotations((s) => s.eggs[id]);
+  const found = useAnnotations((s) => (egg ? foundOf(egg, s.eggs) : undefined));
   const selectEgg = useUi((s) => s.selectEgg);
   const revealed = useUi((s) => Boolean(s.revealed[id]));
   const headingRef = useRef<HTMLHeadingElement>(null);

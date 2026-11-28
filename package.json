@@ -20,7 +20,8 @@
     "preview": "vite preview",
     "typecheck": "tsc -b --noEmit",
     "eggs:update": "node scripts/easter-eggs/update.ts",
-    "regions:update": "node scripts/regions/index.ts"
+    "regions:update": "node scripts/regions/index.ts",
+    "eggs:merge": "node scripts/easter-eggs/merge-duplicates.ts"
   },
   "dependencies": {
     "@tanstack/react-virtual": "^3.14.28",

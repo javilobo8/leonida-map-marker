@@ -114,6 +114,9 @@ export function sanitizeEgg(value: unknown, now = Date.now()): EasterEgg | null 
     reward: sanitizeLocalized(value.reward),
     notes: sanitizeLocalized(value.notes),
     sources: sanitizeSources(value.sources),
+    aliases: Array.isArray(value.aliases)
+      ? value.aliases.map((alias) => text(alias, 80)).filter((alias) => alias && alias !== id).slice(0, 10)
+      : [],
     firstSeenAt,
     updatedAt: isNumber(value.updatedAt) ? value.updatedAt : firstSeenAt,
   };

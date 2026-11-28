@@ -21,7 +21,7 @@ function MetaIcon({ Icon, label }: { Icon: ComponentType<SVGProps<SVGSVGElement>
 function EggRowImpl({ egg }: { egg: EasterEgg }) {
   const t = useT();
   const locale = useLocale();
-  const found = useEggFound(egg.id);
+  const found = Boolean(useEggFound(egg));
   const hovered = useUi((s) => s.hoveredEggId === egg.id);
   const selected = useUi((s) => s.selectedEggId === egg.id);
   const label = text(egg.label, locale);

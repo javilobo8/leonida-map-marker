@@ -4,6 +4,7 @@ import { normalize } from '../annotations/query';
 import { useUi, type EggFilter } from '../state/ui';
 import { collator, useLocale, type Locale } from '../i18n';
 import { useEggData } from './data';
+import type { EggProgress } from '../annotations/types';
 import type { EasterEgg, Localized } from './types';
 
 export const text = (value: Localized, locale: Locale) => value[locale] || value.es || value.en;
@@ -33,8 +34,13 @@ export function useEgg(id: string | null): EasterEgg | null {
   return useEggData((s) => (id ? (s.doc.eggs.find((egg) => egg.id === id) ?? null) : null));
 }
 
-export function useEggFound(id: string): boolean {
-  return useAnnotations((s) => Boolean(s.eggs[id]));
+/** Progress for an egg, also under the ids of duplicates merged into it. */
+export function foundOf(egg: EasterEgg, found: Record<string, EggProgress>): EggProgress | undefined {
+  return found[egg.id] ?? egg.aliases.map((alias) => found[alias]).find(Boolean);
+}
+
+export function useEggFound(egg: EasterEgg): EggProgress | undefined {
+  return useAnnotations((s) => foundOf(egg, s.eggs));
 }
 
 /** Eggs that count: debunked ones only when asked for. */
@@ -55,7 +61,7 @@ export function useEggCounts() {
         continue;
       }
       total++;
-      if (found[egg.id]) done++;
+      if (foundOf(egg, found)) done++;
     }
     return { total, found: done, pending: total - done, debunked };
   }, [eggs, found]);
@@ -77,7 +83,7 @@ export function useVisibleEggs(): EasterEgg[] {
     const terms = normalize(search).split(/\s+/).filter(Boolean);
     const compare = collator(locale).compare;
     return eggs
-      .filter((egg) => inScope(egg, showDebunked) && matchesFilter(Boolean(found[egg.id]), filter))
+      .filter((egg) => inScope(egg, showDebunked) && matchesFilter(Boolean(foundOf(egg, found)), filter))
       .filter((egg) => {
         if (terms.length === 0) return true;
         const haystack = searchableText(egg, locale, Boolean(revealed[egg.id]));
@@ -85,7 +91,7 @@ export function useVisibleEggs(): EasterEgg[] {
       })
       .sort(
         (a, b) =>
-          Number(Boolean(found[a.id])) - Number(Boolean(found[b.id])) ||
+          Number(Boolean(foundOf(a, found))) - Number(Boolean(foundOf(b, found))) ||
           statusOrder[a.status] - statusOrder[b.status] ||
           compare(text(a.label, locale), text(b.label, locale)),
       );

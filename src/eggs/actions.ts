@@ -5,6 +5,7 @@ import { useUi } from '../state/ui';
 import { PANEL_GAP, PANEL_WIDTH, flyToPoint, isNarrowViewport, prefersReducedMotion } from '../map/camera';
 import { t } from '../i18n';
 import { useEggData } from './data';
+import { foundOf } from './query';
 import type { EasterEgg } from './types';
 
 function findEgg(id: string): EasterEgg | undefined {
@@ -51,12 +52,20 @@ export function focusEgg(id: string, { fly = true } = {}) {
   if (map && fly) showOnMap(map, egg);
 }
 
-export function toggleEggFound(id: string) {
+/** Marks found under the egg's own id; unmarking also clears merged duplicates. */
+function setFound(egg: EasterEgg, found: boolean) {
   const store = useAnnotations.getState();
-  const wasFound = Boolean(store.eggs[id]);
-  store.setEggFound(id, !wasFound);
+  if (!found) for (const alias of egg.aliases) store.setEggFound(alias, false);
+  store.setEggFound(egg.id, found);
+}
+
+export function toggleEggFound(id: string) {
+  const egg = findEgg(id);
+  if (!egg) return;
+  const wasFound = Boolean(foundOf(egg, useAnnotations.getState().eggs));
+  setFound(egg, !wasFound);
   useUi.getState().showToast(wasFound ? t('eggs.toastPending') : t('eggs.toastFound'), {
     label: t('toast.undo'),
-    run: () => useAnnotations.getState().setEggFound(id, wasFound),
+    run: () => setFound(egg, wasFound),
   });
 }

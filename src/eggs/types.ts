@@ -80,6 +80,8 @@ export interface EasterEgg {
   notes: Localized | null;
 
   sources: EggSource[];
+  /** Ids of duplicates merged into this egg; progress saved under them still counts. */
+  aliases: string[];
   firstSeenAt: number;
   updatedAt: number;
 }

@@ -10,6 +10,7 @@
  *   npm run eggs:update -- --replay <file>     # merge a saved run again
  *   npm run eggs:update -- --refresh-places    # re-download place names
  *   npm run eggs:update -- --verbose           # show each search and page (spoilers!)
+ *   npm run eggs:update -- --focus "film references"  # dig into one kind of egg
  *
  * The research is done by Claude Code in headless mode (`claude -p`), with
  * web search and web fetch as its only tools, in two phases:
@@ -55,6 +56,7 @@ const { values: args } = parseArgs({
     budget: { type: 'string', default: process.env.EGGS_BUDGET_USD ?? '10' },
     parallel: { type: 'string', default: '4' },
     'max-candidates': { type: 'string', default: '60' },
+    focus: { type: 'string' },
     effort: { type: 'string' },
     'dry-run': { type: 'boolean', default: false },
     replay: { type: 'string' },
@@ -303,14 +305,16 @@ async function research(current: EasterEggsDocument, places: Awaited<ReturnType<
   const startedAt = Date.now();
   const today = new Date().toISOString().slice(0, 10);
   const budget = Number(args.budget) || 10;
-  const discoveryBudget = Math.max(1, budget * 0.25);
+  // Discovery reads a lot (especially with --focus); running out of budget
+  // loses its whole answer, so it gets a generous share.
+  const discoveryBudget = Math.max(3.5, budget * 0.4);
   const reports: string[] = [];
   const calls: NonNullable<SavedRun['calls']> = [];
   let costUsd = 0;
 
   log('Fase 1 de 2: buscando easter eggs nuevos…');
   const discovery = await callClaude<{ candidates: Candidate[]; report: string }>(
-    buildDiscoveryPrompt({ today, existing: current.eggs }),
+    buildDiscoveryPrompt({ today, existing: current.eggs, focus: args.focus }),
     discoverySchema,
     discoveryBudget,
     'descubrimiento',

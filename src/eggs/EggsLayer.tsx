@@ -5,7 +5,7 @@ import type { Feature, FeatureCollection, Point, Polygon } from 'geojson';
 import { useAnnotations } from '../annotations/store';
 import { useUi } from '../state/ui';
 import { useLocale } from '../i18n';
-import { useEggs, text, areaLabel } from './query';
+import { useEggs, text, areaLabel, foundOf } from './query';
 import { addAllEggImages, addEggImage, eggImageId, EGG_GOLD } from './eggImages';
 import type { EggProgress } from '../annotations/types';
 import type { EasterEgg } from './types';
@@ -104,8 +104,8 @@ function toPoints(
         geometry: { type: 'Point', coordinates: [egg.location!.lng, egg.location!.lat] },
         properties: {
           id: egg.id,
-          found: Boolean(found[egg.id]),
-          icon: eggImageId(egg.location!.precision, Boolean(found[egg.id])),
+          found: Boolean(foundOf(egg, found)),
+          icon: eggImageId(egg.location!.precision, Boolean(foundOf(egg, found))),
           slot: (offsets.get(egg.id) ?? [0, 0]).join(','),
         },
       }),
