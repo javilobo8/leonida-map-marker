@@ -97,7 +97,8 @@ Opciones:
 
 | Opción | Qué hace |
 | --- | --- |
-| `--focus "referencias a películas"` | Centra la búsqueda en un tipo de easter egg |
+| `--focus auto` | Busca el tipo de easter egg que lleva más tiempo sin buscarse (los temas están en `scripts/easter-eggs/sources.ts`) |
+| `--focus "referencias a películas"` | Centra la búsqueda en el tema que quieras |
 | `--model opus` | Búsqueda más exhaustiva y más lenta |
 | `--budget 6` | Límite de gasto por búsqueda, en dólares (10 por defecto) |
 | `--parallel 4` | Grupos que se investigan a la vez |
@@ -108,6 +109,20 @@ Opciones:
 
 La respuesta completa de cada búsqueda se guarda en `data/easter-eggs/runs/`.
 
+`scripts/easter-eggs/sources.ts` también le dice a la búsqueda dónde mirar:
+- las páginas que recopilan muchos easter eggs, que se releen al empezar cada búsqueda;
+- las webs que funcionan bien para un easter egg concreto;
+- las que bloquean siempre la lectura automática, que se saltan.
+
+Antes de publicar, `npm run eggs:review` compara la lista con el último commit e informa de:
+- lo nuevo;
+- posibles duplicados, por nombre y zona por zona;
+- palabras que destripan algo en la parte visible;
+- enlaces de fuentes muertos (`--fix-links` los quita);
+- páginas que convendría añadir a la lista de referencia.
+
+El informe contiene spoilers.
+
 A veces dos guías describen el mismo easter egg con nombres distintos. Se fusionan con `npm run eggs:merge -- <id-que-se-queda> <id-duplicado>`:
 
 - el que se queda toma la descripción con mejores fuentes y todas las fuentes de los dos;
@@ -115,6 +130,8 @@ A veces dos guías describen el mismo easter egg con nombres distintos. Se fusio
 - si una búsqueda posterior lo vuelve a encontrar, actualiza el que se quedó.
 
 Los resúmenes salen de guías públicas y siempre enlazan a ellas. Ten cuidado con los *sin confirmar*: a veces las guías no coinciden.
+
+El proyecto incluye además una skill de Claude Code, `.claude/skills/update-easter-eggs`, que hace el ciclo completo: buscar, revisar, fusionar duplicados y publicar. En Claude Code, pide easter eggs nuevos (o escribe `/update-easter-eggs`).
 
 ## Zonas
 

@@ -11,6 +11,7 @@
  *   npm run eggs:update -- --refresh-places    # re-download place names
  *   npm run eggs:update -- --verbose           # show each search and page (spoilers!)
  *   npm run eggs:update -- --focus "film references"  # dig into one kind of egg
+ *   npm run eggs:update -- --focus auto        # the theme searched least recently
  *
  * The research is done by Claude Code in headless mode (`claude -p`), with
  * web search and web fetch as its only tools, in two phases:
@@ -30,6 +31,7 @@ import { emptyEggsDocument, parseEggsDocument, sanitizeUrl } from '../../src/egg
 import type { EasterEgg, EasterEggsDocument } from '../../src/eggs/types.ts';
 import { mergeEggs, type ModelEgg } from './merge.ts';
 import { loadPlaces } from './places.ts';
+import { THEMES } from './sources.ts';
 import {
   buildDetailPrompt,
   buildDetailSchema,
@@ -74,6 +76,7 @@ interface CallResult<T> {
 
 interface SavedRun {
   model: string;
+  focus?: string;
   startedAt: number;
   candidates: Candidate[];
   records: ModelEgg[];
@@ -301,7 +304,20 @@ function cleanCandidates(raw: Candidate[], existing: EasterEgg[], max: number): 
   return [...out.slice(0, max), ...recheck];
 }
 
-async function research(current: EasterEggsDocument, places: Awaited<ReturnType<typeof loadPlaces>>): Promise<SavedRun> {
+/** `--focus auto`: the theme from sources.ts searched least recently (never searched first). */
+function pickFocus(current: EasterEggsDocument): string | undefined {
+  if (!args.focus) return undefined;
+  if (args.focus !== 'auto') return args.focus;
+  const lastRun = new Map<string, number>();
+  for (const run of current.runs) if (run.focus && !lastRun.has(run.focus)) lastRun.set(run.focus, run.at);
+  return [...THEMES].sort((a, b) => (lastRun.get(a) ?? 0) - (lastRun.get(b) ?? 0))[0];
+}
+
+async function research(
+  current: EasterEggsDocument,
+  places: Awaited<ReturnType<typeof loadPlaces>>,
+  focus: string | undefined,
+): Promise<SavedRun> {
   const startedAt = Date.now();
   const today = new Date().toISOString().slice(0, 10);
   const budget = Number(args.budget) || 10;
@@ -314,7 +330,7 @@ async function research(current: EasterEggsDocument, places: Awaited<ReturnType<
 
   log('Fase 1 de 2: buscando easter eggs nuevos…');
   const discovery = await callClaude<{ candidates: Candidate[]; report: string }>(
-    buildDiscoveryPrompt({ today, existing: current.eggs, focus: args.focus }),
+    buildDiscoveryPrompt({ today, existing: current.eggs, focus }),
     discoverySchema,
     discoveryBudget,
     'descubrimiento',
@@ -403,6 +419,7 @@ async function research(current: EasterEggsDocument, places: Awaited<ReturnType<
 
   return {
     model: args.model,
+    focus,
     startedAt,
     candidates,
     records,
@@ -445,18 +462,24 @@ async function main() {
           };
       log(`Reutilizando la búsqueda guardada en ${args.replay}.`);
     } else {
+      const focus = pickFocus(current);
       log(
         `Buscando easter eggs con Claude (${args.model}, límite ${args.budget} USD). ` +
           `Ya conocidos: ${current.eggs.length}. Suele tardar entre 5 y 15 minutos.`,
       );
-      run = await research(current, places);
+      if (focus) log(`Tema de esta búsqueda: ${focus}`);
+      run = await research(current, places, focus);
       const runFile = join(WORK_DIR, 'runs', `${new Date(startedAt).toISOString().replace(/[:.]/g, '-')}.json`);
       await mkdir(join(WORK_DIR, 'runs'), { recursive: true });
       await writeFile(runFile, `${JSON.stringify(run, null, 2)}\n`, 'utf8');
       log(`Respuesta guardada en ${runFile}.`);
     }
 
-    const merged = mergeEggs(current, run.records, places, { model: run.model, durationMs: Date.now() - startedAt });
+    const merged = mergeEggs(current, run.records, places, {
+      model: run.model,
+      durationMs: Date.now() - startedAt,
+      focus: run.focus,
+    });
     if (!args['dry-run']) await writeDataset(merged.doc);
 
     log('');

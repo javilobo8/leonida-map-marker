@@ -133,6 +133,7 @@ function sanitizeRuns(value: unknown): EggRun[] {
       updated: isNumber(run.updated) ? run.updated : 0,
       model: text(run.model, 80),
       durationMs: isNumber(run.durationMs) ? run.durationMs : 0,
+      ...(typeof run.focus === 'string' && run.focus ? { focus: text(run.focus, 400) } : {}),
     }))
     .slice(0, MAX_RUNS);
 }

@@ -12216,28 +12216,32 @@
       "added": 33,
       "updated": 20,
       "model": "sonnet",
-      "durationMs": 605209
+      "durationMs": 605209,
+      "focus": "hidden interiors and secret rooms, unique one-off NPC encounters and random events, and secrets in the in-game phone, apps, social media, TV, radio, websites, signs, billboards and graffiti"
     },
     {
       "at": 1795828204262,
       "added": 16,
       "updated": 20,
       "model": "sonnet",
-      "durationMs": 534987
+      "durationMs": 534987,
+      "focus": "references to earlier Rockstar games (GTA III, Vice City, San Andreas, Liberty City, GTA IV, GTA V, Red Dead Redemption 1 and 2, Bully, Max Payne, Manhunt) and Rockstar developer jokes, cameos and hidden messages"
     },
     {
       "at": 1795826950120,
       "added": 8,
       "updated": 17,
       "model": "sonnet",
-      "durationMs": 411527
+      "durationMs": 411527,
+      "focus": "references to films, TV series, music, books and celebrities (homages, parodies, lookalikes, famous scenes recreated)"
     },
     {
       "at": 1795826538477,
       "added": 30,
       "updated": 19,
       "model": "sonnet",
-      "durationMs": 616839
+      "durationMs": 616839,
+      "focus": "paranormal and unexplained: cryptids, ghosts, aliens and UFOs, cults, murder mysteries, creepy or unexplained places and sounds"
     },
     {
       "at": 1795822342569,

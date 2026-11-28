@@ -92,6 +92,8 @@ export interface EggRun {
   updated: number;
   model: string;
   durationMs: number;
+  /** Theme the run dug into (`--focus`), if any. */
+  focus?: string;
 }
 
 export interface EasterEggsDocument {

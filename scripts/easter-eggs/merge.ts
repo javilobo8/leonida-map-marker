@@ -107,7 +107,7 @@ export function mergeEggs(
   current: EasterEggsDocument,
   records: ModelEgg[],
   places: Places | null,
-  run: { model: string; durationMs: number },
+  run: { model: string; durationMs: number; focus?: string },
   now = Date.now(),
 ): MergeResult {
   const eggs = current.eggs.map((egg) => ({ ...egg }));
@@ -194,7 +194,14 @@ export function mergeEggs(
     updatedAt: now,
     eggs,
     runs: [
-      { at: now, added: added.length, updated: updated.length, model: run.model, durationMs: run.durationMs },
+      {
+        at: now,
+        added: added.length,
+        updated: updated.length,
+        model: run.model,
+        durationMs: run.durationMs,
+        ...(run.focus ? { focus: run.focus } : {}),
+      },
       ...current.runs,
     ].slice(0, MAX_RUNS),
   };

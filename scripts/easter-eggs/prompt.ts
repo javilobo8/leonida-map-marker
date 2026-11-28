@@ -11,6 +11,7 @@
  */
 import type { EasterEgg } from '../../src/eggs/types.ts';
 import type { Places } from './places.ts';
+import { BLOCKED_SITES, GOOD_SITES, HUB_PAGES } from './sources.ts';
 
 const CONTEXT = (today: string) =>
   `You are the researcher behind an open-source companion map for Grand Theft Auto VI (state of Leonida). Today is ${today}. The game came out on November 19, 2026, and players are still discovering its easter eggs.`;
@@ -19,7 +20,9 @@ const WHAT_COUNTS = `WHAT COUNTS AS AN EASTER EGG
 Easter eggs, secrets and hidden references: nods to films, TV, music, celebrities or earlier Rockstar games; mysteries and cryptids (UFOs, creatures, ghosts); hidden rooms, odd props and unique one-off encounters; developer jokes. Do NOT include ordinary collectibles or activities (meteorites, doubloons, trading cards, cocaine flamingos, stunt jumps, shops, regular side missions or plain story cameos) unless a source describes a specific hidden secret tied to them.`;
 
 const SOURCE_RULES = `SOURCE RULES
-- Use WebSearch and WebFetch. Some sites block fetching (403): skip them and move on.
+- Use WebSearch and WebFetch. Never fetch these sites, they always refuse (403); use their search snippets only as leads and find the same egg on another site: ${BLOCKED_SITES.join(', ')}.
+- Other sites may block fetching too: skip them and move on.
+- Sites that worked well for single eggs: ${GOOD_SITES.join(', ')}.
 - Only use what you read in pages fetched during THIS session. Your own memory predates the release: never add anything from memory, and ignore pre-release trailer theories and speculation.
 - Prefer pages published after the release date, community threads with screenshots or video (Reddit r/GTA6 and r/GTA, GTAForums, fandom wikis, YouTube video descriptions) and established outlets.`;
 
@@ -87,12 +90,15 @@ Build the most complete list you can of the easter eggs players have found in GT
 ${WHAT_COUNTS}
 
 HOW TO SEARCH
-- Be thorough: make at least 15 different searches and read at least 20 pages from at least 8 different sites before answering.
+- Start with the HUB PAGES below: they list many easter eggs and grow as players find more. Read each one and compare it with KNOWN EASTER EGGS; anything listed there that isn't known is a candidate.
+- Then search: make at least 15 different searches and read at least 20 pages from at least 8 different sites in total before answering.
 - Mix broad queries ("GTA 6 easter eggs", "GTA VI secrets list", "GTA 6 hidden references", "GTA 6 huevos de pascua", "GTA 6 secretos", "GTA 6 easter eggs reddit") with themed ones (UFO, ghost, cryptid, Bigfoot, movie reference, Red Dead reference, GTA Vice City reference, hidden room, mystery, murder mystery, developer joke) and follow the leads you find.
 - List pages and community megathreads are good starting points; open them and note every distinct easter egg.
 
 ${SOURCE_RULES}
 
+HUB PAGES
+${HUB_PAGES.map((url) => `- ${url}`).join('\n')}
 ${focusSection(focus)}
 KNOWN EASTER EGGS (already in the dataset)
 ${knownList(existing)}
