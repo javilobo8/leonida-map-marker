@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": 1795869340085,
+  "updatedAt": 1795870047752,
   "eggs": [
     {
       "id": "bluegrass-mast-summit-nest",
@@ -851,68 +851,95 @@
         "radius": 0
       },
       "label": {
-        "es": "Secreto nocturno en el faro de Little Hardin Island",
-        "en": "A night-time secret at the Little Hardin Island lighthouse"
+        "es": "Una visita nocturna al faro de St. Lucia",
+        "en": "A night-time visit to the St. Lucia Lighthouse"
       },
       "start": {
-        "es": "Ve al faro St. Lucia, en el extremo norte de Little Hardin Island, y sube por la escalera hasta la galería superior.",
-        "en": "Go to St. Lucia Lighthouse on the north tip of Little Hardin Island and climb the ladder to the top gallery."
+        "es": "Ve al faro de St. Lucia, en el extremo norte de Little Hardin Island, si quieres en barco, de noche y sin compañía.",
+        "en": "Go to St. Lucia Lighthouse on the north tip of Little Hardin Island, by boat if you like, at night and alone."
       },
       "requirements": [
         {
           "kind": "time",
           "text": {
-            "es": "De noche.",
-            "en": "At night."
+            "es": "De noche; las fuentes dan franjas distintas (de las 22:00 a las 4:00 aproximadamente)",
+            "en": "Night; sources give different windows (from about 10 PM to 4 AM)"
+          }
+        },
+        {
+          "kind": "story",
+          "text": {
+            "es": "Disponible, según se indica, desde el Capítulo 1 en libre",
+            "en": "Reportedly available from Chapter 1 in free roam"
+          }
+        },
+        {
+          "kind": "character",
+          "text": {
+            "es": "Jason o Lucia, en solitario",
+            "en": "Jason or Lucia, playing solo"
           }
         },
         {
           "kind": "item",
           "text": {
-            "es": "Equipo de buceo para la parte final; unos prismáticos ayudan.",
-            "en": "Scuba gear for the later part; binoculars help."
+            "es": "Equipo de buceo y detector de metales (en el barco)",
+            "en": "Diving gear and a metal detector (found on the boat)"
           }
         }
       ],
       "name": {
-        "es": "Los fantasmas del faro St. Lucia y el Cursed Knife",
+        "es": "Los fantasmas del faro de St. Lucia y el Cursed Knife",
         "en": "St. Lucia Lighthouse ghosts and the Cursed Knife"
       },
       "summary": {
-        "es": "De noche, los fantasmas de dos fareros de 1909 repiten una pelea mortal en lo alto del faro. Sus pistas llevan a un barco fantasma y a un arma única, el Cursed Knife.",
-        "en": "At night, the ghosts of two 1909 lighthouse keepers replay a deadly struggle at the top of the lighthouse. Clues lead to a ghost ship and a unique weapon, the Cursed Knife."
+        "es": "De noche, unos fantasmas de fareros reproducen una caída mortal en el faro, y las pistas llevan a un pequeño pecio en el fondo marino con un cuchillo único que brilla.",
+        "en": "At night, ghostly keepers re-enact a fatal fall at the lighthouse, and clues lead to a small wreck on the seabed holding a unique glowing knife."
       },
       "steps": [
         {
-          "es": "Sube a la galería de noche: dos fantasmas verdes forcejean y uno cae por la barandilla.",
-          "en": "Climb to the gallery at night: two green ghosts struggle and one goes over the railing."
+          "es": "Atraca cerca del faro y escanea el cartel de su base con WAiNK para registrar el lugar.",
+          "en": "Dock near the lighthouse and scan the sign at its base with WAiNK to log the landmark."
         },
         {
-          "es": "Recoge la Old Photo abajo (nombra a Godfrey Asher, ayudante, y Frank Pudney, jefe) y lee el diario en el edificio del farero: un cofre varado, sueños de un barco infernal y el último deseo de devolver el cofre al mar.",
-          "en": "Pick up the Old Photo below (names Godfrey Asher, assistant, and Frank Pudney, principal keeper) and read the logbook in the keeper's building: a washed-up chest, dreams of a hellish ship, and a final wish to return the chest to the sea."
+          "es": "Escucha la discusión de dos hombres, sube al balcón de la linterna y observa a dos fantasmas verdes, uno de los cuales empuja al otro por la barandilla.",
+          "en": "Listen for two men arguing, climb to the lantern balcony and watch two green ghosts, one pushing the other over the rail."
         },
         {
-          "es": "A la 1:30 de la madrugada sal en barco mar adentro: se apaga el motor, llega la niebla y una voz llama a Godfrey.",
-          "en": "At 1:30 AM take a boat out to sea: the engine dies, fog rolls in and a voice calls for Godfrey."
+          "es": "Recoge la Old Photo al pie de la torre (nombra a los fareros de 1909, Godfrey Asher y Frank Pudney).",
+          "en": "Pick up the Old Photo at the foot of the tower (names the 1909 keepers Godfrey Asher and Frank Pudney)."
         },
         {
-          "es": "Bucea donde paraste: hay un bote hundido, un esqueleto y el cofre, con el Cursed Knife.",
-          "en": "Dive where you stopped: a sunken rowboat, a skeleton and the chest, holding the Cursed Knife."
+          "es": "Lee el Old Logbook junto a la chimenea de la casa en ruinas al oeste del faro.",
+          "en": "Read the Old Logbook by the fireplace in the ruined house just west of the lighthouse."
         },
         {
-          "es": "Vuelve de noche a la galería y mira al mar (con prismáticos) para ver el velero fantasma verde.",
-          "en": "Return to the gallery at night and scan the sea (binoculars) to see the glowing green ghost ship."
+          "es": "Navega al este, pasado el extremo oriental de la isla: el motor se para, llega la niebla y se oye una voz.",
+          "en": "Sail east past the island's eastern point: the engine dies, fog rolls in and a voice is heard."
+        },
+        {
+          "es": "Bucea con el detector de metales hasta que la señal pase de roja a verde y síguela hasta un pequeño pecio de madera con un esqueleto.",
+          "en": "Dive with the metal detector until its signal turns from red to green, and follow it to a small wooden wreck with a skeleton."
+        },
+        {
+          "es": "Coge el Cursed Knife.",
+          "en": "Take the Cursed Knife."
         }
       ],
       "reward": {
-        "es": "Cursed Knife, arma cuerpo a cuerpo única que brilla en la oscuridad.",
-        "en": "Cursed Knife, a unique glow-in-the-dark melee weapon."
+        "es": "Cursed Knife, una variante única del Bushcraft Knife con símbolos extraños que, según se dice, brilla en verde en la oscuridad; el faro cuenta además como punto de WAiNK.",
+        "en": "Cursed Knife, a unique Bushcraft Knife variant with strange symbols that reportedly glows green in the dark; the lighthouse also counts as a WAiNK Landmark."
       },
       "notes": {
-        "es": "Beebom lo describe como misión secreta y sitúa la vista del barco a medianoche; GTA Culture da 1:30 AM para el barco y la inmersión. Sin punto exacto de buceo; usa el faro como referencia. Basado en vídeos de jugadores, sin confirmación de Rockstar.",
-        "en": "Beebom frames it as a secret mission and puts the ship sighting at midnight; GTA Culture gives 1:30 AM for the boat trip and dive. No exact dive pin; use the lighthouse as reference. Based on player videos, not confirmed by Rockstar."
+        "es": "La franja horaria varía según la fuente (22:00-4:00, desde las 22:00, hacia la 1:30). Se discute si hace falta tormenta para el buceo. Si no se activa, prueba otras horas de la noche o con tormenta. No lo confundas con el pecio más grande del Kraken.",
+        "en": "Time window differs by source (10 PM-4 AM, from 10 PM, about 1:30 AM). Whether a storm is needed for the dive is disputed. If it fails, try other night hours or stormy weather. Don't confuse the wreck with the larger Kraken shipwreck."
       },
       "sources": [
+        {
+          "url": "https://gta6bugs.com/easter-eggs/st-lucia-lighthouse-ghosts-cursed-knife",
+          "title": "St. Lucia Lighthouse Ghosts and the Cursed Knife",
+          "site": "gta6bugs"
+        },
         {
           "url": "https://gtaculture.com/guides/gta-6-ghosts-paranormal",
           "title": "GTA 6 Ghosts and Paranormal",
@@ -941,7 +968,7 @@
       ],
       "aliases": [],
       "firstSeenAt": 1795821893368,
-      "updatedAt": 1795826538477
+      "updatedAt": 1795870047752
     },
     {
       "id": "haymarket-building-elevator",
@@ -3594,26 +3621,26 @@
         "radius": 0.05018
       },
       "label": {
-        "es": "Un paseo nocturno por los campos al norte de Belville",
-        "en": "A night-time walk in the fields north of Belville"
+        "es": "Un paseo nocturno por los campos de Belville",
+        "en": "A night-time walk in the fields near Belville"
       },
       "start": {
-        "es": "Ve al campo de maíz justo al norte de Belville cuando anochezca y adéntrate a pie entre las plantas altas.",
-        "en": "Head to the cornfield just north of Belville after dark and walk on foot in among the tall stalks."
+        "es": "Ve de noche al maizal al norte de Belville y camina a pie entre las plantas altas.",
+        "en": "Go to the cornfield north of Belville at night and walk on foot among the tall plants."
       },
       "requirements": [
         {
           "kind": "time",
           "text": {
-            "es": "De noche",
-            "en": "Night-time"
+            "es": "De noche (un vídeo apunta a las 3:00; un mapa de la comunidad habla de 23:00–04:00).",
+            "en": "At night (one video points to 3 AM; a community map suggests 23:00–04:00)."
           }
         },
         {
           "kind": "other",
           "text": {
-            "es": "A pie",
-            "en": "On foot"
+            "es": "Ir a pie.",
+            "en": "On foot."
           }
         }
       ],
@@ -3622,38 +3649,48 @@
         "en": "Tall Grass Voices"
       },
       "summary": {
-        "es": "Al recorrer de noche el campo de maíz al norte de Belville, una voz infantil te llama e insiste en que la sigas.",
-        "en": "Walking through the cornfield north of Belville at night, a child's voice calls out and urges you to follow it."
+        "es": "Una voz infantil llama al jugador desde el maizal y le pide que la siga; si continúa, susurra con un efecto fantasmal «Don't look» y no vuelven a oírse más voces.",
+        "en": "A child's voice calls out from the cornfield urging the player to follow; if you keep going it says \"Don't look\" with a ghostly effect, and no more voices follow."
       },
       "steps": [
         {
-          "es": "Ve de noche al campo de maíz al norte de Belville.",
+          "es": "Ve al maizal al norte de Belville de noche.",
           "en": "Go to the cornfield north of Belville at night."
         },
         {
-          "es": "Entra a pie en el maizal y presta atención a una voz infantil que te pide que la sigas.",
-          "en": "Enter the corn on foot and listen for a child's voice asking you to follow."
+          "es": "Entra a pie entre las plantas y escucha la voz.",
+          "en": "Walk in on foot and listen for the voice."
         },
         {
-          "es": "Sigue avanzando: la voz acaba diciendo \"Don't look\" con un efecto fantasmal y después se calla.",
-          "en": "Keep following: the voice eventually says \"Don't look\" with a ghostly effect, then falls silent."
+          "es": "Sigue la voz hasta que diga «Don't look».",
+          "en": "Keep following until it says \"Don't look\"."
         }
       ],
       "reward": null,
       "notes": {
-        "es": "Solo lo describe una fuente (gta.wiki), sin coordenadas ni vídeo. La página escribe el pueblo como \"Belleville\" y \"Belville\". Otras búsquedas no han encontrado confirmación independiente, así que sigue sin confirmar.",
-        "en": "Only one source (gta.wiki) describes this and gives no coordinates or video. The page spells the town both \"Belleville\" and \"Belville\". Additional searches found no independent confirmation, so it remains unconfirmed."
+        "es": "Solo una fuente legible (gta.wiki) da la ubicación en Belville. Existen vídeos de YouTube sobre un maizal nocturno (a las 3:00) y un comentario de un jugador habla de una mujer que grita «it's too late», lo que no coincide con la versión de la voz infantil; no pude leer el contenido de los vídeos. Hora y ubicación exactas sin verificar.",
+        "en": "Only one readable source (gta.wiki) places it at Belville. YouTube videos about a night/3 AM cornfield exist, and one player comment describes a woman screaming \"it's too late\", which differs from the child-voice version; I could not read the videos' contents. Exact time and location remain unverified."
       },
       "sources": [
         {
           "url": "https://gta.wiki/w/Secrets_and_Easter_Eggs_in_GTA_VI",
           "title": "Secrets and Easter Eggs in GTA VI",
           "site": "gta.wiki"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=8rCoHmcP4U4",
+          "title": "Don't Go Into the Cornfield at 3AM in GTA 6 (Easter Egg)",
+          "site": "YouTube"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=RHtb-W2lghg",
+          "title": "Do Not Visit This Corn Field During The Night in GTA 6! (Creepy Easter Egg)",
+          "site": "YouTube"
         }
       ],
       "aliases": [],
       "firstSeenAt": 1795821893368,
-      "updatedAt": 1795828204262
+      "updatedAt": 1795870047752
     },
     {
       "id": "ambrosia-frogswater-roadside-farmer",
@@ -5172,46 +5209,59 @@
         "radius": 0.088931
       },
       "label": {
-        "es": "Un cartel de cine en Vice City",
-        "en": "A cinema poster in Vice City"
+        "es": "Un cartel con letra pequeña en Vice City",
+        "en": "A poster with fine print in Vice City"
       },
       "start": {
-        "es": "Busca un cartel de una película en un cine de Vice City y acércate para leer la letra pequeña. No hay una ubicación exacta confirmada.",
-        "en": "Look for a film poster at a cinema in Vice City and get close to read the small print. No exact location is confirmed."
+        "es": "Recorre Vice City y fíjate en los carteles de cine de las paredes y de las fachadas de los cines. Cuando veas uno, acércate y lee la letra pequeña de abajo. No se ha confirmado ninguna calle concreta.",
+        "en": "Walk around Vice City and look for film posters on walls and cinema fronts. When you spot one, get close and read the small print at the bottom. No exact street has been confirmed."
       },
       "requirements": [],
       "name": {
-        "es": "Cartel de Righteous Slaughter Overkill",
-        "en": "Righteous Slaughter Overkill poster"
+        "es": "Cartel de la película Righteous Slaughter Overkill",
+        "en": "Righteous Slaughter Overkill film poster"
       },
       "summary": {
-        "es": "Un cartel anuncia Righteous Slaughter Overkill, película basada en el shooter al que juega Jimmy De Santa en GTA V. Los créditos de la letra pequeña nombran a Michael y Jimmy De Santa.",
-        "en": "A poster advertises Righteous Slaughter Overkill, a film based on the shooter Jimmy De Santa plays constantly in GTA V. The fine-print credits name Michael and Jimmy De Santa."
+        "es": "Carteles de una película de acción llamada Righteous Slaughter Overkill, una parodia de Call of Duty. Los créditos de la letra pequeña nombran a Michael De Santa y a Jimmy De Santa, lo que sugiere que padre e hijo hicieron una película juntos después de GTA V.",
+        "en": "Posters for an action film called Righteous Slaughter Overkill, a spoof of Call of Duty. The credits in the small print name Michael De Santa and Jimmy De Santa, which suggests the father and son made a film together after GTA V."
       },
       "steps": [
         {
-          "es": "Encuentra el cartel en un cine de Vice City.",
-          "en": "Find the poster at a Vice City cinema."
+          "es": "Localiza un cartel de Righteous Slaughter Overkill en Vice City.",
+          "en": "Find a Righteous Slaughter Overkill film poster in Vice City."
         },
         {
-          "es": "Haz zoom en la letra pequeña para leer los créditos.",
-          "en": "Zoom in on the fine print to read the credits."
+          "es": "Haz zoom en la letra pequeña y lee los créditos, donde aparecen Michael De Santa y Jimmy De Santa.",
+          "en": "Zoom in on the small print and read the credits, which list Michael De Santa and Jimmy De Santa."
         }
       ],
-      "reward": null,
+      "reward": {
+        "es": "Sin recompensa. Es un guiño narrativo a GTA V.",
+        "en": "No reward. It is a story nod to GTA V."
+      },
       "notes": {
-        "es": "Solo Vicecitydb, con una confirmación (CaptainGlack en X, 24-11-2026) y otra foto de otro jugador; no se encontró ninguna página independiente. Ubicación exacta desconocida.",
-        "en": "Only Vicecitydb, with one confirmation (CaptainGlack on X, 2026-11-24) and another player's photo; no independent page found. Exact location unknown."
+        "es": "Los medios citan un único origen: una publicación del usuario de X CaptainGlack del 24 de noviembre de 2026, compartida por DiscussingFilm. No he visto la captura original. ViceCityDB dice que el cartel está en un cine de Vice City. Gaming Bible y gtascoop solo dicen que hay carteles «por» Vice City. No está claro qué papel tienen Michael y Jimmy en la película. Algunos resúmenes (The Loadout, Indy100) mencionan la película sin ubicar ningún cartel.",
+        "en": "Outlets cite one origin: a post by X user CaptainGlack on Nov 24, 2026, shared by DiscussingFilm. I did not see the screenshot myself. ViceCityDB says the poster is at a cinema in Vice City. Gaming Bible and gtascoop say only that posters are \"across\"/\"around\" Vice City. The role of Michael and Jimmy in the film is unclear. Some summaries (The Loadout, Indy100) mention the film without any poster location."
       },
       "sources": [
         {
           "url": "https://vicecitydb.org/easter-eggs",
-          "title": "Vice City DB – Easter eggs",
-          "site": "Vicecitydb"
+          "title": "GTA 6 Easter Eggs: 66 Secrets & References Found So Far",
+          "site": "ViceCityDB"
+        },
+        {
+          "url": "https://www.gamingbible.com/news/gta-6-confirms-what-happened-michael-jimmy-after-gta-5-easter-egg-585546-20261125",
+          "title": "GTA 6 confirms what happened to Michael and Jimmy after GTA 5 in nostalgic easter egg",
+          "site": "Gaming Bible"
+        },
+        {
+          "url": "https://gtascoop.com/guides/gta-6-easter-eggs-and-secrets/",
+          "title": "GTA 6 Easter Eggs and Secrets",
+          "site": "gtascoop"
         },
         {
           "url": "https://theloadout.com/gta-6-easter-eggs-23-secrets-players-have-found-in-leonida",
-          "title": "GTA 6 easter eggs: 23 secrets players have found in Leonida",
+          "title": "GTA 6 Easter Eggs: 23 Secrets Players Have Found in Leonida",
           "site": "The Loadout"
         },
         {
@@ -5222,7 +5272,7 @@
       ],
       "aliases": [],
       "firstSeenAt": 1795822342569,
-      "updatedAt": 1795828204262
+      "updatedAt": 1795870047752
     },
     {
       "id": "safehouse-patio-magazine",
@@ -5368,54 +5418,69 @@
     },
     {
       "id": "lucia-motivation-radio",
-      "status": "unconfirmed",
+      "status": "confirmed",
       "area": [],
       "location": null,
       "label": {
-        "es": "Un trayecto con la radio puesta",
-        "en": "A drive with the radio on"
+        "es": "Una canción durante un trayecto en coche con acompañante",
+        "en": "A song on a drive with a passenger"
       },
       "start": {
-        "es": "Sube a un vehículo como Lucia y escucha las emisoras de radio durante un rato.",
-        "en": "Get in a vehicle as Lucia and listen to the radio stations for a while."
+        "es": "Conduce un coche con Lucia de acompañante y escucha la radio. No hace falta un lugar concreto: puede pasar en cualquier carretera.",
+        "en": "Drive a car with Lucia riding as your passenger and listen to the radio. No fixed place is needed, it can happen on any ordinary road."
       },
       "requirements": [
         {
           "kind": "character",
           "text": {
-            "es": "Juega como Lucia",
-            "en": "Play as Lucia"
+            "es": "Juega como Jason, al volante, con Lucia en el asiento del copiloto.",
+            "en": "Play as Jason, driving, with Lucia in the passenger seat."
+          }
+        },
+        {
+          "kind": "item",
+          "text": {
+            "es": "Un vehículo con la radio encendida.",
+            "en": "A vehicle with the radio on."
           }
         }
       ],
       "name": {
-        "es": "Lucia reacciona a «Motivation» en la radio",
-        "en": "Lucia reacts to 'Motivation' on the radio"
+        "es": "A Lucia no le gusta «Motivation»",
+        "en": "Lucia dislikes \"Motivation\""
       },
       "summary": {
-        "es": "Cuando suena «Motivation», de Kelly Rowland y Lil Wayne, en la radio, Lucia pide que la quites porque le recuerda a alguien que le rompió el corazón.",
-        "en": "When Kelly Rowland and Lil Wayne's 'Motivation' comes on the radio, Lucia asks you to switch it off because it reminds her of someone who broke her heart."
+        "es": "Cuando suena «Motivation», de Kelly Rowland y Lil Wayne, en la radio del coche, Lucia le pide a Jason que cambie de canción. Dice que no le gusta y luego admite que le recuerda a un chico que le rompió el corazón en el colegio.",
+        "en": "When \"Motivation\" by Kelly Rowland and Lil Wayne plays on the car radio, Lucia asks Jason to change it. She says she doesn't like it, then admits it reminds her of a boy who broke her heart in middle school."
       },
       "steps": [
         {
-          "es": "Juega como Lucia y sube a un vehículo.",
-          "en": "Play as Lucia and get into a vehicle."
+          "es": "Conduce con Lucia de copiloto y sintoniza una emisora que ponga «Motivation», de Kelly Rowland con Lil Wayne.",
+          "en": "Drive with Lucia as passenger and tune into a station that plays Kelly Rowland's \"Motivation\" featuring Lil Wayne."
         },
         {
-          "es": "Sintoniza una emisora que ponga «Motivation» y espera a que suene.",
-          "en": "Tune to a station that plays 'Motivation' and wait for it to come on."
+          "es": "Espera a que suene la canción. Lucia dice que no le gusta y te pide que la cambies.",
+          "en": "Wait for the song to play. Lucia says she doesn't like it and asks you to change it."
         },
         {
-          "es": "Lucia comenta y te pide que la apagues.",
-          "en": "Lucia comments and asks you to turn it off."
+          "es": "Si Jason pregunta por qué, ella lo esquiva al principio y luego admite que la canción le recuerda a un exnovio del colegio que le hizo daño.",
+          "en": "If Jason asks why, she brushes it off at first, then admits the song reminds her of a middle-school ex who hurt her."
         }
       ],
-      "reward": null,
+      "reward": {
+        "es": "Un breve momento de personaje, sin recompensa jugable.",
+        "en": "A short character moment, no gameplay reward."
+      },
       "notes": {
-        "es": "Solo lo describen dos listados (The Loadout y una republicación de Indy100 en NewsBreak), sin emisora, lugar ni vídeo. No se sabe qué emisora pone la canción ni si Lucia debe ir de acompañante o al volante. No se leyó la guía de radio de Push Square. No se halló confirmación independiente.",
-        "en": "Only two list articles describe it (The Loadout and an Indy100 repost on NewsBreak), with no station, location or video. It is not known which station plays the song or whether Lucia needs to be a passenger or driver. A Push Square radio guide was not read for this. No independent confirmation found."
+        "es": "El vídeo viene de una publicación en X del 25 de noviembre de 2026, citada en un artículo de Hip-Hop Vibe. The Loadout e Indy100 también lo recogen y hay un YouTube Short que lo muestra. El artículo del vídeo no indica la emisora. Un resumen de búsqueda dice que es Flash FM, pero no pude abrir esa fuente para comprobarlo. En el vídeo Jason conduce un Declasse Impala del 80 en un día soleado. No se sabe si otros vehículos u horas también lo activan.",
+        "en": "The clip comes from an X post dated Nov 25, 2026, shown in a Hip-Hop Vibe article. The Loadout and Indy100 also list it, and a YouTube Short shows it. The station is not stated in the clip article. A search summary says Flash FM, but I could not open that source to check. The clip shows Jason driving a '80 Declasse Impala on a sunny day. Whether other vehicles or exact times also trigger it is unknown."
       },
       "sources": [
+        {
+          "url": "https://hip-hopvibe.com/news/gta-6-lucia-hates-kelly-rowland-motivation/",
+          "title": "Lucia on GTA 6 hates \"Motivation\" by Kelly Rowland",
+          "site": "Hip-Hop Vibe"
+        },
         {
           "url": "https://theloadout.com/gta-6-easter-eggs-23-secrets-players-have-found-in-leonida",
           "title": "GTA 6 Easter Eggs: 23 Secrets Players Have Found in Leonida",
@@ -5423,8 +5488,13 @@
         },
         {
           "url": "https://www.newsbreak.com/indy100-1276868/5031496033847-gta-6-the-26-best-easter-eggs-and-secrets-found-so-far-in-leonida",
-          "title": "GTA 6: The 26 best Easter eggs and secrets found so far in Leonida",
-          "site": "NewsBreak / Indy100"
+          "title": "GTA 6: the 26 best easter eggs and secrets found so far in Leonida",
+          "site": "Indy100 via NewsBreak"
+        },
+        {
+          "url": "https://x.com/FearedBuck/status/2125445812117213659",
+          "title": "FearBuck on X: Lucia hates it when you play Kelly Rowland's Motivation",
+          "site": "X"
         },
         {
           "url": "https://www.pushsquare.com/guides/gta-6-radio-songs-music-radio-stations-and-artists",
@@ -5434,7 +5504,7 @@
       ],
       "aliases": [],
       "firstSeenAt": 1795822342569,
-      "updatedAt": 1795828204262
+      "updatedAt": 1795870047752
     },
     {
       "id": "abismo-key-south-beach",
@@ -5592,12 +5662,12 @@
       "area": [],
       "location": null,
       "label": {
-        "es": "Anuncio de televisión sobre un campo de golf",
-        "en": "A TV commercial about a golf course"
+        "es": "Un anuncio de televisión curioso",
+        "en": "A curious TV commercial"
       },
       "start": {
-        "es": "Mira los canales de televisión del juego y presta atención a los anuncios; ningún canal ni lugar concreto ha sido confirmado.",
-        "en": "Browse the in-game TV channels and watch the commercial breaks; no exact channel or place has been confirmed."
+        "es": "Mira los anuncios en los canales de televisión del juego; ninguna fuente indica canal ni lugar exactos.",
+        "en": "Watch the commercial breaks on the in-game TV channels; no source gives an exact channel or place."
       },
       "requirements": [],
       "name": {
@@ -5605,34 +5675,30 @@
         "en": "Mario and Luigi in the minigolf TV ad"
       },
       "summary": {
-        "es": "Según una wiki, un anuncio de minigolf muestra a dos hermanos bigotudos vestidos de rojo y verde, con vaqueros, como guiño a los Mario Bros. Solo lo recoge una fuente.",
-        "en": "One wiki says a minigolf commercial features two moustached brothers in red and green with blue jeans, a nod to the Mario Brothers. Only a single source reports it."
+        "es": "Un anuncio de televisión de minigolf muestra a dos hermanos con bigotes grandes, vaqueros y ropa roja y verde, un guiño a los hermanos Mario.",
+        "en": "A TV commercial for minigolf shows two heavily moustached brothers in jeans, one in red and bulkier, one in green and leaner and taller, a nod to the Mario Brothers."
       },
       "steps": [
         {
-          "es": "Ve la televisión del juego hasta que salga el anuncio de un campo de minigolf.",
-          "en": "Watch in-game TV until the minigolf course commercial airs."
-        },
-        {
-          "es": "Fíjate en los dos hermanos: el de rojo es más corpulento y el de verde, más alto y delgado.",
-          "en": "Look at the two brothers: the one in red is stockier, the one in green taller and leaner."
+          "es": "Sintoniza los canales de televisión del juego y espera a los anuncios hasta ver el de minigolf.",
+          "en": "Tune into the in-game TV channels and wait through commercial breaks until the minigolf ad plays."
         }
       ],
       "reward": null,
       "notes": {
-        "es": "Solo una wiki lo menciona, sin capturas ni vídeo. Varias búsquedas no hallaron ninguna otra página que lo describa (sí hay listas que citan gorras de Mario y Luigi con J y L, que es otro detalle distinto). Sin canal ni ubicación conocidos.",
-        "en": "Only one wiki mentions it, with no screenshots or video. Several searches found no other page describing it (some lists mention Mario and Luigi caps marked J and L, which is a different detail). No known channel or location."
+        "es": "Solo lo recoge la wiki de gta.wiki, sin canal, lugar ni capturas. Beebom no lo menciona y las búsquedas adicionales no hallaron nada, así que sigue sin confirmar.",
+        "en": "Only listed on gta.wiki, with no channel, place or screenshots. Beebom does not mention it and extra searches found nothing, so it stays unconfirmed."
       },
       "sources": [
         {
           "url": "https://gta.wiki/w/Secrets_and_Easter_Eggs_in_GTA_VI",
           "title": "Secrets and Easter Eggs in GTA VI",
-          "site": "GTA Wiki"
+          "site": "gta.wiki"
         }
       ],
       "aliases": [],
       "firstSeenAt": 1795822342569,
-      "updatedAt": 1795828204262
+      "updatedAt": 1795870047752
     },
     {
       "id": "rafa-de-leon-tablet-parody",
@@ -5640,43 +5706,51 @@
       "area": [],
       "location": null,
       "label": {
-        "es": "Un detalle en la pantalla de un personaje",
-        "en": "A detail on a character's screen"
+        "es": "Un detalle en una pantalla durante una misión",
+        "en": "A detail on a screen during a mission"
       },
       "start": {
-        "es": "Observa con atención la tablet de Rafa de León cuando te encuentres con él; no se ha indicado misión ni lugar exactos.",
-        "en": "Look closely at Rafa de León's tablet when you meet him; no exact mission or place has been reported."
+        "es": "Fíjate en lo que tiene en las manos Rafa de León cuando aparece; no se ha indicado misión ni lugar exactos.",
+        "en": "Look at what Rafa de León is holding when he appears; no exact mission or place has been reported."
       },
-      "requirements": [],
+      "requirements": [
+        {
+          "kind": "story",
+          "text": {
+            "es": "Avanzar en la historia hasta conocer a Rafa de León.",
+            "en": "Progress the story far enough to meet Rafa de León."
+          }
+        }
+      ],
       "name": {
-        "es": "Parodia de Battlefield 2042 en la tablet de Rafa de León",
+        "es": "Parodia de Battlefield 2042 en la tableta de Rafa de León",
         "en": "Battlefield 2042 parody on Rafa de León's tablet"
       },
       "summary": {
-        "es": "Una wiki indica que Rafa de León aparece con una tablet en la que parece jugar a una parodia, en el universo GTA, de Battlefield 2042. La propia fuente se muestra dubitativa.",
-        "en": "A wiki says Rafa de León is seen with a tablet apparently playing a GTA-universe parody of Battlefield 2042. The source itself is hedged."
+        "es": "Rafa de León aparece jugando en su tableta a lo que parece una parodia del universo GTA de Battlefield 2042.",
+        "en": "Rafa de León is seen playing what looks like a GTA-universe parody of Battlefield 2042 on his tablet."
       },
       "steps": [
         {
-          "es": "Coincide con Rafa de León y mira la pantalla de su tablet.",
-          "en": "Meet Rafa de León and look at his tablet screen."
+          "es": "Encuentra a Rafa de León y observa la pantalla de su tableta.",
+          "en": "Meet Rafa de León and watch his tablet screen."
         }
       ],
       "reward": null,
       "notes": {
-        "es": "Una sola fuente, sin pruebas gráficas; la búsqueda adicional no encontró nada más. Misión y ubicación desconocidas.",
-        "en": "Single source, no visual proof; additional searching found nothing else. Mission and location unknown."
+        "es": "Única fuente: gta.wiki, sin ubicación ni capturas. Búsquedas específicas no hallaron ninguna otra mención.",
+        "en": "Single source: gta.wiki, no location or screenshots. Targeted searches found no other mention."
       },
       "sources": [
         {
           "url": "https://gta.wiki/w/Secrets_and_Easter_Eggs_in_GTA_VI",
           "title": "Secrets and Easter Eggs in GTA VI",
-          "site": "GTA Wiki"
+          "site": "gta.wiki"
         }
       ],
       "aliases": [],
       "firstSeenAt": 1795822342569,
-      "updatedAt": 1795828204262
+      "updatedAt": 1795870047752
     },
     {
       "id": "lookalike-muggers-tulip",
@@ -5688,43 +5762,39 @@
         "en": "A random street encounter"
       },
       "start": {
-        "es": "Pasea por las calles y espera un encuentro aleatorio; no se ha informado de lugar ni hora concretos.",
-        "en": "Wander the streets and wait for a random encounter; no specific place or time has been reported."
+        "es": "Pasea por las calles y espera a un encuentro aleatorio; no se ha indicado lugar ni hora.",
+        "en": "Wander the streets and wait for a random encounter; no place or time has been reported."
       },
       "requirements": [],
       "name": {
         "es": "Atracadores que imitan a Lucia y Jason",
-        "en": "Lucia and Jason copycat muggers"
+        "en": "Copycat muggers resembling Lucia and Jason"
       },
       "summary": {
-        "es": "Según una wiki, en un suceso aleatorio dos atracadores que se parecen a Lucia y Jason te asaltan y van en un Tulip, igual que la pareja en el material promocional.",
-        "en": "A wiki says that in a random event two robbers resembling Lucia and Jason mug you while riding a Tulip, like the pair in promotional material."
+        "es": "En un suceso aleatorio, dos atracadores parecidos a Lucia y Jason te asaltan y van en un Tulip, igual que la pareja en el material promocional.",
+        "en": "In a random event, two robbers resembling Lucia and Jason mug the player while riding a Tulip, like the pair in promotional art."
       },
       "steps": [
         {
-          "es": "Espera a que se active el suceso aleatorio de atraco.",
-          "en": "Wait for the random mugging event to trigger."
-        },
-        {
-          "es": "Fíjate en el aspecto de los atracadores y en su Tulip.",
-          "en": "Note the muggers' appearance and their Tulip."
+          "es": "Recorre la ciudad hasta que se active el atraco aleatorio con la pareja parecida.",
+          "en": "Roam the world until the random mugging by the lookalike pair triggers."
         }
       ],
       "reward": null,
       "notes": {
-        "es": "Solo una wiki, sin capturas ni vídeo; no se halló ninguna otra página. Condiciones y lugar desconocidos.",
-        "en": "Only one wiki, no screenshots or video; no other page found. Conditions and location unknown."
+        "es": "Solo gta.wiki lo recoge; sin lugar, condiciones ni vídeo. Otras búsquedas no lo corroboraron.",
+        "en": "Only gta.wiki lists it; no location, conditions or video. Other searches did not corroborate it."
       },
       "sources": [
         {
           "url": "https://gta.wiki/w/Secrets_and_Easter_Eggs_in_GTA_VI",
           "title": "Secrets and Easter Eggs in GTA VI",
-          "site": "GTA Wiki"
+          "site": "gta.wiki"
         }
       ],
       "aliases": [],
       "firstSeenAt": 1795822342569,
-      "updatedAt": 1795828204262
+      "updatedAt": 1795870047752
     },
     {
       "id": "deep-roots-memorial",
@@ -5883,12 +5953,12 @@
         "radius": 0.108297
       },
       "label": {
-        "es": "Decoración de pared en interiores de Lummox County",
-        "en": "Wall decoration in Lummox County interiors"
+        "es": "Un cuadro en la pared en el condado de Lummox",
+        "en": "A picture on the wall in Lummox County"
       },
       "start": {
-        "es": "Explora el interior de casas y otros edificios accesibles por todo Lummox County y fíjate bien en los cuadros y fotos enmarcados de las paredes. Todavía no se conoce un edificio concreto.",
-        "en": "Explore the insides of houses and other enterable buildings across Lummox County and look closely at the framed pictures hanging on the walls. No exact building is known yet."
+        "es": "Explora el interior de casas y edificios en los que se pueda entrar en el condado de Lummox y fíjate bien en los cuadros enmarcados de las paredes. Todavía no se ha identificado ningún edificio concreto.",
+        "en": "Explore the interiors of enterable houses and buildings in Lummox County and look closely at the framed pictures on the walls. No exact building has been identified yet."
       },
       "requirements": [],
       "name": {
@@ -5896,23 +5966,23 @@
         "en": "Mount Gordo Lighthouse photo"
       },
       "summary": {
-        "es": "Algunas fotos enmarcadas en las paredes de interiores de Lummox County muestran el faro de Mount Gordo, un lugar de Grand Theft Auto V. Es un guiño visual al mapa del juego anterior.",
-        "en": "Some framed photos on interior walls in Lummox County show the Mount Gordo Lighthouse, a landmark from Grand Theft Auto V. It is a visual nod to the previous game's map."
+        "es": "Una foto enmarcada colgada en algunos interiores del condado de Lummox que hace un guiño al faro de Mount Gordo de Grand Theft Auto V.",
+        "en": "A framed photo hanging in some Lummox County interiors that nods to the Mount Gordo Lighthouse from Grand Theft Auto V."
       },
       "steps": [
         {
-          "es": "Entra en interiores de casas o edificios accesibles en Lummox County.",
-          "en": "Enter accessible house or building interiors in Lummox County."
+          "es": "Entra en casas y otros interiores accesibles del condado de Lummox.",
+          "en": "Enter houses and other accessible interiors in Lummox County."
         },
         {
-          "es": "Revisa los cuadros enmarcados de las paredes hasta encontrar la foto del faro.",
-          "en": "Inspect the framed pictures on the walls until you spot the lighthouse photo."
+          "es": "Mira las fotos enmarcadas de las paredes hasta encontrar una con el faro.",
+          "en": "Look at the framed photos on the walls for one showing the lighthouse."
         }
       ],
       "reward": null,
       "notes": {
-        "es": "Solo lo menciona la página de secretos de gta.wiki, sin indicar ningún edificio concreto. Las búsquedas adicionales no encontraron ningún informe independiente, así que sigue sin confirmar. El fantasma de Mount Gordo que se cita a menudo en internet pertenece a GTA V, no a este secreto.",
-        "en": "Only the gta.wiki secrets page mentions this, and it names no specific building. Additional searches found no independent report, so it stays unconfirmed. The Mount Gordo ghost often cited online belongs to GTA V, not this egg."
+        "es": "Solo lo recoge gta.wiki, sin edificio exacto. Las búsquedas y otros recopilatorios (Beebom, games.gg, vicecitydb) no lo mencionan, así que sigue sin confirmar.",
+        "en": "Only gta.wiki lists this, with no exact building. Searches and other easter egg roundups (Beebom, games.gg, vicecitydb) did not mention it, so it stays unconfirmed."
       },
       "sources": [
         {
@@ -5923,11 +5993,11 @@
       ],
       "aliases": [],
       "firstSeenAt": 1795822342569,
-      "updatedAt": 1795828204262
+      "updatedAt": 1795870047752
     },
     {
       "id": "vespucci-island-garage-painting",
-      "status": "unconfirmed",
+      "status": "confirmed",
       "area": [
         "Vice-Dale County",
         "Vice Beach",
@@ -5941,12 +6011,12 @@
         "radius": 0.010938
       },
       "label": {
-        "es": "Arte en las paredes de un garaje de Vespucci Island",
-        "en": "Art on the walls of a Vespucci Island garage"
+        "es": "Una visita a un garaje en Vespucci Island",
+        "en": "A garage visit on Vespucci Island"
       },
       "start": {
-        "es": "Ve a Vespucci Island y mira los cuadros que cuelgan en uno de sus garajes. Se desconoce cuál es exactamente.",
-        "en": "Head to Vespucci Island and look at the paintings hanging in one of its garages. The exact garage is not known."
+        "es": "Ve a Vespucci Island y busca un garaje abierto en la isla; echa un vistazo a lo que hay dentro.",
+        "en": "Go to Vespucci Island and look for an open garage on the island; inspect what is inside."
       },
       "requirements": [],
       "name": {
@@ -5954,34 +6024,46 @@
         "en": "Jade Mask painting"
       },
       "summary": {
-        "es": "Un cuadro en un garaje de Vespucci Island representa la máscara de jade conocida de los juegos Red Dead Redemption, que también aparece en GTA V.",
-        "en": "A painting in a Vespucci Island garage depicts the jade mask known from the Red Dead Redemption games, which also shows up in GTA V."
+        "es": "Un garaje abierto de Vespucci Island está montado como estudio de pintor, con un lienzo en un caballete de una mujer trenzada que sostiene una máscara de jade verde, guiño a la máscara de jade de los juegos de Red Dead (el mismo cuadro aparece en GTA V).",
+        "en": "An open garage on Vespucci Island is set up as a painter's studio, with an easel canvas of a braided woman holding a green jade mask, a nod to the jade mask of the Red Dead games (the same painting also appears in GTA V)."
       },
       "steps": [
         {
-          "es": "Ve a Vespucci Island.",
-          "en": "Go to Vespucci Island."
+          "es": "Viaja a Vespucci Island (Rialto Islands).",
+          "en": "Travel to Vespucci Island (Rialto Islands)."
         },
         {
-          "es": "Revisa los garajes y mira los cuadros hasta encontrar la máscara de jade.",
-          "en": "Check the garages and look at the paintings until you find the jade mask."
+          "es": "Encuentra el garaje abierto convertido en estudio de pintor.",
+          "en": "Find the open garage converted into a painter's studio."
+        },
+        {
+          "es": "Mira el lienzo del caballete: una mujer con trenzas y una máscara de jade verde, con una segunda máscara clavada encima.",
+          "en": "Look at the canvas on the easel: a braided woman with a green jade mask and a second mask pinned over the top."
         }
       ],
-      "reward": null,
+      "reward": {
+        "es": "Ninguna; solo decoración.",
+        "en": "None; set dressing only."
+      },
       "notes": {
-        "es": "Solo lo recoge la página de secretos de gta.wiki, sin indicar el garaje exacto. Las búsquedas posteriores no hallaron confirmación independiente. Otros informes sobre garajes de Vespucci Island (un coche oculto de homenaje a una película) son un secreto distinto.",
-        "en": "Only the gta.wiki secrets page lists this, with no exact garage. Follow-up searches found no independent confirmation. Other Vespucci Island garage reports found (a hidden film-tribute car) are a different egg."
+        "es": "gta.wiki y vicecitydb coinciden; vicecitydb atribuye el hallazgo a Reddit (u/kiraverse, 23 nov 2026) y no es del todo independiente. El garaje exacto no está concretado más allá de 'garaje abierto de la isla'.",
+        "en": "gta.wiki and vicecitydb agree; vicecitydb credits a Reddit find (u/kiraverse, 23 Nov 2026) and is not fully independent. The exact garage is not pinned down beyond 'open garage on the island'."
       },
       "sources": [
         {
           "url": "https://gta.wiki/w/Secrets_and_Easter_Eggs_in_GTA_VI",
           "title": "Secrets and Easter Eggs in Grand Theft Auto VI",
           "site": "gta.wiki"
+        },
+        {
+          "url": "https://vicecitydb.org/easter-eggs",
+          "title": "GTA 6 Easter Eggs: 66 Secrets & References Found So Far",
+          "site": "vicecitydb.org"
         }
       ],
       "aliases": [],
       "firstSeenAt": 1795822342569,
-      "updatedAt": 1795828204262
+      "updatedAt": 1795870047752
     },
     {
       "id": "in-game-cash-design",
@@ -5989,38 +6071,47 @@
       "area": [],
       "location": null,
       "label": {
-        "es": "Un detalle en el dinero del juego",
-        "en": "A detail on the in-game cash"
+        "es": "Fíjate bien en tu dinero",
+        "en": "Look closely at your money"
       },
       "start": {
-        "es": "Coge o sostén dinero en cualquier parte del juego y lee con atención lo impreso en los billetes.",
+        "es": "Coge o saca dinero en efectivo en cualquier parte del juego y lee con atención lo impreso en los billetes.",
         "en": "Pick up or hold cash anywhere in the game and read the printing on the notes closely."
       },
       "requirements": [],
       "name": {
-        "es": "Billetes de los «United States of Paranoia»",
+        "es": "Billetes de los 'United States of Paranoia'",
         "en": "'United States of Paranoia' banknotes"
       },
       "summary": {
-        "es": "Los billetes del juego usan el estilo «United States of Paranoia» de una esterilla de yoga promocional de GTA V de 2013 que parodiaba un billete de 100 dólares, ahora con el logotipo del Liberty Federal Reserve System. La cobertura previa al lanzamiento de los tráileres también relacionó a los presidentes de los billetes con los de Red Dead Redemption 2, pero ese vínculo no está confirmado.",
-        "en": "The in-game banknotes use the 'United States of Paranoia' styling from a 2013 GTA V promotional yoga mat that parodied a $100 bill, now carrying a Liberty Federal Reserve System logo. Pre-release coverage of the trailers also tied the presidents on the notes to Red Dead Redemption 2 presidents, but that link is unconfirmed."
+        "es": "Los billetes del juego reutilizan el billete satírico 'United States of Paranoia' de una esterilla de yoga promocional de GTA V de 2013, con retratos que coinciden con presidentes de Red Dead Redemption 2 (Hardin, Fisher, Waxman) sacados de sus cartas de cigarrillos.",
+        "en": "The in-game notes reuse the satirical 'United States of Paranoia' bill from a 2013 GTA V promo yoga mat, with portraits matching Red Dead Redemption 2 presidents (Hardin, Fisher, Waxman) taken from its cigarette cards."
       },
       "steps": [
         {
-          "es": "Saca o recoge dinero y observa el texto y los retratos del billete.",
-          "en": "Take out or pick up cash and look at the banknote text and portraits."
+          "es": "Mira tu dinero en efectivo o los billetes que aparezcan en el juego.",
+          "en": "Open your cash or look at notes shown in-game."
+        },
+        {
+          "es": "Lee el texto y examina los retratos de los billetes.",
+          "en": "Read the wording and examine the portraits on the notes."
         }
       ],
       "reward": null,
       "notes": {
-        "es": "Fuentes: gta.wiki trata el diseño de los billetes como un secreto; el resto son artículos de la época de los tráileres (2025), no verificaciones posteriores al lanzamiento. La relación con presidentes de Red Dead (Waxman, Hardin) es especulación.",
-        "en": "Sources: gta.wiki treats the note design as an easter egg; the other pages are trailer-era (2025) fan coverage, not post-release verification. The Red Dead presidents link (Waxman, Hardin) is speculation."
+        "es": "gta.wiki y gtaboom coinciden en el origen, pero los retratos de Red Dead se detectaron en 2025 con dinero de tráiler/capturas y no encontré ninguna página posterior al lanzamiento que confirme los billetes del juego con imágenes. Los fans lo ven como pista de universo compartido; Rockstar no lo ha dicho. Según un informe, los billetes llevan el logo del Liberty Federal Reserve System.",
+        "en": "gta.wiki and gtaboom agree on the origin, but the Red Dead portrait links were first spotted in 2025 trailer/screenshot cash, and I found no post-release page confirming the in-game notes with screenshots. Fans read it as a shared-universe hint; Rockstar has not said so. The notes now show a Liberty Federal Reserve System logo per one report."
       },
       "sources": [
         {
           "url": "https://gta.wiki/w/Secrets_and_Easter_Eggs_in_GTA_VI",
           "title": "Secrets and Easter Eggs in Grand Theft Auto VI",
           "site": "gta.wiki"
+        },
+        {
+          "url": "https://www.gtaboom.com/GTA_6_Currency_Detail_Reveals_Secret_Red_Dead_Redemption_2_Connection",
+          "title": "GTA 6 Currency Detail Reveals Secret Red Dead Redemption 2 Connection",
+          "site": "GTABoom"
         },
         {
           "url": "https://www.gtaboom.com/gta-6-currency-detail-reveals-secret-red-dead-redemption-2-connection-025b",
@@ -6035,7 +6126,7 @@
       ],
       "aliases": [],
       "firstSeenAt": 1795822342569,
-      "updatedAt": 1795828204262
+      "updatedAt": 1795870047752
     },
     {
       "id": "killtelligence-road-night-encounter",
@@ -6478,26 +6569,26 @@
         "radius": 0
       },
       "label": {
-        "es": "Hallazgo en el fondo marino junto a Gloriana Key",
-        "en": "Seabed find off Gloriana Key"
+        "es": "Hallazgo submarino frente a Catalan Bay",
+        "en": "An underwater find off Catalan Bay"
       },
       "start": {
-        "es": "Sal en barco desde los muelles de Gloriana Key y avanza un poco hacia el sureste, hacia el segundo banco de arena ovalado desde la playa frente a Catalan Bay. Para allí y bucea con equipo de buceo; no hay ningún marcador en el mapa.",
-        "en": "Take a boat from the Gloriana Key docks a short way south-east, towards the second oval-shaped sandbank out from the beach off Catalan Bay. Stop there and dive with scuba gear; nothing is marked on the map."
+        "es": "Sal en barco desde los muelles de Gloriana Key hacia el sureste, frente a la playa de Catalan Bay, hasta el segundo banco de arena ovalado desde la costa. Equípate el equipo de buceo y sumérgete allí; no aparece marcado en el mapa.",
+        "en": "Take a boat from the Gloriana Key docks to the south-east, off the Catalan Bay beach, to the second oval-shaped sandbank out from the shore. Equip scuba gear and dive there; nothing is marked on the map."
       },
       "requirements": [
         {
           "kind": "item",
           "text": {
-            "es": "Un barco y equipo de buceo (el muelle de Jason o el barco de Kenton lo proporcionan).",
-            "en": "A boat and scuba gear (Jason's dock or Kenton's charter boat provide it)."
+            "es": "Barco y equipo de buceo (se consigue en Island Dreams o en los barcos de Kenton).",
+            "en": "A boat and scuba gear (available at Island Dreams or on Kenton's boats)."
           }
         },
         {
-          "kind": "other",
+          "kind": "character",
           "text": {
-            "es": "En modo libre y de día en los vídeos; no hace falta ninguna misión ni hora concreta.",
-            "en": "Free roam, daytime in the videos; no mission or time of day is needed."
+            "es": "Jason o Lucia.",
+            "en": "Either Jason or Lucia."
           }
         }
       ],
@@ -6506,36 +6597,55 @@
         "en": "Kraken sculpture"
       },
       "summary": {
-        "es": "En el fondo marino hay una estructura gigante con forma de pulpo, hecha de vigas de acero, con los tentáculos enroscados alrededor de un barco naufragado. Figura en el juego como el descubrimiento submarino «Kraken Sculpture», así que parece una atracción abandonada y no un monstruo vivo.",
-        "en": "A giant octopus-like structure of steel beams, with tentacles coiled around a wrecked ship, lies on the seabed. It is listed in-game as the 'Kraken Sculpture' underwater discovery, so it looks like a scrapped attraction rather than a living monster."
+        "es": "Bajo el mar, unos tentáculos de acero y metal rodean un barco hundido: una escultura estática, aparentemente un antiguo atractivo, que remite al Kraken del folclore escandinavo y al monstruo marino visto en el póster del mapa de Leonida.",
+        "en": "On the seabed, giant steel-and-metal tentacles wrap around a wrecked ship: a static sculpture, apparently a former attraction, nodding to the Scandinavian Kraken legend and the sea-monster marker seen on the Leonida map poster."
       },
       "steps": [
         {
-          "es": "Consigue un barco y equipo de buceo y navega hacia el sureste desde los muelles de Gloriana Key (frente a la playa de Catalan Bay).",
-          "en": "Get a boat and scuba gear, then sail south-east from the Gloriana Key docks (off Catalan Bay beach)."
+          "es": "Llega en barco al segundo banco ovalado frente a Catalan Bay, al sureste de Gloriana Key.",
+          "en": "Boat to the second oval sandbank off Catalan Bay, south-east of Gloriana Key."
         },
         {
-          "es": "Detente en el segundo banco de arena ovalado desde la playa y sumérgete, vigilando el oxígeno.",
-          "en": "Stop at the second oval sandbank out from the beach and dive down, watching your oxygen."
+          "es": "Equípate el equipo de buceo antes de saltar y vigila el oxígeno.",
+          "en": "Equip scuba gear before entering the water and watch your oxygen."
         },
         {
-          "es": "Busca una silueta oscura de tentáculos enroscados alrededor de un barco destrozado. Está inmóvil y no pasa nada al acercarse.",
-          "en": "Look for a dark shape of looping tentacles around a destroyed ship. It is static and nothing happens when you approach."
+          "es": "Baja al fondo y nada hasta ver la sombra de los tentáculos enroscados en el casco; si no aparece, rastrea la zona.",
+          "en": "Dive to the bottom and swim until you see the tentacle shadow around the hull; sweep the area if you don't spot it."
+        },
+        {
+          "es": "Acércate lo suficiente para que cuente como descubrimiento submarino.",
+          "en": "Get close enough to register it as an underwater discovery."
         }
       ],
       "reward": {
-        "es": "Ninguna. Cuenta como uno de los 33 descubrimientos submarinos y no se puede perder.",
-        "en": "None. It counts as one of the 33 Underwater Discoveries and is not missable."
+        "es": "Ninguna; solo cuenta como descubrimiento submarino.",
+        "en": "None; it only counts as an underwater discovery."
       },
       "notes": {
-        "es": "La mayoría de guías (gta6bugs, gtaculture, gtascoop) la sitúan al sureste de Gloriana Key; una dice al sur de Catalan Bay / este de Peacock Bay, probablemente la misma zona. vicecitydb (citando a ZacCoxTV) habla de tres encuentros cerca de un tranvía, un barco y un avión hundidos, pero no he encontrado ninguna página que confirme esas ubicaciones. Un medio ruso fecha el hallazgo el 19 de noviembre de 2026 y lo vincula con la misión Island Dreams, pero los vídeos de las guías no la necesitan. TPOSE Gaming dice que un Kraken vivo no está verificado, lo que encaja con que sea una escultura. Los encuentros extra se consideran sin verificar.",
-        "en": "Most guides (gta6bugs, gtaculture, gtascoop) put it south-east of Gloriana Key; one guide says south of Catalan Bay / east of Peacock Bay, likely the same area. vicecitydb (citing ZacCoxTV) mentions three encounters near a sunken trolley, a boat and a plane, but I found no page confirming those locations. A Russian outlet dated the find to 19 Nov 2026 and ties it to the Island Dreams mission, but the videos shown in the guides do not need that mission. TPOSE Gaming says a living Kraken is unverified, which fits the sculpture finding. Treat the extra encounters as unverified."
+        "es": "Un medio ruso (Metaratings) lo describe como un pulpo gigante y dice que se ve en la misión Island Dreams; las demás fuentes lo describen como una escultura inmóvil, y el detalle del pulpo parece erróneo. El nombre del banco de arena varía entre guías (sur de Catalan Bay / sureste de Gloriana Key), pero es la misma zona.",
+        "en": "A Russian outlet (Metaratings) calls it a giant octopus seen during the Island Dreams mission; other sources describe a motionless sculpture, so the octopus claim looks wrong. Guides vary between 'south of Catalan Bay' and 'south-east of Gloriana Key', but it is the same stretch of sea."
       },
       "sources": [
         {
           "url": "https://gta6bugs.com/easter-eggs/kraken-shipwreck-statue-catalan-bay",
-          "title": "GTA 6 Kraken Location: Underwater Shipwreck Statue",
-          "site": "GTA6BUGS"
+          "title": "Kraken shipwreck statue, Catalan Bay",
+          "site": "gta6bugs"
+        },
+        {
+          "url": "https://www.u7buy.com/blog/gta-6-underwater-discovery-locations/",
+          "title": "GTA 6 underwater discovery locations",
+          "site": "u7buy"
+        },
+        {
+          "url": "https://whatculture.com/gaming/gta-6-easter-eggs-secret-missions-manhunt-bigfoot",
+          "title": "GTA 6: 15 Easter Eggs & References You Totally Missed",
+          "site": "WhatCulture"
+        },
+        {
+          "url": "https://cybersport.metaratings.ru/news/v-gta-6-nashli-krakena-gigantskii-osminog-obvil-zatonuvshii-korabl/",
+          "title": "В GTA 6 нашли Кракена",
+          "site": "Metaratings"
         },
         {
           "url": "https://gtaculture.com/guides/gta-6-kraken",
@@ -6553,11 +6663,6 @@
           "site": "Vice City DB"
         },
         {
-          "url": "https://cybersport.metaratings.ru/news/v-gta-6-nashli-krakena-gigantskii-osminog-obvil-zatonuvshii-korabl/",
-          "title": "В GTA 6 нашли Кракена",
-          "site": "Cybersport"
-        },
-        {
           "url": "https://tposegaming.com/?p=26583",
           "title": "Kraken in GTA 6 (TPOSE Gaming)",
           "site": "TPOSE Gaming"
@@ -6570,7 +6675,7 @@
       ],
       "aliases": [],
       "firstSeenAt": 1795826538477,
-      "updatedAt": 1795869231208
+      "updatedAt": 1795870047752
     },
     {
       "id": "northern-kelly-hilltop-campsite",
@@ -7942,7 +8047,7 @@
     },
     {
       "id": "salton-warehouse-forgotten-robot",
-      "status": "unconfirmed",
+      "status": "confirmed",
       "area": [
         "Vice-Dale County",
         "Vice City",
@@ -7955,30 +8060,30 @@
         "radius": 0.024995
       },
       "label": {
-        "es": "Un hallazgo en un almacén de Salton",
-        "en": "A find in a Salton warehouse"
+        "es": "Una trastienda en un almacén de Salton",
+        "en": "A back room in a Salton warehouse"
       },
       "start": {
-        "es": "Ve a un almacén de Salton, en Vice City, y busca en la trastienda algo fuera de lo normal. La ubicación exacta no está bien documentada en las fuentes.",
-        "en": "Head to a warehouse in Salton, Vice City, and check the back storeroom for something out of the ordinary. The exact spot isn't well documented in the sources."
+        "es": "Ve al almacén Levelheaded Co., en NW 17th St, en Salton (Vice City), y entra hasta la trastienda del fondo. Examina con calma lo que hay allí.",
+        "en": "Go to the Levelheaded Co. warehouse on NW 17th St in Salton (Vice City) and make your way to the storeroom at the back. Take a careful look at what is in there."
       },
       "requirements": [],
       "name": {
-        "es": "Domestobot de Vice City Stories",
+        "es": "Domestobot (guiño a Vice City Stories)",
         "en": "Domestobot (Vice City Stories nod)"
       },
       "summary": {
-        "es": "Un viejo robot doméstico Domestobot, el que usó Victor Vance en la misión «Domo Arigato Domestoboto» de Vice City Stories, aparece en una trastienda como antigüedad, sin una garra y con una placa de Maibatsu Electronics.",
-        "en": "An old Domestobot household robot, the one Victor Vance used in the Vice City Stories mission \"Domo Arigato Domestoboto\", sits in a back storeroom as an antique, missing a claw and bearing a Maibatsu Electronics badge."
+        "es": "Un Domestobot abandonado, el robot doméstico de Vice City Stories, está guardado en una trastienda de Salton. Hablarle no sirve de nada, pero hay una interacción oculta que abre un compartimento con botín.",
+        "en": "An abandoned Domestobot, the household robot from Vice City Stories, sits in a back storeroom in Salton. Talking to it does nothing, but a hidden interaction opens a compartment with loot."
       },
       "steps": [
         {
-          "es": "Localiza el robot en la trastienda del almacén de Salton.",
-          "en": "Find the robot in the Salton warehouse back storeroom."
+          "es": "Entra en el almacén Levelheaded Co. (NW 17th St, Salton) y ve a la trastienda.",
+          "en": "Enter the Levelheaded Co. warehouse (NW 17th St, Salton) and go to the back storeroom."
         },
         {
-          "es": "Hablarle no hace nada. Fíjalo como objetivo y hazle un gesto grosero (dedo corazón).",
-          "en": "Talking to it does nothing. Lock on to it and flip it off."
+          "es": "Fija el robot con el apuntado y hazle un gesto grosero (corte de mangas/peineta): el juego lo cuenta como una señal de mano definida por el usuario.",
+          "en": "Lock on to the robot and flip it off; the game treats this as a user-defined hand signal."
         },
         {
           "es": "Se abre un compartimento oculto.",
@@ -7986,28 +8091,28 @@
         }
       ],
       "reward": {
-        "es": "1.400 $ y un reloj de lujo Crowex Submerge.",
-        "en": "$1,400 and a Crowex Submerge luxury watch."
+        "es": "1.400 $ y un reloj Crowex Submerge.",
+        "en": "$1,400 and a Crowex Submerge watch."
       },
       "notes": {
-        "es": "Solo una fuente (Vicecitydb, que cita 5 confirmaciones y un primer hallazgo en Reddit el 20-11-2026); mis búsquedas no hallaron otra página independiente. La página no menciona Levelheaded Co. ni NW 17th St, que figuraban en el registro anterior y no se han podido verificar; solo habla de un almacén en Salton.",
-        "en": "Single source (Vicecitydb, which cites 5 confirmations and a first Reddit find on 2026-11-20); my searches found no independent page. The page doesn't mention Levelheaded Co. or NW 17th St, which were in the previous record and couldn't be verified; it only says a Salton warehouse."
+        "es": "El nombre del almacén y la calle vienen de gta.wiki (que lo describe como prop estático); el gesto y la recompensa solo los recoge vicecitydb.org (5 confirmaciones). vicecitydb menciona además un almacén de robots distinto en Decor District, que no es este.",
+        "en": "Warehouse name and street come from gta.wiki (which describes it as a static prop); the gesture and reward are only documented by vicecitydb.org (5 confirmations). vicecitydb also mentions a separate robot warehouse in the Decor District, which is a different location."
       },
       "sources": [
-        {
-          "url": "https://vicecitydb.org/easter-eggs",
-          "title": "Vice City DB – Easter eggs",
-          "site": "Vicecitydb"
-        },
         {
           "url": "https://gta.wiki/w/Domestobot",
           "title": "Domestobot",
           "site": "GTA Wiki"
+        },
+        {
+          "url": "https://vicecitydb.org/easter-eggs",
+          "title": "Easter eggs",
+          "site": "Vice City DB"
         }
       ],
       "aliases": [],
       "firstSeenAt": 1795826538477,
-      "updatedAt": 1795828204262
+      "updatedAt": 1795870047752
     },
     {
       "id": "jasons-house-liberty-city-memoir",
@@ -9139,7 +9244,7 @@
     },
     {
       "id": "freedom-tattoo-piggsy-manhunt",
-      "status": "unconfirmed",
+      "status": "confirmed",
       "area": [
         "Kelly County",
         "Port Gellhorn"
@@ -9151,38 +9256,42 @@
         "radius": 0
       },
       "label": {
-        "es": "Un detalle en Freedom Tattoo, Port Gellhorn",
-        "en": "A detail at Freedom Tattoo, Port Gellhorn"
+        "es": "Una opción del catálogo en Freedom Tattoo",
+        "en": "A catalogue pick at Freedom Tattoo"
       },
       "start": {
-        "es": "Ve al estudio Freedom Tattoo de Port Gellhorn y revisa el catálogo.",
-        "en": "Go to the Freedom Tattoo studio in Port Gellhorn and browse the catalogue."
+        "es": "Visita Freedom Tattoo, en Port Gellhorn, y mira el catálogo de la categoría Mementos para la pierna derecha.",
+        "en": "Visit Freedom Tattoo in Port Gellhorn and browse the Mementos category for the right leg."
       },
       "requirements": [
         {
-          "kind": "other",
+          "kind": "item",
           "text": {
-            "es": "Dinero para comprar el tatuaje (unos 990 $ según una fuente).",
-            "en": "Money to buy the tattoo (about $990 per one source)."
+            "es": "Unos 990 $ para pagar el tatuaje.",
+            "en": "About $990 to pay for the tattoo."
           }
         }
       ],
       "name": {
-        "es": "Tatuaje de Manhunt y el Piggsy de Cal Hampton",
+        "es": "Tatuaje de Manhunt (Piggsy) y el tatuaje de Cal Hampton",
         "en": "Manhunt tattoo and Cal Hampton's Piggsy tattoo"
       },
       "summary": {
-        "es": "Referencia a Manhunt: Cal Hampton lleva en la pierna derecha un tatuaje que parece la cabeza de Piggsy, y se puede comprar un tatuaje de Manhunt con Piggsy y otros Hunters.",
-        "en": "A Manhunt reference: Cal Hampton has what looks like Piggsy's head tattooed on his right leg, and a Manhunt tattoo featuring Piggsy and other Hunters can be bought."
+        "es": "Freedom Tattoo ofrece un tatuaje llamado Manhunt, que según gta.wiki muestra a Piggsy y a otros cazadores del juego Manhunt. Cal Hampton luce un tatuaje de la cabeza de Piggsy en la pierna derecha en su arte promocional.",
+        "en": "Freedom Tattoo sells a tattoo called Manhunt, which gta.wiki says depicts Piggsy and other Hunters from the game Manhunt. Cal Hampton has a Piggsy head tattoo on his right leg in his promotional artwork."
       },
       "steps": [
         {
-          "es": "Abre el catálogo de Freedom Tattoo en Port Gellhorn y busca el tatuaje «Manhunt» en la categoría Mementos (pierna derecha).",
-          "en": "Open the Freedom Tattoo catalogue in Port Gellhorn and look for the \"Manhunt\" tattoo in the Mementos category (right leg)."
+          "es": "Entra en Freedom Tattoo (Port Gellhorn).",
+          "en": "Enter Freedom Tattoo (Port Gellhorn)."
         },
         {
-          "es": "Fíjate también en la pierna derecha de Cal Hampton, donde se ve parcialmente el tatuaje de Piggsy.",
-          "en": "Also look at Cal Hampton's right leg, where the Piggsy tattoo is partly visible."
+          "es": "Elige la pierna derecha, categoría Mementos, y busca el diseño Manhunt.",
+          "en": "Pick the right leg, Mementos category, and look for the Manhunt design."
+        },
+        {
+          "es": "Pásalo por caja.",
+          "en": "Pay for it."
         }
       ],
       "reward": {
@@ -9190,8 +9299,8 @@
         "en": "A cosmetic Manhunt tattoo."
       },
       "notes": {
-        "es": "El tatuaje de Cal se identificó en arte promocional previo al lanzamiento (una pieza lo sitúa en el pie) y no está confirmado oficialmente. La tienda y el precio vienen de una sola fuente (meowdb); gta.wiki solo dice que existe el tatuaje, sin indicar dónde. No se verificó en el juego cómo se desbloquea.",
-        "en": "Cal's tattoo was spotted in pre-release promo art (one outlet puts it on the foot) and isn't officially confirmed. The shop and price come from a single source (meowdb); gta.wiki only says the tattoo exists without a location. How it unlocks wasn't verified in-game."
+        "es": "La tienda, el precio (990 $), la zona y la categoría vienen de meowdb.com; gta.wiki confirma que existe un tatuaje de Piggsy y los Hunters, sin decir dónde. Ninguna página que leí enlaza explícitamente ambos datos, y lo de Cal Hampton procede de arte promocional. No he encontrado vídeo o hilo posterior al lanzamiento.",
+        "en": "Shop, price ($990), body area and category come from meowdb.com; gta.wiki confirms a Piggsy/Hunters tattoo exists without saying where. No page I read explicitly links the two, and the Cal Hampton detail comes from promotional art. I found no post-release video or thread."
       },
       "sources": [
         {
@@ -9200,14 +9309,14 @@
           "site": "GTA Wiki"
         },
         {
-          "url": "https://gta.wiki/w/Secrets_and_Easter_Eggs_in_GTA_VI",
-          "title": "Secrets and Easter Eggs in GTA VI",
-          "site": "GTA Wiki"
-        },
-        {
           "url": "https://meowdb.com/gta6/tattoos",
           "title": "GTA 6 tattoos",
-          "site": "meowdb"
+          "site": "MeowDB"
+        },
+        {
+          "url": "https://gta.wiki/w/Secrets_and_Easter_Eggs_in_GTA_VI",
+          "title": "Secrets and Easter Eggs in Grand Theft Auto VI",
+          "site": "GTA Wiki"
         },
         {
           "url": "https://www.gfinityesports.com/article/could-a-gta-6-character-be-a-reference-to-manhunt",
@@ -9217,7 +9326,7 @@
       ],
       "aliases": [],
       "firstSeenAt": 1795828204262,
-      "updatedAt": 1795828204262
+      "updatedAt": 1795870047752
     },
     {
       "id": "carcer-city-manhunt-references",
@@ -9225,19 +9334,19 @@
       "area": [],
       "location": null,
       "label": {
-        "es": "Guiños repartidos por Leonida",
-        "en": "Scattered nods around Leonida"
+        "es": "Detalles sueltos por todo Leonida",
+        "en": "Small details scattered across Leonida"
       },
       "start": {
-        "es": "No hay un único lugar: son pequeños detalles repartidos por tiendas, librerías, el entorno y un capítulo de la historia. Fíjate bien mientras compras y exploras.",
-        "en": "No single spot: these are small details spread across shops, bookstores, the environment and one story chapter. Keep your eyes open while shopping and exploring."
+        "es": "No hay un punto único: son detalles repartidos por el mundo y la historia. Escucha las conversaciones de la historia y fíjate en carteles, ropa y libros.",
+        "en": "There is no single spot: these are details spread through the world and the story. Pay attention to story conversations, signs, clothing and books."
       },
       "requirements": [
         {
           "kind": "story",
           "text": {
-            "es": "Uno de los detalles aparece durante el capítulo 3 de la historia; el resto no requiere progreso.",
-            "en": "One of the details appears during Chapter 3 of the story; the rest need no progress."
+            "es": "Parte depende del avance de la historia (capítulo 3 y una charla entre Lucia y Jason).",
+            "en": "Some of it depends on story progress (chapter 3 and a conversation between Lucia and Jason)."
           }
         }
       ],
@@ -9246,35 +9355,31 @@
         "en": "Carcer City (Manhunt) references"
       },
       "summary": {
-        "es": "Se han reportado varios guiños menores a Carcer City, el escenario de Manhunt de Rockstar. Figuran en la wiki de GTA, pero sin ubicaciones concretas, y solo algunos tienen un segundo respaldo.",
-        "en": "Several small nods to Rockstar's Manhunt setting, Carcer City, are reported in the game. They are listed on the GTA wiki, but no precise locations are given, and only some are backed by a second site."
+        "es": "Según gta.wiki, el juego menciona Carcer City, la ciudad de Manhunt, en varios sitios: un diálogo, una publicación de Real Dimez, un cargamento, un cartel, una camiseta y un libro.",
+        "en": "According to gta.wiki, the game mentions Carcer City, the Manhunt setting, in several places: a dialogue, a Real Dimez post, a shipment, a signpost, a jersey and a book."
       },
       "steps": [
         {
-          "es": "Se dice que hay una camiseta de Carcer City a la venta en alguna tienda de ropa (sin especificar cuál).",
-          "en": "A Carcer City jersey is said to be on sale in a clothing shop (store not specified)."
+          "es": "Diálogo: cuando Lucia pregunta a Jason por su padre, él dice que lo conoció en \"Carcer Correctional\".",
+          "en": "Dialogue: when Lucia asks Jason about his father, he says he met him at \"Carcer Correctional\"."
         },
         {
-          "es": "El libro 'Ashes of Glory' incluye a un soldado llamado Sergeant Carcer, y 'The Art of Guin' lleva un guiño a Manhunt en la portada (se vende en una librería).",
-          "en": "The book 'Ashes of Glory' features a soldier named Sergeant Carcer, and 'The Art of Guin' has a Manhunt nod on its cover (sold at a bookstore)."
+          "es": "Una publicación de Snapmatic de Real Dimez incluye Carcer City como parada de su gira Payback.",
+          "en": "A Real Dimez Snapmatic post lists Carcer City as a stop on their Payback tour."
         },
         {
-          "es": "Hay papeleras con forma de hipopótamo parecidas a las del zoo de Carcer City en Manhunt.",
-          "en": "Hippo-shaped trash cans resemble those around the Carcer City Zoo in Manhunt."
+          "es": "Misión \"Meet the Heders\" (capítulo 3): un contenedor viaja de Carcer City a Vice City.",
+          "en": "\"Meet the Heders\" (chapter 3): a shipping container travels from Carcer City to Vice City."
         },
         {
-          "es": "En la misión 'Meet the Heders' del capítulo 3, un contenedor lleva un muñeco con cabeza de maniquí enviado desde Carcer City hasta Vice City.",
-          "en": "In the Chapter 3 mission 'Meet the Heders', a shipping container holds a mannequin-headed doll shipped from Carcer City to Vice City."
-        },
-        {
-          "es": "Jason dice que conoció a su padre en 'Carcer Correctional', y una publicación de Snapmatic de Real Dimez incluye Carcer City como parada de su gira.",
-          "en": "Jason says he met his father in 'Carcer Correctional', and a Real Dimez Snapmatic post lists Carcer City as a tour stop."
+          "es": "Un poste indicador apunta a Carcer City, se puede comprar una camiseta de Carcer City y el libro Ashes of Glory nombra a un sargento Carcer.",
+          "en": "A signpost points to Carcer City, a Carcer City jersey can be bought, and the book Ashes of Glory names a Sergeant Carcer."
         }
       ],
       "reward": null,
       "notes": {
-        "es": "Solo gta.wiki recoge la lista completa; gta6.house menciona por su cuenta la frase de la cárcel y los carteles, pero los marca como 'reportados'. No se hallaron las tiendas ni la librería, así que queda sin confirmar.",
-        "en": "Only gta.wiki documents the full list; gta6.house independently mentions the prison line and posters but labels them 'reported'. Store and bookstore locations were not found, so this is unconfirmed."
+        "es": "Solo gta.wiki da la lista completa y sin ubicaciones. gta6.house solo recoge carteles y el diálogo, y nombra al padre como Jackie en vez de Jack. No he encontrado confirmación posterior al lanzamiento de poste, camiseta ni libro.",
+        "en": "Only gta.wiki gives the full list, with no locations. gta6.house lists only posters and the dialogue, and calls the father Jackie rather than Jack. I found no independent post-release confirmation of the signpost, jersey or book."
       },
       "sources": [
         {
@@ -9283,80 +9388,87 @@
           "site": "GTA Wiki"
         },
         {
+          "url": "https://gta6.house/library/locations/carcer-city",
+          "title": "Carcer City",
+          "site": "GTA6 House"
+        },
+        {
           "url": "https://gta.wiki/w/Piggsy",
           "title": "Piggsy",
           "site": "GTA Wiki"
-        },
-        {
-          "url": "https://gta6.house/library/locations/carcer-city",
-          "title": "Carcer City in GTA 6",
-          "site": "gta6.house"
         }
       ],
       "aliases": [],
       "firstSeenAt": 1795828204262,
-      "updatedAt": 1795828204262
+      "updatedAt": 1795870047752
     },
     {
       "id": "eddie-low-podcast-episode",
-      "status": "unconfirmed",
+      "status": "confirmed",
       "area": [],
       "location": null,
       "label": {
-        "es": "Un episodio de pódcast que merece la pena escuchar",
-        "en": "A podcast episode worth a listen"
+        "es": "Una escucha en la biblioteca de pódcasts",
+        "en": "A listen in the podcast library"
       },
       "start": {
-        "es": "Abre la biblioteca de pódcast desde el menú de la radio (en un coche, con una radio portátil o con auriculares) y revisa las listas de episodios de los programas disponibles.",
-        "en": "Open the in-game podcast library from the radio menu (in a car, via a portable radio or with headphones) and browse the episode lists of the available shows."
+        "es": "Abre el menú de radio en un vehículo (o usa auriculares a pie), entra en la biblioteca de pódcasts y revisa la lista de episodios del programa con el diálogo más explícito.",
+        "en": "Open the radio menu in a vehicle (or use headphones on foot) and go to the podcast library, then browse the episode list of the show that has the most explicit dialogue."
       },
       "requirements": [
         {
-          "kind": "story",
+          "kind": "other",
           "text": {
-            "es": "Algunos episodios se desbloquean al avanzar en la historia, así que puede que no esté disponible al principio.",
-            "en": "Some episodes only unlock as the story advances, so it may not be available at the very start."
+            "es": "Es posible que algunos episodios solo se desbloqueen según avanzas en el juego.",
+            "en": "Some episodes may only unlock as you progress through the game."
           }
         }
       ],
       "name": {
-        "es": "Episodio sobre Eddie Low en F*ck, Marry, Murder",
+        "es": "Episodio de Eddie Low en F*ck, Marry, Murder",
         "en": "Eddie Low episode of F*ck, Marry, Murder"
       },
       "summary": {
-        "es": "El pódcast del juego F*ck, Marry, Murder, una sátira de los programas de true crime presentada por dos presentadores insoportables, dedica un episodio entero a Eddie Low, el asesino en serie de GTA IV.",
-        "en": "The in-game podcast F*ck, Marry, Murder, a satire of true-crime shows hosted by two grating presenters, dedicates a whole episode to Eddie Low, the serial killer from GTA IV."
+        "es": "El pódcast satírico F*ck, Marry, Murder, con dos presentadores insoportables, dedica un episodio entero a Eddie Low, el asesino en serie que aparece en encuentros aleatorios de GTA IV. Es un guiño al Universo HD.",
+        "en": "The satirical podcast F*ck, Marry, Murder, hosted by two obnoxious presenters, devotes a whole episode to Eddie Low, the serial killer who appears in random encounters in GTA IV. It is a callback to the HD Universe."
       },
       "steps": [
         {
-          "es": "Abre el menú de la radio en un vehículo (cruceta izquierda) y pasa a la biblioteca de pódcast.",
-          "en": "Open the radio menu in a vehicle (D-pad left) and move to the podcast library."
+          "es": "En un coche, pulsa izquierda en la cruceta para abrir el menú de radio y baja con el stick derecho hasta la biblioteca de pódcasts.",
+          "en": "In a car, press left on the D-pad for the radio menu and move the right stick down to reach the podcast library."
         },
         {
-          "es": "Selecciona F*ck, Marry, Murder y busca el episodio sobre Eddie Low.",
-          "en": "Select F*ck, Marry, Murder and look for the episode about Eddie Low."
+          "es": "Abre F*ck, Marry, Murder y busca el episodio sobre Eddie Low (las fuentes no dan el título exacto).",
+          "en": "Open F*ck, Marry, Murder and look for the episode about Eddie Low (exact episode title not given by sources)."
+        },
+        {
+          "es": "Escúchalo, en el coche o con auriculares a pie.",
+          "en": "Listen to it, in the car or with headphones on foot."
         }
       ],
-      "reward": null,
+      "reward": {
+        "es": "Ninguna; un guiño a la historia de la saga.",
+        "en": "None; a lore nod."
+      },
       "notes": {
-        "es": "Solo un medio (Game Overdrive, 18 nov 2026, recogido por Rolling Stone Brasil) cita el programa y el episodio de Eddie Low; framesgames lo atribuye a un único reportaje de KeenGamer. No se ha encontrado el título del episodio ni más detalles. Se desconoce cuándo se desbloquea.",
-        "en": "Only one outlet (Game Overdrive, 18 Nov 2026, repeated by Rolling Stone Brasil) states the show name and the Eddie Low episode; framesgames attributes it to a single KeenGamer report. No episode title or in-game details found. Episode unlock conditions are unknown."
+        "es": "Basado en dos medios brasileños (Rolling Stone Brasil, Game Over Drive) del 18 de nov. de 2026, un día antes del lanzamiento; ninguno da el título del episodio, la ruta de menús ni capturas del juego. La guía de pódcasts de VGC confirma que el programa existe y cómo llegar a la biblioteca, pero no menciona a Eddie Low. No está verificado si el episodio está disponible desde el principio.",
+        "en": "Based on two Brazilian outlets (Rolling Stone Brasil, Game Over Drive) published on 18 Nov 2026, the day before release; neither gives an episode title, menu path or in-game screenshots. VGC's podcast guide confirms the show exists and how to reach the library but does not mention Eddie Low. Whether the episode is available from the start is unverified."
       },
       "sources": [
-        {
-          "url": "https://gameoverdrive.com.br/gta-6-podcast-true-crime-serial-killer-gta-4/",
-          "title": "GTA 6 podcast true crime serial killer GTA 4",
-          "site": "Game Overdrive"
-        },
         {
           "url": "https://rollingstone.com.br/rs-gaming/gta-6-revela-destino-de-personagem-de-gta-5/",
           "title": "GTA 6 revela destino de personagem de GTA 5",
           "site": "Rolling Stone Brasil"
         },
         {
+          "url": "https://gameoverdrive.com.br/gta-6-podcast-true-crime-serial-killer-gta-4/",
+          "title": "GTA 6 podcast true crime serial killer GTA 4",
+          "site": "Game Over Drive"
+        },
+        {
           "url": "https://www.videogameschronicle.com/guide/gta-6-podcasts-explained-how-to-listen-to-podcasts-in-gta-6/",
-          "title": "GTA 6 podcasts explained",
-          "site": "VGC"
+          "title": "GTA 6 Podcasts explained",
+          "site": "VideoGamesChronicle"
         },
         {
           "url": "https://framesgames.com/gta-6-returning-characters/",
@@ -9366,7 +9478,7 @@
       ],
       "aliases": [],
       "firstSeenAt": 1795828204262,
-      "updatedAt": 1795828204262
+      "updatedAt": 1795870047752
     },
     {
       "id": "grotti-vehicle-badge",
@@ -9374,12 +9486,12 @@
       "area": [],
       "location": null,
       "label": {
-        "es": "Un detalle en el emblema de una marca de coches",
-        "en": "A detail on a car manufacturer's emblem"
+        "es": "Un detalle en la parte trasera de un coche deportivo",
+        "en": "A detail on the back of a sports car"
       },
       "start": {
-        "es": "Busca un coche de la marca deportiva Grotti y fíjate bien en el emblema de la parte trasera.",
-        "en": "Find a car from the Italian-style sports brand Grotti and look closely at the badge on its rear."
+        "es": "Busca un coche de la marca deportiva de estilo italiano Grotti y fíjate bien en el emblema de su parte trasera.",
+        "en": "Find a car from the Italian-style sports brand Grotti and look closely at the emblem on its rear."
       },
       "requirements": [],
       "name": {
@@ -9387,34 +9499,34 @@
         "en": "Grotti hare badge (3D Universe mascot)"
       },
       "summary": {
-        "es": "El emblema de Grotti en GTA VI es una liebre saltando, un rediseño de la mascota que tenía la marca en los juegos del Universo 3D. Ese logo se abandonó en el reinicio HD de GTA IV, que usó un caballo.",
-        "en": "Grotti's badge in GTA VI is a leaping hare, a redesigned take on the mascot the brand had in the 3D Universe games. That logo was dropped in the HD reboot for GTA IV, which used a horse emblem instead."
+        "es": "El emblema trasero de Grotti es una liebre saltando, un rediseño de la mascota de la marca en los juegos del Universo 3D. Fue sustituida por un caballo al estilo Ferrari en GTA IV y por una cruz de Malta en GTA V.",
+        "en": "Grotti's rear badge is a leaping hare, a redesign of the brand's mascot from the 3D Universe games. It was replaced by a Ferrari-style horse in GTA IV and a Maltese cross in GTA V."
       },
       "steps": [
         {
-          "es": "Localiza cualquier vehículo Grotti e inspecciona el emblema trasero.",
-          "en": "Locate any Grotti vehicle and inspect the badge on the back."
+          "es": "Localiza cualquier coche Grotti, como el Cheetah Classic visto por primera vez en el Tráiler 1.",
+          "en": "Find any Grotti car, such as the Cheetah Classic first seen in Trailer 1."
         },
         {
-          "es": "Compáralo con la liebre que usaba Grotti en los juegos del Universo 3D.",
-          "en": "Compare it with the hare used by Grotti in the 3D Universe games."
+          "es": "Mira el emblema de la parte trasera y compáralo con el logo de la era 3D.",
+          "en": "Look at the badge on the rear and compare it with the 3D-era logo."
         }
       ],
       "reward": null,
       "notes": {
-        "es": "Solo la GTA Wiki lo recoge de forma clara; un resumen de búsqueda lo repite y dice que se vio por primera vez en el Cheetah de 1995 del tráiler 1, pero no encontré ninguna página o vídeo independiente posterior al lanzamiento. Las fuentes dicen a veces «liebre» y a veces «conejo».",
-        "en": "Only the GTA Wiki was clearly readable for this; a search summary repeats it and says it was first seen on the 1995 Cheetah in Trailer 1, but I found no independent post-release page or video. Sources also vary between 'hare' and 'rabbit'."
+        "es": "Ambas fuentes se basan en el plano del Cheetah Classic del Tráiler 1, no en capturas del juego. gta.wiki habla de liebre y gta6intel de conejo. El logo de conejo del Universo 3D también aparece en el Universo HD como la marca de ropa Ushero Bros. Sin ubicación concreta: los coches Grotti pueden encontrarse en muchos sitios.",
+        "en": "Both sources rely on the Trailer 1 shot of the Cheetah Classic, not on in-game screenshots. gta.wiki calls the animal a hare; gta6intel calls it a rabbit. The 3D Universe rabbit logo also appears in GTA IV's HD Universe as the Ushero Bros clothing brand. No specific location: Grotti cars can be found in many places."
       },
       "sources": [
         {
           "url": "https://gta.wiki/w/Secrets_and_Easter_Eggs_in_GTA_VI",
           "title": "Secrets and Easter Eggs in Grand Theft Auto VI",
-          "site": "GTA Wiki"
+          "site": "gta.wiki"
         }
       ],
       "aliases": [],
       "firstSeenAt": 1795828204262,
-      "updatedAt": 1795828204262
+      "updatedAt": 1795870047752
     },
     {
       "id": "jason-army-shirt-north-fort-law",
@@ -11700,61 +11812,88 @@
         "radius": 0.041296
       },
       "label": {
-        "es": "Hallazgo en mar abierto al este de Key Lento",
-        "en": "Open-water find east of Key Lento"
+        "es": "Una plataforma amarilla al este de Key Lento",
+        "en": "A yellow platform east of Key Lento"
       },
       "start": {
-        "es": "Lleva un barco a mar abierto al este de Key Lento, cerca de la tienda de Kenton, y busca un marcador flotante en la superficie. Bucea justo debajo y busca una entrada en su parte inferior.",
-        "en": "Take a boat into open water east of Key Lento, near Kenton's shop, and look for a floating marker on the surface. Dive right beneath it and look for a way in on its underside."
+        "es": "Sal en barco a aguas abiertas al este de Key Lento, cerca de la tienda de Kenton, y busca una plataforma amarilla flotante con un cartel de prohibido el paso. Sumérgete justo debajo y busca la escotilla en su parte inferior. Hay más plataformas iguales en otras zonas del mapa.",
+        "en": "Boat into open water east of Key Lento, near Kenton's shop, and look for a yellow floating platform with a Do Not Enter sign. Dive directly beneath it and find the hatch on its underside. Similar platforms exist elsewhere on the map."
       },
       "requirements": [
         {
           "kind": "item",
           "text": {
-            "es": "Un barco y equipo de buceo (los sitios más profundos lo requieren).",
-            "en": "A boat and scuba gear (the deeper sites need it)."
+            "es": "Barco y equipo de buceo (disponible en Island Dreams, en Key Lento).",
+            "en": "A boat and scuba gear (available at Island Dreams in Key Lento)."
+          }
+        },
+        {
+          "kind": "character",
+          "text": {
+            "es": "Jason o Lucia; disponible desde el Capítulo 1.",
+            "en": "Either Jason or Lucia; available from Chapter 1."
           }
         }
       ],
       "name": {
-        "es": "Estaciones de investigación submarinas de BURG",
-        "en": "BURG underwater research facilities"
+        "es": "Instalaciones submarinas de BURG",
+        "en": "BURG underwater facilities"
       },
       "summary": {
-        "es": "Cinco pequeñas estaciones de investigación en el fondo marino, de la empresa BURG, cada una señalada por una boya o plataforma amarilla. Los portátiles del interior contienen conversaciones sobre cazar meteoritos para un multimillonario y apuntan a las demás estaciones.",
-        "en": "Five small seabed research stations belonging to BURG, each marked by a yellow buoy or platform. Laptops inside hold chats about hunting meteorites for a billionaire and point to the other stations."
+        "es": "Cinco estaciones submarinas de BURG Industries, ocultas bajo plataformas amarillas, con literas, ordenadores con chats de WhatUp y meteoritos. La del oeste de Mile Zero Air Station tiene paredes con runas y cabezas de alienígena y una caja fuerte.",
+        "en": "Five underwater BURG Industries stations hidden below yellow platforms, with bunks, computers holding WhatUp chats and meteorites. The one west of Mile Zero Air Station has rune- and alien-head-covered walls and a safe."
       },
       "steps": [
         {
-          "es": "Localiza la boya o plataforma amarilla en la superficie y bucea justo debajo.",
-          "en": "Find the yellow buoy or platform on the surface and dive straight down beneath it."
+          "es": "Instalación 5: este de Key Lento, cerca de la tienda de Kenton; muy profunda. Meteorito en el mostrador junto al ordenador.",
+          "en": "Facility 5: east of Key Lento near Kenton's shop; very deep. Meteorite on the counter by the computer."
         },
         {
-          "es": "Sube nadando por la escotilla de la parte inferior (junto al cartel de Do Not Enter) hasta la estación.",
-          "en": "Swim up through the hatch on the underside (beside the Do Not Enter sign) into the station."
+          "es": "Instalación 1: oeste de Mile Zero Air Station (al sur de Riquezas Keys). Lee el correo del ordenador para sacar el código de la caja fuerte, 80085, que guarda un meteorito. Inicia la tarea de localizar el meteorito submarino.",
+          "en": "Facility 1: west of Mile Zero Air Station (south of Riquezas Keys). Read the computer email for the safe code, 80085; the safe holds a meteorite. Starts the underwater meteorite task."
         },
         {
-          "es": "Lee los chats del portátil. El del este de Key Lento inicia el objetivo «Locate Underwater Meteorite» y revela el código de la caja fuerte, 80085.",
-          "en": "Read the laptop chats. The one east of Key Lento starts the 'Locate Underwater Meteorite' objective and reveals the safe code, 80085."
+          "es": "Instalación 4: norte de Mile Zero Air Station; meteorito sobre la mesa.",
+          "en": "Facility 4: north of Mile Zero Air Station; meteorite on the table."
         },
         {
-          "es": "Ve a la Instalación 1, al oeste de Mile Zero Air Station y al sur de Riquezas Keys, y abre la caja fuerte con 80085 para coger un meteorito.",
-          "en": "Go to Facility 1, west of Mile Zero Air Station and south of Riquezas Keys, and open the safe with 80085 to take a meteorite."
+          "es": "Instalación 3: oeste de Wild Hog Point; muy profunda, meteorito en el mostrador junto a las figuras de acción.",
+          "en": "Facility 3: west of Wild Hog Point; very deep, meteorite on the counter by the action figures."
         },
         {
-          "es": "Visita las demás: al norte de Mile Zero Air Station, al este de Little Hardin Island y al oeste de Wild Hog Point.",
-          "en": "Visit the others: north of Mile Zero Air Station, east of Little Hardin Island, west of Wild Hog Point."
+          "es": "Instalación 2: este de Little Hardin Island; meteorito dentro y una pulsera antigua bajo la estación.",
+          "en": "Facility 2: east of Little Hardin Island; meteorite inside and an Ancient Bracelet beneath it."
         }
       ],
       "reward": {
-        "es": "Un meteorito de la caja fuerte (se puede vender a Kenton), el inicio del objetivo secundario de los meteoritos, dinero y un botiquín en algunas estaciones y una Ancient Bracelet en el fondo cerca de la de Little Hardin Island (según gtascoop).",
-        "en": "A meteorite from the safe (sellable to Kenton), the start of the meteorite side objective, cash and a first aid kit in some stations, and an Ancient Bracelet on the seabed near the Little Hardin Island one (per gtascoop)."
+        "es": "Cada estación cuenta como descubrimiento submarino; los meteoritos se venden a Kenton en Island Dreams.",
+        "en": "Each station counts as an underwater discovery; meteorites can be sold to Kenton at Island Dreams."
       },
       "notes": {
-        "es": "Las guías coinciden en cinco instalaciones y en la entrada por boya y escotilla, pero no en la numeración ni en los puntos exactos. Game Rant: nº1 al oeste de Mile Zero Air Station (caja fuerte), nº2 al este de Little Hardin Island, nº3 al oeste de Wild Hog Point, nº4 al norte de Mile Zero, nº5 al este de Key Lento. gta6bugs: BURG 3 al este de Key Lento, BURG 5 al este de Little Hardin Island. Item Level incluye una estación junto a Sandbars y otra al norte de la base militar, con un oso de peluche y sin puzle. La instalación «costa suroeste» de gtascoop no coincide con ninguna. Item Level pudo coger el meteorito dos veces, posiblemente un fallo. Puedes empezar por cualquier estación; la del este de Key Lento es la más fácil.",
-        "en": "Guides agree on five facilities and the buoy/hatch entry, but disagree on numbering and exact spots. Game Rant: #1 west of Mile Zero Air Station (safe), #2 east of Little Hardin Island, #3 west of Wild Hog Point, #4 north of Mile Zero, #5 east of Key Lento. gta6bugs: BURG 3 east of Key Lento, BURG 5 east of Little Hardin Island. Item Level has a Sandbars-side station and one north of the military base, with a teddy bear and no puzzle. Gtascoop's 'south-west coast' facility matches none of these. Item Level saw the meteorite taken twice, possibly a bug. Which station you start at is your choice; the east-of-Key-Lento one is the easiest."
+        "es": "Las fuentes discrepan sobre dónde se revela el código 80085 (ordenador de la sala de la caja fuerte o chats de la primera estación) y sobre la numeración; una guía menciona un laboratorio frente a Little Hardin Island con meteorito en la cocina. Otra guía solo menciona la instalación al oeste de Mile Zero.",
+        "en": "Sources disagree on where code 80085 is revealed (computer in the safe room vs chats at the first station) and on numbering; one report mentions a lab off Little Hardin Island with a meteorite in the kitchen. A further guide only covers the facility west of Mile Zero."
       },
       "sources": [
+        {
+          "url": "https://gta6bugs.com/easter-eggs/burg-industries-underwater-facilities-meteorite",
+          "title": "Burg Industries underwater facilities",
+          "site": "gta6bugs"
+        },
+        {
+          "url": "https://www.pushsquare.com/guides/gta-6-underwater-discoveries-locations-and-kentons-treasures",
+          "title": "GTA 6 underwater discoveries and Kenton's treasures",
+          "site": "Push Square"
+        },
+        {
+          "url": "https://www.u7buy.com/blog/gta-6-underwater-discovery-locations/",
+          "title": "GTA 6 underwater discovery locations",
+          "site": "u7buy"
+        },
+        {
+          "url": "https://intoindiegames.com/walkthroughs/tips-tricks/grand-theft-auto-6-secret-ritual-room-tallaloko-knife-landmark-symbols-easter-egg/",
+          "title": "GTA 6 secret ritual room / Tallaloko knife landmark symbols",
+          "site": "Into Indie Games"
+        },
         {
           "url": "https://gamerant.com/gta-6-underwater-meteorite-research-facility-locations-code/",
           "title": "GTA 6 BURG Underwater Research Facility Safe Code",
@@ -11786,11 +11925,6 @@
           "site": "GTA Culture"
         },
         {
-          "url": "https://gta6bugs.com/easter-eggs/burg-industries-underwater-facilities-meteorite",
-          "title": "GTA 6 Burg Industries Underwater Facility & Safe Code",
-          "site": "GTA6BUGS"
-        },
-        {
           "url": "https://www.middleeastgamer.com/gta-6-mysteries-found-so-far/",
           "title": "GTA 6 Mysteries: Every Secret Players Have Found So Far",
           "site": "Middle East Gamer"
@@ -11798,7 +11932,7 @@
       ],
       "aliases": [],
       "firstSeenAt": 1795828809582,
-      "updatedAt": 1795869231208
+      "updatedAt": 1795870047752
     },
     {
       "id": "millport-basin-deep-water-giant",
@@ -14213,9 +14347,885 @@
       "aliases": [],
       "firstSeenAt": 1795869231208,
       "updatedAt": 1795869231208
+    },
+    {
+      "id": "shoeless-keys-ycp-bottled-notes",
+      "status": "unconfirmed",
+      "area": [
+        "Mariana County",
+        "Shoeless Keys"
+      ],
+      "location": {
+        "lat": 0.470854,
+        "lng": -0.630602,
+        "precision": "area",
+        "radius": 0.035902
+      },
+      "label": {
+        "es": "Un hallazgo en los islotes al oeste de Key Lento",
+        "en": "A find on the islets west of Key Lento"
+      },
+      "start": {
+        "es": "Ve en moto acuática o lancha pequeña a los islotes de los Shoeless Keys, al oeste y noroeste de Key Lento. Recorre las playas y bancos de arena a pie y mira al suelo hasta que aparezca el aviso de Examinar.",
+        "en": "Head by jet ski or small boat to the small islets in the Shoeless Keys, west and north-west of Key Lento. Search the beaches and sandbars on foot and look down at the ground until an Examine prompt appears."
+      },
+      "requirements": [
+        {
+          "kind": "other",
+          "text": {
+            "es": "Modo libre sin misión activa; hace falta una lancha o moto acuática para llegar a los islotes.",
+            "en": "Free roam, no mission active; a boat or jet ski is needed to reach the islets."
+          }
+        },
+        {
+          "kind": "character",
+          "text": {
+            "es": "Se puede hacer con Jason o con Lucia.",
+            "en": "Playable as either Jason or Lucia."
+          }
+        }
+      ],
+      "name": {
+        "es": "Mensajes en botellas: las notas del barco hundido (YCP)",
+        "en": "Messages in Bottles: the sunken boat notes (YCP)"
+      },
+      "summary": {
+        "es": "Hay seis notas en botella repartidas por islotes de los Shoeless Keys. Las firma YCP (Yordanis Castillo Perez), que dice estar atrapado en el barco de Yaniel, en el fondo del mar entre Vice City y Cuba, con un cargamento de ron y puros. Cuentan una pequeña historia de misterio; el barco hundido no se ha encontrado.",
+        "en": "Six bottled notes lie on separate islets in the Shoeless Keys. They are signed YCP (Yordanis Castillo Perez), who says he is trapped in Yaniel's boat on the sea floor between Vice City and Cuba, carrying rum and cigars. The notes tell a small mystery story; the sunken boat itself has not been found."
+      },
+      "steps": [
+        {
+          "es": "Nota 1: islas gemelas al oeste del centro de Key Lento; la botella está entre los restos junto a un barco azul destrozado en la playa.",
+          "en": "Note 1: twin islands west of central Key Lento; the bottle is in the debris beside a wrecked blue boat on the beach."
+        },
+        {
+          "es": "Nota 2: isla larga y estrecha al oeste de Key Lento; mira en el extremo sur, cerca de unos restos rojos.",
+          "en": "Note 2: long, narrow island west of Key Lento; check the southern end near red debris."
+        },
+        {
+          "es": "Nota 3: banco de arena rocoso al oeste de Key Lento, justo al norte de una isla de manglar curvada; busca entre las piedras.",
+          "en": "Note 3: rocky sandbar west of Key Lento, just north of a curved mangrove island; look among the stones."
+        },
+        {
+          "es": "Nota 4: banco de arena en forma de cuña al oeste del norte de Key Lento, hacia Gambit Bay; arena abierta junto a unas plantas en la orilla sureste.",
+          "en": "Note 4: wedge-shaped sandbar west of northern Key Lento toward Gambit Bay; open sand near plants on the south-east shore."
+        },
+        {
+          "es": "Nota 5: isla curvada al norte de Gambit Bay, al oeste de la carretera costera; mira en la arena de la punta noreste.",
+          "en": "Note 5: curved island north of Gambit Bay, west of the coastal highway; check the sand at the north-east tip."
+        },
+        {
+          "es": "Nota 6: isla de manglar en forma de gancho al oeste de Key Lento; mira en el hueco arenoso bajo los manglares, lejos del agua. Según se informa, la sexta nota apunta a la ubicación del barco.",
+          "en": "Note 6: hook-shaped mangrove island west of Key Lento; check the sandy gap under the mangroves, away from the water. The sixth note reportedly hints at the boat's location."
+        },
+        {
+          "es": "En cada botella pulsa Examinar; el aviso de nota en botella confirma la recogida. Tras la sexta aparece un aviso de conjunto completado.",
+          "en": "At each bottle press Examine; a Bottled Note pickup confirms it. After the sixth a completion notice appears."
+        }
+      ],
+      "reward": {
+        "es": "No se informa de recompensa aparte de la historia y el aviso de completado.",
+        "en": "No reward reported beyond the story and the completion notice."
+      },
+      "notes": {
+        "es": "Basado en una sola fuente de aficionados (gta6bugs.com); otras dos búsquedas no hallaron nada independiente. Las ubicaciones solo se describen de forma relativa. Se informó de una botella brillante sin aviso de Examinar, sin identificar. Podría considerarse un conjunto coleccionable más que un easter egg puro; lo oculto es el barco hundido sin encontrar. El 'Sunken Helicopter' y los pecios genéricos cerca de Key Lento se han descartado: son descubrimientos submarinos normales sin secreto hallado en las fuentes.",
+        "en": "Based on a single fan-run source (gta6bugs.com); two other searches found nothing independent. Locations are described only in relative terms. One glowing bottle without an Examine prompt was reported and is unidentified. This may be seen as a collectible set rather than a pure easter egg; the hidden element is the unfound sunken boat. The 'Sunken Helicopter' and generic seabed wrecks near Key Lento were left out: they are plain underwater discoveries with no hidden secret found in sources."
+      },
+      "sources": [
+        {
+          "url": "https://gta6bugs.com/easter-eggs/messages-in-bottles-shoeless-keys",
+          "title": "GTA 6 Messages in Bottles: Sunken Boat Notes",
+          "site": "GTA6Bugs"
+        }
+      ],
+      "aliases": [],
+      "firstSeenAt": 1795870047752,
+      "updatedAt": 1795870047752
+    },
+    {
+      "id": "bobcat-key-experimental-home",
+      "status": "confirmed",
+      "area": [
+        "Mariana County",
+        "Bobcat Key"
+      ],
+      "location": {
+        "lat": 0.565911,
+        "lng": -0.821005,
+        "precision": "exact",
+        "radius": 0
+      },
+      "label": {
+        "es": "Curiosidad en las aguas someras de Bobcat Key",
+        "en": "A curiosity in the shallows off Bobcat Key"
+      },
+      "start": {
+        "es": "Ve a Bobcat Key y busca en el agua poco profunda frente a la costa, en el lado oeste según una guía (otra lo sitúa en la curva sur). Abre el móvil y usa la aplicación WAiNK cuando estés cerca.",
+        "en": "Head to Bobcat Key and look in the shallow water just off the coast, on the west side per one guide (another puts it along the southern curve). Open your phone and use the WAiNK app once you are close."
+      },
+      "requirements": [
+        {
+          "kind": "other",
+          "text": {
+            "es": "Hace falta un móvil con WAiNK; se llega nadando o en barco.",
+            "en": "Needs the phone's WAiNK app; reach it by swimming or boat."
+          }
+        },
+        {
+          "kind": "character",
+          "text": {
+            "es": "Sirve cualquiera de los dos protagonistas, Jason o Lucia.",
+            "en": "Either Jason or Lucia can do it."
+          }
+        }
+      ],
+      "name": {
+        "es": "Bobcat Key Experimental Home (casa experimental de cúpulas)",
+        "en": "Bobcat Key Experimental Home (dome house)"
+      },
+      "summary": {
+        "es": "Un grupo de cúpulas de hormigón medio hundidas en el mar, guiño a la Cape Romano Dome House de Florida. La entrada de WAiNK cuenta que era una casa experimental de los años 80 pensada para resistir huracanes y que el mar acabó reclamando.",
+        "en": "A cluster of concrete domes half-submerged in the sea, a nod to Florida's real Cape Romano Dome House. The WAiNK entry describes an early-1980s experimental home meant to survive hurricanes that the sea eventually claimed."
+      },
+      "steps": [
+        {
+          "es": "Llega a Bobcat Key en barco o a nado y localiza las cúpulas en el agua.",
+          "en": "Get to Bobcat Key by boat or swimming and spot the domes in the water."
+        },
+        {
+          "es": "Abre WAiNK y escanea las cúpulas para registrarlas como Landmark.",
+          "en": "Open WAiNK and scan the domes to log them as a Landmark."
+        }
+      ],
+      "reward": {
+        "es": "Solo el escaneo de WAiNK (cuenta para el total de escaneos). No se ha encontrado nada oculto bajo las cúpulas.",
+        "en": "Only the WAiNK scan (counts toward the scan total). Nothing hidden was found underneath the domes."
+      },
+      "notes": {
+        "es": "Las fuentes discrepan en el punto exacto: gta6bugs dice costa oeste de Bobcat Key; pro-gamer.gg dice la curva sur, bajo el agua. Es un Landmark de WAiNK, no una curiosidad.",
+        "en": "Sources differ on the exact spot: gta6bugs says the west shore of Bobcat Key; pro-gamer.gg says the southern curve, underwater. It is a WAiNK Landmark, not a Curiosity."
+      },
+      "sources": [
+        {
+          "url": "https://gta6bugs.com/easter-eggs/bobcat-key-experimental-home-dome-houses",
+          "title": "Bobcat Key Experimental Home (dome houses)",
+          "site": "GTA6BUGS"
+        },
+        {
+          "url": "https://pro-gamer.gg/gta-6-waink-locations-guide-all-31-landmarks-35-curiosities-you-wainker-trophy/",
+          "title": "GTA 6 WAiNK Locations Guide: All 31 Landmarks & 35 Curiosities",
+          "site": "pro-gamer.gg"
+        },
+        {
+          "url": "https://gtaculture.com/collectibles/gta-6-waink-locations",
+          "title": "GTA 6 WAiNK Locations: 100 Scans, Types and Rewards",
+          "site": "GTA Culture"
+        }
+      ],
+      "aliases": [],
+      "firstSeenAt": 1795870047752,
+      "updatedAt": 1795870047752
+    },
+    {
+      "id": "wreck-of-the-meerwunder",
+      "status": "confirmed",
+      "area": [
+        "Lummox County",
+        "Featherstone Islands"
+      ],
+      "location": {
+        "lat": 1.017927,
+        "lng": -0.76645,
+        "precision": "exact",
+        "radius": 0
+      },
+      "label": {
+        "es": "Hallazgo en una playa de las Featherstone Islands",
+        "en": "A find on a Featherstone Islands beach"
+      },
+      "start": {
+        "es": "Ve en barco o a nado a las Featherstone Islands, frente a la costa oeste de Lummox County, y busca la playa con el casco grande varado. Abre WAiNK y recorre la zona a pie.",
+        "en": "Go by boat or swimming to the Featherstone Islands off Lummox County's west coast and find the beach with the large beached hull. Open WAiNK and explore the area on foot."
+      },
+      "requirements": [
+        {
+          "kind": "other",
+          "text": {
+            "es": "Necesitas barco o buena resistencia a nado, y el móvil con WAiNK.",
+            "en": "Needs a boat or a long swim, plus the phone's WAiNK app."
+          }
+        },
+        {
+          "kind": "character",
+          "text": {
+            "es": "Jason o Lucia.",
+            "en": "Jason or Lucia."
+          }
+        }
+      ],
+      "name": {
+        "es": "Wreck of the Meerwunder (el barco de los flamencos)",
+        "en": "Wreck of the Meerwunder (the flamingo ship)"
+      },
+      "summary": {
+        "es": "Un carguero oxidado y volcado en la playa, curiosidad de WAiNK que presenta el origen de los flamencos rosas de plástico de Leonida como un desastre medioambiental en clave de humor.",
+        "en": "A rusted, capsized cargo ship on the beach; a WAiNK Curiosity that plays the origin of Leonida's pink plastic flamingos as a darkly comic environmental disaster."
+      },
+      "steps": [
+        {
+          "es": "Llega a la playa junto al carguero, donde hay flamencos en la orilla.",
+          "en": "Reach the beach beside the cargo ship, where flamingos stand on the shore."
+        },
+        {
+          "es": "Escanea el barco con WAiNK para registrar la curiosidad.",
+          "en": "Scan the ship with WAiNK to log the Curiosity."
+        },
+        {
+          "es": "Camina por la playa hasta que aparezca el aviso de una revista de tatuajes y escanéala.",
+          "en": "Walk the beach until a prompt appears for a tattoo magazine and scan it."
+        },
+        {
+          "es": "Sube por las escaleras y pasarelas hasta la sala de control, en lo alto.",
+          "en": "Climb the stairs and walkways to the control room at the top."
+        }
+      ],
+      "reward": {
+        "es": "Entrada de WAiNK, dinero de una caja cercana, equipo de buceo, el tatuaje Beached Cargo (hay que comprarlo en un estudio) y la carta MonaLi$a (Silver) de Jack of Hearts en la sala de control. Según otra guía, también hay tres flamencos de cocaína y un fragmento de meteorito.",
+        "en": "WAiNK entry, cash from a nearby crate, scuba gear, the Beached Cargo tattoo (must be bought at a parlour) and the Jack of Hearts MonaLi$a (Silver) card in the control room. Another guide also lists three cocaine flamingos and a meteorite shard nearby."
+      },
+      "notes": {
+        "es": "Discrepancia sobre la isla: gta6bugs cita el extremo norte de la isla suroeste (según Postmode); pro-gamer.gg, la costa norte de la isla sureste; otra guía, las islas pequeñas del centro. Empieza por la costa norte de las islas centrales. Los detalles del tatuaje y la carta provienen de una sola fuente.",
+        "en": "Island disagreement: gta6bugs cites the north tip of the south-western island (per Postmode); pro-gamer.gg says the north coast of the south-eastern island; another guide says the small central islands. Check the north shores of the central islands first. The tattoo and card details come from a single source."
+      },
+      "sources": [
+        {
+          "url": "https://gta6bugs.com/easter-eggs/wreck-of-the-meerwunder-flamingo-ship",
+          "title": "Wreck of the Meerwunder (flamingo ship)",
+          "site": "GTA6BUGS"
+        },
+        {
+          "url": "https://pro-gamer.gg/gta-6-waink-locations-guide-all-31-landmarks-35-curiosities-you-wainker-trophy/",
+          "title": "GTA 6 WAiNK Locations Guide",
+          "site": "pro-gamer.gg"
+        },
+        {
+          "url": "https://gtaculture.com/collectibles/gta-6-waink-locations",
+          "title": "GTA 6 WAiNK Locations: 100 Scans, Types and Rewards",
+          "site": "GTA Culture"
+        }
+      ],
+      "aliases": [],
+      "firstSeenAt": 1795870047752,
+      "updatedAt": 1795870047752
+    },
+    {
+      "id": "sandbars-hovercraft-crash",
+      "status": "confirmed",
+      "area": [
+        "Kelly County",
+        "Sandbars"
+      ],
+      "location": {
+        "lat": 0.745859,
+        "lng": -0.931214,
+        "precision": "exact",
+        "radius": 0
+      },
+      "label": {
+        "es": "Hallazgo en una isla de los Sandbars",
+        "en": "A find on a Sandbars island"
+      },
+      "start": {
+        "es": "Ve en barco a los Sandbars, en Borrachero Sound frente a Port Gellhorn, y desembarca en el extremo norte de la isla más al sur. Abre WAiNK y mira alrededor de la playa.",
+        "en": "Take a boat to the Sandbars in Borrachero Sound off Port Gellhorn and land on the northern end of the southernmost island. Open WAiNK and look around the beach."
+      },
+      "requirements": [
+        {
+          "kind": "other",
+          "text": {
+            "es": "Necesitas un barco y el móvil con WAiNK.",
+            "en": "Needs a boat and the phone's WAiNK app."
+          }
+        },
+        {
+          "kind": "character",
+          "text": {
+            "es": "Jason o Lucia.",
+            "en": "Jason or Lucia."
+          }
+        }
+      ],
+      "name": {
+        "es": "Hovercraft Crash (Blow and Go Hover Tours)",
+        "en": "Hovercraft Crash (Blow and Go Hover Tours)"
+      },
+      "summary": {
+        "es": "Un aerodeslizador siniestrado, curiosidad de WAiNK. Cuenta el desastre de un piloto de Port Gellhorn de los 80 que intentó cruzar los bancos de arena con las ganadoras de un concurso de bikinis de 1989; parodia de las trampas turísticas de la Florida ochentera.",
+        "en": "A wrecked hovercraft, a WAiNK Curiosity. It tells of an 80s Port Gellhorn pilot who tried to cross the sandbars with 1989 bikini contest winners aboard; a joke on 80s Florida tourist traps."
+      },
+      "steps": [
+        {
+          "es": "Llega en barco al extremo norte de la isla sur de los Sandbars.",
+          "en": "Boat to the northern part of the southern Sandbars island."
+        },
+        {
+          "es": "Abre WAiNK y mantén R1/RB sobre el aerodeslizador para registrarlo.",
+          "en": "Open WAiNK and hold R1/RB on the hovercraft to log it."
+        },
+        {
+          "es": "Ve a las tumbonas junto a la antigua hoguera y recoge la revista de la arena entre las sillas.",
+          "en": "Walk to the deck chairs by the old campfire and pick up the magazine on the sand between the chairs."
+        }
+      ],
+      "reward": {
+        "es": "Curiosidad WAiNK y tatuaje Glide or Die Hovercraft (de la revista, no del escaneo).",
+        "en": "WAiNK Curiosity and the Glide or Die Hovercraft tattoo (from the magazine, not the scan)."
+      },
+      "notes": {
+        "es": "No lo confundas con la isla más al norte de los Sandbars. Algunas guías lo sitúan en Crude Islands, al norte de Belpoint; la región varía según la fuente. El aerodeslizador no se puede conducir.",
+        "en": "Don't confuse it with the northernmost Sandbars island. One guide places it in the Crude Islands north of Belpoint, so the region label varies by source. The hovercraft can't be driven."
+      },
+      "sources": [
+        {
+          "url": "https://gta6bugs.com/easter-eggs/hovercraft-crash-blow-and-go-sandbars",
+          "title": "Hovercraft Crash (Blow and Go Sandbars)",
+          "site": "GTA6BUGS"
+        },
+        {
+          "url": "https://pro-gamer.gg/gta-6-waink-locations-guide-all-31-landmarks-35-curiosities-you-wainker-trophy/",
+          "title": "GTA 6 WAiNK Locations Guide",
+          "site": "pro-gamer.gg"
+        },
+        {
+          "url": "https://gtaculture.com/collectibles/gta-6-waink-locations",
+          "title": "GTA 6 WAiNK Locations: 100 Scans, Types and Rewards",
+          "site": "GTA Culture"
+        }
+      ],
+      "aliases": [],
+      "firstSeenAt": 1795870047752,
+      "updatedAt": 1795870047752
+    },
+    {
+      "id": "gellhorn-beached-whale",
+      "status": "confirmed",
+      "area": [
+        "Kelly County",
+        "Gellhorn"
+      ],
+      "location": {
+        "lat": 0.760909,
+        "lng": -0.792294,
+        "precision": "area",
+        "radius": 0.066204
+      },
+      "label": {
+        "es": "Una visita a la playa al suroeste de Gellhorn",
+        "en": "A beach visit south-west of Gellhorn"
+      },
+      "start": {
+        "es": "Ve a la franja de arena entre la carretera costera y el agua, justo al sur del puente del truco «Under the Bridge: Gellhorn Rally X», al suroeste del Gellhorn International Raceway. No tiene icono en el mapa.",
+        "en": "Head to the strip of sand between the coast road and the water, directly south of the Under the Bridge: Gellhorn Rally X stunt bridge, south-west of Gellhorn International Raceway. It has no map icon."
+      },
+      "requirements": [
+        {
+          "kind": "other",
+          "text": {
+            "es": "Ninguno conocido; disponible en mundo libre sin misión. Conviene ir de noche para ver mejor lo que hay en la arena.",
+            "en": "None known; available in free roam with no mission. Going at night makes it easier to spot things on the sand."
+          }
+        }
+      ],
+      "name": {
+        "es": "La ballena varada explosiva",
+        "en": "The exploding beached whale"
+      },
+      "summary": {
+        "es": "Una ballena muerta varada en la playa que revienta al acercarte, parodia del incidente de 1970 en Florence (Oregón), cuando se intentó volar un cadáver de ballena con dinamita. Suelta botín variado.",
+        "en": "A dead whale stranded on the beach that bursts when you approach, parodying the 1970 Florence, Oregon incident where officials tried to dynamite a whale carcass. It spills out loot."
+      },
+      "steps": [
+        {
+          "es": "Llega a la playa al sur del puente del truco de Gellhorn Rally X.",
+          "en": "Reach the beach south of the Gellhorn Rally X stunt bridge."
+        },
+        {
+          "es": "Acércate a pie al cadáver: revienta solo. Según las fuentes, también sirve dispararle desde lejos o embestirlo con un vehículo.",
+          "en": "Walk up to the carcass on foot and it bursts on its own. Sources say shooting it from range or ramming it with a vehicle also works."
+        },
+        {
+          "es": "Recoge lo que cae: paquetes de cocaína, un fragmento de meteorito brillante y una silla de ruedas vacía (decorativa).",
+          "en": "Collect what drops: cocaine packages, a glowing meteorite fragment and an empty wheelchair prop."
+        }
+      ],
+      "reward": {
+        "es": "Paquetes de cocaína y un fragmento de meteorito (no necesario para el 100 %).",
+        "en": "Cocaine packages and a meteorite fragment (not required for 100%)."
+      },
+      "notes": {
+        "es": "Las fuentes discrepan sobre si cae un arma (un vídeo de PS5 no muestra ninguna). Algunos rastreadores sitúan la costa en Capri y otros en Port Gellhorn. Se trata como aparición fija; que haya otras ballenas con botín aleatorio no está verificado.",
+        "en": "Sources disagree on whether a gun drops (PS5 footage shows none). Some trackers file the shoreline under Capri, others under Port Gellhorn. Treated as a fixed spawn; other randomised whales are unverified."
+      },
+      "sources": [
+        {
+          "url": "https://gta6bugs.com/easter-eggs/beached-whale-exploding-whale-gellhorn",
+          "title": "GTA 6 Beached Whale Location: Exploding Whale Easter Egg",
+          "site": "GTA6BUGS"
+        },
+        {
+          "url": "https://retrobroker.com/en-US/us/blog/gta-6-exploding-beached-whale-guide",
+          "title": "GTA 6 Exploding Beached Whale: Location & Secret Loot",
+          "site": "RetroBroker"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=7lCCZB39adY",
+          "title": "GTA 6 Beached Whale Location — Exploding Whale Easter Egg",
+          "site": "YouTube"
+        }
+      ],
+      "aliases": [],
+      "firstSeenAt": 1795870047752,
+      "updatedAt": 1795870047752
+    },
+    {
+      "id": "dalton-island-big-entrance-runes",
+      "status": "unconfirmed",
+      "area": [
+        "Vice-Dale County",
+        "Vice Beach",
+        "Dalton Island"
+      ],
+      "location": {
+        "lat": 0.610808,
+        "lng": -0.460195,
+        "precision": "exact",
+        "radius": 0
+      },
+      "label": {
+        "es": "Un misterio en el centro de Dalton Island",
+        "en": "A mystery at the centre of Dalton Island"
+      },
+      "start": {
+        "es": "Llega a Dalton Island en barco o helicóptero y ve al centro de la isla; explora con calma las estructuras y placas de la zona.",
+        "en": "Reach Dalton Island by boat or helicopter, go to the middle of the island and look carefully around the structures and plaques there."
+      },
+      "requirements": [
+        {
+          "kind": "item",
+          "text": {
+            "es": "Móvil con la app WAiNK para escanear.",
+            "en": "Phone with the WAiNK app for scanning."
+          }
+        },
+        {
+          "kind": "other",
+          "text": {
+            "es": "Mundo libre; sirve cualquiera de los dos protagonistas.",
+            "en": "Free roam; either protagonist works."
+          }
+        }
+      ],
+      "name": {
+        "es": "Big Entrance: misterio de las runas",
+        "en": "Big Entrance rune mystery"
+      },
+      "summary": {
+        "es": "Gran escultura de bronce en Dalton Island con una placa que se escanea con WAiNK (entrada de curiosidades). Un solo vídeo asegura que cerca hay otra estructura con runas y una placa en latín que coincide con Apocalipsis 17:8, al estilo del misterio del Mount Chiliad. Nadie ha descifrado nada.",
+        "en": "A large bronze sculpture on Dalton Island with a plaque you scan via WAiNK (a curiosity entry). One video claims a nearby structure carries runes and a Latin plaque matching Revelation 17:8, Mount Chiliad-style. Nothing has been solved."
+      },
+      "steps": [
+        {
+          "es": "Ve al centro de la isla y baja las escaleras bajo la escultura hasta la placa de la pared.",
+          "en": "Go to the island centre and walk down the steps beneath the sculpture to the wall plaque."
+        },
+        {
+          "es": "Abre WAiNK y escanea la placa (encuadra la placa, no toda la escultura). El texto dice que los símbolos probablemente no significan nada.",
+          "en": "Open WAiNK and scan the plaque (frame the plaque, not the whole sculpture). Its text says the symbols probably mean nothing."
+        },
+        {
+          "es": "Busca la segunda estructura con runas y la placa en latín «et mirabuntur inabitantes mortalem terram».",
+          "en": "Look for the second structure with runes and the Latin plaque \"et mirabuntur inabitantes mortalem terram\"."
+        }
+      ],
+      "reward": {
+        "es": "Entrada de curiosidades de WAiNK (cuenta para el 100 %). No hay recompensa por las runas.",
+        "en": "WAiNK curiosity entry (counts toward 100%). No known reward for the runes."
+      },
+      "notes": {
+        "es": "El escaneo está respaldado por dos guías, pero las runas y el texto en latín proceden solo del vídeo de Postmode y otras guías no los confirman; de ahí «sin confirmar».",
+        "en": "The scan is backed by two guides, but the runes and Latin text come only from Postmode's video and other guides do not confirm them, hence unconfirmed."
+      },
+      "sources": [
+        {
+          "url": "https://gta6bugs.com/easter-eggs/big-entrance-dalton-island-runes",
+          "title": "GTA 6 Big Entrance Dalton Island: Runes & Latin Plaque",
+          "site": "GTA6BUGS"
+        },
+        {
+          "url": "https://www.magicgameworld.com/gta-6-big-entrance-guide-find-the-dalton-island-plaque-for-the-waink-scan/",
+          "title": "GTA 6 Big Entrance Guide: Find the Dalton Island Plaque for the WAiNK Scan",
+          "site": "Magic Game World"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=z5sU_a7MahE",
+          "title": "GTA 6 Dalton Island Mystery — Big Entrance WAiNK Curiosities, Rune Symbols",
+          "site": "YouTube"
+        }
+      ],
+      "aliases": [],
+      "firstSeenAt": 1795870047752,
+      "updatedAt": 1795870047752
+    },
+    {
+      "id": "riquezas-keys-conspiracy-shack",
+      "status": "confirmed",
+      "area": [
+        "Mariana County",
+        "Riquezas Keys"
+      ],
+      "location": {
+        "lat": 0.417382,
+        "lng": -0.881667,
+        "precision": "area",
+        "radius": 0.037445
+      },
+      "label": {
+        "es": "Una cabaña misteriosa junto al radomo de los Riquezas Keys",
+        "en": "A strange hut by the Riquezas Keys Radome"
+      },
+      "start": {
+        "es": "Llega en barco o aeronave a la isla grande de los Riquezas Keys, al oeste de Mile Zero Air Station, y busca la cabaña cercana al radomo. Evita ir a pie desde otras zonas si hay patrullas.",
+        "en": "Arrive by boat or aircraft at the big Riquezas Keys island, west of Mile Zero Air Station, and find the hut near the Radome. Avoid arriving on foot if patrols are around."
+      },
+      "requirements": [
+        {
+          "kind": "other",
+          "text": {
+            "es": "Mundo libre desde el Capítulo 1; sin requisitos especiales.",
+            "en": "Free roam from Chapter 1; no special requirements."
+          }
+        }
+      ],
+      "name": {
+        "es": "Cabaña de «Birds Aren't Real»",
+        "en": "Birds Aren't Real hoax shack"
+      },
+      "summary": {
+        "es": "Parodia del movimiento «Birds Aren't Real»: una cabaña con flamencos de plástico, grafitis anti-pájaros, una calavera con cuernos entre velas y un cartel que dice que los pájaros son un engaño.",
+        "en": "A parody of the Birds Aren't Real movement: a hut with plastic flamingos, anti-bird graffiti, an antlered skull among candles and a wall sign calling birds a hoax."
+      },
+      "steps": [
+        {
+          "es": "Localiza el radomo (cúpula geodésica sobre torre roja) y el poste con pájaros en los cables.",
+          "en": "Find the Radome (geodesic dome on a red tower) and the pole with birds on its wires."
+        },
+        {
+          "es": "Lee los grafitis cercanos («Don't Trust The Birds», «If It Swoops It Snoops»).",
+          "en": "Read the nearby graffiti (\"Don't Trust The Birds\", \"If It Swoops It Snoops\")."
+        },
+        {
+          "es": "Entra en el edificio con flamencos de plástico fuera y mira la mesa con velas y la pared «Birds are a hoax».",
+          "en": "Enter the building with plastic flamingos outside and look at the candlelit table and the \"Birds are a hoax\" wall."
+        }
+      ],
+      "reward": {
+        "es": "Según una guía, media brick de cocaína y un flamenco de cocaína coleccionable; otra fuente no menciona recompensa.",
+        "en": "One guide lists half a brick of cocaine and a cocaine flamingo collectible; another source mentions no reward."
+      },
+      "notes": {
+        "es": "La ubicación exacta es aproximada. La recompensa solo la cita GTA6BUGS (y MapMaster menciona el flamenco de cocaína). Las guías escritas son escasas.",
+        "en": "Exact position is approximate. The reward is cited only by GTA6BUGS (MapMaster mentions the cocaine flamingo). Written guides are thin."
+      },
+      "sources": [
+        {
+          "url": "https://gta6bugs.com/easter-eggs/birds-arent-real-hoax-shack-riquezas-keys",
+          "title": "GTA 6 Birds Aren't Real Easter Egg Location (Hoax Shack)",
+          "site": "GTA6BUGS"
+        },
+        {
+          "url": "https://www.enzoalder.com/gta-vi/easter-eggs",
+          "title": "GTA VI Easter eggs",
+          "site": "Enzo Alder"
+        },
+        {
+          "url": "https://mapmaster.io/games/grand-theft-auto-6/guides/Random%20Event",
+          "title": "GTA 6 Random Events the In-Game Map Never Marks",
+          "site": "MapMaster"
+        }
+      ],
+      "aliases": [],
+      "firstSeenAt": 1795870047752,
+      "updatedAt": 1795870047752
+    },
+    {
+      "id": "cottonmouth-lake-swamp-witch",
+      "status": "unconfirmed",
+      "area": [
+        "Mariana County",
+        "Grassrivers"
+      ],
+      "location": {
+        "lat": 0.559075,
+        "lng": -0.725551,
+        "precision": "area",
+        "radius": 0.061591
+      },
+      "label": {
+        "es": "Un encuentro junto a la carretera en Cottonmouth Lake",
+        "en": "A roadside encounter at Cottonmouth Lake"
+      },
+      "start": {
+        "es": "Conduce despacio por Longneck Trail, en el lado este de Cottonmouth Lake (Grassrivers), donde la carretera toca el borde del pantano en dirección norte. Para donde oigas a alguien llamando y baja a hablar.",
+        "en": "Drive slowly along Longneck Trail on the east side of Cottonmouth Lake, Grassrivers, where the road meets the swamp edge heading north. Stop where you hear someone calling out and get out to talk."
+      },
+      "requirements": [
+        {
+          "kind": "character",
+          "text": {
+            "es": "Visto con Jason; no confirmado con Lucía.",
+            "en": "Seen as Jason; not confirmed for Lucia."
+          }
+        },
+        {
+          "kind": "story",
+          "text": {
+            "es": "Visto en el Capítulo 1, en mundo libre, sin necesidad de misión.",
+            "en": "Seen in Chapter 1, free roam, no mission needed."
+          }
+        },
+        {
+          "kind": "other",
+          "text": {
+            "es": "Una segunda visita funciona pasados unos días dentro del juego.",
+            "en": "A follow-up visit works after a few in-game days."
+          }
+        }
+      ],
+      "name": {
+        "es": "La bruja del pantano",
+        "en": "The Swamp Witch"
+      },
+      "summary": {
+        "es": "Un encuentro aleatorio único con una moradora autoproclamada del pantano que aúlla llamando a la Madre Tierra. Dice que un festival del desierto de San Andreas la trajo a Grassrivers, guiño a la cultura de festivales y bienestar y al escenario de entregas anteriores.",
+        "en": "A one-off random encounter with a self-styled swamp dweller who howls for the Earth Mother. She says a San Andreas desert festival brought her to Grassrivers, a wink at festival and wellness culture and the series' earlier setting."
+      },
+      "steps": [
+        {
+          "es": "Llega al lado este de Cottonmouth Lake por Longneck Trail y presta atención a los aullidos.",
+          "en": "Reach the east side of Cottonmouth Lake on Longneck Trail and listen for the howling."
+        },
+        {
+          "es": "Habla con ella y elige una respuesta; describe su aspecto, menciona el festival, se mete en el pantano a bañarse y te pide que vuelvas en unos días.",
+          "en": "Talk to her and choose a response; she describes her look, mentions the festival, wades into the swamp for a bath and asks you to come back in a few days."
+        },
+        {
+          "es": "Vuelve unos días de juego después: está lamiendo sapos de caña. Jason le avisa de que son tóxicos y ella te ofrece un brebaje del pantano.",
+          "en": "Return a few in-game days later: she is licking cane toads. Jason warns her they are toxic and she offers some swamp brew."
+        },
+        {
+          "es": "Opcionalmente ofrécele llevarla al pueblo; lo rechaza diciendo que la madre del pantano cuidará de ella.",
+          "en": "Optionally offer her a ride into town; she declines, saying the swamp mother will look after her."
+        }
+      ],
+      "reward": {
+        "es": "No se ha informado de ninguna.",
+        "en": "None reported."
+      },
+      "notes": {
+        "es": "Se basa en una única página de fans (GTA6BUGS) que cita vídeos; mis búsquedas no hallaron cobertura independiente, así que queda como no confirmado. Lo que ocurre tras el segundo encuentro no está documentado. Las búsquedas de la zona devuelven sobre todo el secreto distinto del Skunk Ape/Bigfoot cerca de Cottonmouth Lake. Los otros dos candidatos (Fossilized Prints y las estatuas de Princess Robot Bubblegum) son coleccionables normales de escaneo con WAiNK sin secreto oculto descrito, por lo que se han excluido.",
+        "en": "Based on a single fan-made page (GTA6BUGS) citing videos; my own searches found no independent coverage, so it stays unconfirmed. What happens after the second meeting is undocumented. Searches for the same area mostly return the separate Skunk Ape/Bigfoot secret near Cottonmouth Lake. The other two candidates (Fossilized Prints and the Princess Robot Bubblegum statues) are regular WAiNK scan collectibles with no hidden secret described, so they were left out."
+      },
+      "sources": [
+        {
+          "url": "https://gta6bugs.com/easter-eggs/swamp-witch-grassrivers-san-andreas-festival",
+          "title": "The Swamp Witch (Grassrivers)",
+          "site": "GTA6BUGS"
+        }
+      ],
+      "aliases": [],
+      "firstSeenAt": 1795870047752,
+      "updatedAt": 1795870047752
+    },
+    {
+      "id": "vice-city-nightclub-lookalike",
+      "status": "unconfirmed",
+      "area": [
+        "Vice-Dale County",
+        "Vice City"
+      ],
+      "location": {
+        "lat": 0.693131,
+        "lng": -0.582197,
+        "precision": "area",
+        "radius": 0.088931
+      },
+      "label": {
+        "es": "Una cara conocida en un club nocturno de Vice City",
+        "en": "A familiar face in a Vice City nightclub"
+      },
+      "start": {
+        "es": "Visita los clubes nocturnos de Vice City y fíjate bien en el personal y las artistas. Las fuentes aún no concretan el club exacto.",
+        "en": "Visit the nightclubs of Vice City and look closely at the staff and performers. The exact club is not pinned down by sources yet."
+      },
+      "requirements": [],
+      "name": {
+        "es": "Bailarina parecida a Rhea Ripley",
+        "en": "Rhea Ripley lookalike dancer"
+      },
+      "summary": {
+        "es": "Los jugadores cuentan que una bailarina de un club nocturno de Vice City se parece a la luchadora de la WWE Rhea Ripley; los fans la llaman «Mami». No es un cameo oficial y podría ser una coincidencia.",
+        "en": "Players report a nightclub dancer in Vice City who looks like WWE wrestler Rhea Ripley; fans have nicknamed her \"Mami\". It is not an official cameo and may be a coincidence."
+      },
+      "steps": [
+        {
+          "es": "Ve a un club nocturno de Vice City y busca a la bailarina; la fuente no nombra el club concreto.",
+          "en": "Go to a Vice City nightclub and look for the dancer; the specific club was not named by the source."
+        }
+      ],
+      "reward": null,
+      "notes": {
+        "es": "Solo se encontró una fuente (GamingBible, 23 nov 2026, citada por gta6info) y no pude leerla directamente. Ni Rockstar ni Ripley se han pronunciado. Las búsquedas no dieron un segundo informe, así que se desconocen el club y las condiciones.",
+        "en": "Only one source (GamingBible, 23 Nov 2026, as cited by gta6info) was found and I could not read it directly. Neither Rockstar nor Ripley has commented. Searches turned up no second report, so the club and trigger conditions are unknown."
+      },
+      "sources": [
+        {
+          "url": "https://gta6info.com/wiki/Easter_Eggs",
+          "title": "Easter Eggs",
+          "site": "gta6info"
+        }
+      ],
+      "aliases": [],
+      "firstSeenAt": 1795870047752,
+      "updatedAt": 1795870047752
+    },
+    {
+      "id": "starlet-motel-love-fist-sticker",
+      "status": "unconfirmed",
+      "area": [
+        "Kelly County",
+        "Port Gellhorn"
+      ],
+      "location": {
+        "lat": 0.836702,
+        "lng": -0.824086,
+        "precision": "area",
+        "radius": 0.033036
+      },
+      "label": {
+        "es": "Algo en una puerta del Starlet Motel",
+        "en": "Something on a door at the Starlet Motel"
+      },
+      "start": {
+        "es": "Ve al Starlet Motel de Port Gellhorn y fíjate bien en las puertas de las habitaciones.",
+        "en": "Go to the Starlet Motel in Port Gellhorn and look closely at the room doors."
+      },
+      "requirements": [],
+      "name": {
+        "es": "Pegatina de Love Fist",
+        "en": "Love Fist sticker"
+      },
+      "summary": {
+        "es": "Una pegatina con el logotipo de Love Fist, la banda de rock ficticia de GTA: Vice City, está pegada en una puerta del Starlet Motel.",
+        "en": "A sticker bearing the logo of Love Fist, the fictional rock band from GTA: Vice City, is stuck on a door at the Starlet Motel."
+      },
+      "steps": [
+        {
+          "es": "Visita el Starlet Motel de Port Gellhorn e inspecciona las puertas hasta ver la pegatina con el logotipo de Love Fist.",
+          "en": "Visit the Starlet Motel in Port Gellhorn and inspect the doors until you spot the Love Fist logo sticker."
+        }
+      ],
+      "reward": null,
+      "notes": {
+        "es": "Solo lo recoge gta6info (citando a TotalGTA) y no indica qué puerta es. La ubicación del motel en Port Gellhorn procede de otra wiki de fans. No he encontrado capturas ni confirmación posterior al lanzamiento.",
+        "en": "Only gta6info lists it (citing TotalGTA) and does not say which door. The motel's Port Gellhorn location comes from a separate fan wiki. No screenshots or post-release confirmation found."
+      },
+      "sources": [
+        {
+          "url": "https://gta6info.com/wiki/Easter_Eggs",
+          "title": "Easter Eggs",
+          "site": "gta6info"
+        },
+        {
+          "url": "https://thegameswiki.com/gta6/wiki/starlet-motel/diff",
+          "title": "Starlet Motel",
+          "site": "thegameswiki"
+        }
+      ],
+      "aliases": [],
+      "firstSeenAt": 1795870047752,
+      "updatedAt": 1795870047752
+    },
+    {
+      "id": "dalton-island-trench-arcade-machine",
+      "status": "unconfirmed",
+      "area": [
+        "Vice-Dale County",
+        "Vice Beach",
+        "Dalton Island"
+      ],
+      "location": {
+        "lat": 0.61292,
+        "lng": -0.462371,
+        "precision": "area",
+        "radius": 0.024825
+      },
+      "label": {
+        "es": "Hallazgo en el fondo marino al sur de Dalton Island",
+        "en": "Seabed find south of Dalton Island"
+      },
+      "start": {
+        "es": "Bucea en el mar al sur de Dalton Island y explora la fosa del fondo marino.",
+        "en": "Dive in the sea south of Dalton Island and search the trench on the seabed."
+      },
+      "requirements": [
+        {
+          "kind": "item",
+          "text": {
+            "es": "Equipo de buceo",
+            "en": "Diving equipment"
+          }
+        }
+      ],
+      "name": {
+        "es": "Máquina recreativa Wizzards Ruin",
+        "en": "Wizzards Ruin arcade machine"
+      },
+      "summary": {
+        "es": "Un único comentario de usuario en el mapa de gtabase afirma que hay una máquina recreativa submarina llamada Wizzards Ruin en una fosa al sur de Dalton Island.",
+        "en": "A single user comment on the gtabase map claims an underwater arcade machine called Wizzards Ruin sits in a trench south of Dalton Island."
+      },
+      "steps": [
+        {
+          "es": "Bucea en la fosa al sur de Dalton Island y busca la máquina recreativa.",
+          "en": "Dive into the trench south of Dalton Island and look for the arcade machine."
+        }
+      ],
+      "reward": null,
+      "notes": {
+        "es": "Sin verificar: un solo comentario, sin capturas, y mis búsquedas no hallaron otra página. Existe una recreativa con ese nombre en GTA Online, así que conviene tomarlo con cautela.",
+        "en": "Unverified: one comment, no screenshots, and my searches found no other page. A cabinet with this name exists in GTA Online, so treat with caution."
+      },
+      "sources": [
+        {
+          "url": "https://www.gtabase.com/gta-6/map/?feature=easter-eggs",
+          "title": "GTA 6 Easter Eggs Map (user comments)",
+          "site": "GTABase"
+        }
+      ],
+      "aliases": [],
+      "firstSeenAt": 1795870047752,
+      "updatedAt": 1795870047752
     }
   ],
   "runs": [
+    {
+      "at": 1795870047752,
+      "added": 11,
+      "updated": 17,
+      "model": "sonnet",
+      "durationMs": 429290,
+      "focus": "the seabed and below the water surface only: sunken shipwrecks, planes, cars and boats, sea creature skeletons and carcasses (list each separate location on its own), underwater caves, ruins, statues, research stations and other structures, and anything found only by diving with scuba gear or a submarine; skip land, islands and above-water finds"
+    },
     {
       "at": 1795869231208,
       "added": 25,

@@ -22,6 +22,8 @@ export const HUB_PAGES = [
   'https://gta6map.city/secrets/references-cameos/',
   'https://en.gamerpapers.com/gta-6-hidden-details-players-found/',
   'https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-easter-eggs-and-secrets-known-clues/',
+  'https://pro-gamer.gg/gta-6-waink-locations-guide-all-31-landmarks-35-curiosities-you-wainker-trophy/',
+  'https://gtaculture.com/collectibles/gta-6-waink-locations',
   'https://www.sportsdunia.com/gaming/gta-6-easter-eggs-list',
   'https://detonated.com/gta-6-easter-eggs/',
 ];
