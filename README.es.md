@@ -117,7 +117,16 @@ Los resúmenes salen de guías públicas y siempre enlazan a ellas. Ten cuidado 
 npm run regions:update
 ```
 
-Los límites los dibujó MapGenie a mano y solo siguen aproximadamente costas y calles. Por eso el mapa los traza finos y da protagonismo a los nombres. Los nombres usan la tipografía de estilo GTA de MapGenie, que se carga desde sus servidores igual que las teselas.
+MapGenie dibujó los límites a mano y con pocos puntos, así que donde uno sigue un río se sale de las orillas. Con la copia local de las teselas (`tiles/day-v2`, ver más abajo), el script corrige esos tramos:
+
+- Lee el agua en las teselas del zoom 14, que decodifica con `magick` de ImageMagick.
+- Trata las zonas de MapGenie como bordes compartidos, de modo que zonas vecinas mantienen siempre exactamente la misma línea.
+- Cada borde que va por un río o un canal se redibuja por el centro del agua, y las uniones entre bordes se desplazan con él.
+- Un borde solo cambia si la nueva línea va casi entera por un único cauce entre orillas secas (no por marisma, bahía ni mar) y no se aleja del original.
+- Si alguna zona acabara cruzándose consigo misma o con una vecina, o cambiara mucho de tamaño, esos cambios se deshacen.
+- Tarda alrededor de un minuto.
+
+Sin las teselas se niega a sobrescribir el archivo; `--raw` guarda los límites de MapGenie tal cual y `--cache` reutiliza la última descarga. Los bordes que siguen calles o costas siguen siendo aproximados; por eso el mapa los traza finos y da protagonismo a los nombres. Los nombres usan la tipografía de estilo GTA de MapGenie, que se carga desde sus servidores igual que las teselas.
 
 ## Teselas del mapa
 
@@ -155,7 +164,7 @@ src/i18n/          textos en inglés y español, detección de idioma, formato d
 src/map/           configuración de teselas, cámara, eventos del mapa
 scripts/           plugins de Vite: carpeta local de teselas, API de anotaciones y búsqueda de easter eggs
 scripts/easter-eggs/  el script de búsqueda: lugares, instrucciones, llamadas a Claude y fusión
-scripts/regions.ts exportación de zonas (public/regions.json)
+scripts/regions/   exportación de zonas: descarga, bordes compartidos, ajuste a los ríos
 ```
 
 Hecho con React 19, Vite, MapLibre GL JS (mediante react-map-gl), zustand y @tanstack/react-virtual.

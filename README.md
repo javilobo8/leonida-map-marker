@@ -98,7 +98,16 @@ The summaries are written from public guides and always link to them. Treat *unc
 npm run regions:update
 ```
 
-The borders are hand-drawn by MapGenie and only roughly follow coasts and streets, so the map draws them thin and keeps the names prominent. Names use MapGenie's GTA-style font, loaded from their servers like the map tiles.
+MapGenie's borders are hand-drawn with few points, so where one follows a river it cuts across the banks. With the local tile mirror (`tiles/day-v2`, see below), the script fixes those:
+
+- It reads the water from the zoom-14 tiles (decoded with ImageMagick's `magick`).
+- It treats MapGenie's zones as shared borders, so neighbouring zones always keep exactly the same line.
+- Each border that runs along a river or canal is redrawn along the middle of the water, and the junctions where borders meet move with it.
+- A border is only changed if the new line runs mostly on a single channel between dry banks (not a marsh, a bay or the sea) and stays close to the original.
+- If any zone would end up crossing itself or a neighbour, or change size too much, those changes are undone.
+- It takes about a minute.
+
+Without the tiles it refuses to overwrite the file; `--raw` saves MapGenie's borders as they are, and `--cache` reuses the last download. Borders that follow roads or coasts stay approximate, so the map draws them thin and keeps the names prominent. Names use MapGenie's GTA-style font, loaded from their servers like the map tiles.
 
 ## Map tiles
 
@@ -136,7 +145,7 @@ src/i18n/          English/Spanish UI strings, locale detection, number/date for
 src/map/           tile configuration, camera helpers, map events
 scripts/           Vite plugins: local tile folder, annotations API, easter egg update endpoint
 scripts/easter-eggs/  the research script: place names, prompts, Claude runs, merging
-scripts/regions.ts the zones export (public/regions.json)
+scripts/regions/   the zones export: download, shared borders, fitting borders to rivers
 ```
 
 Built with React 19, Vite, MapLibre GL JS (via react-map-gl), zustand and @tanstack/react-virtual.
