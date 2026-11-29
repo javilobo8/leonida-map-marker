@@ -41,15 +41,21 @@ function showOnMap(map: MapLibreMap, egg: EasterEgg) {
   );
 }
 
-/** Opens an egg in the panel; from the list it also moves the map to it. */
-export function focusEgg(id: string, { fly = true } = {}) {
+/**
+ * Opens an egg in the panel; from the list it also moves the map to it.
+ * With the "in map view" filter on, the list is what's in view: moving the
+ * camera would refilter the list under the user's feet, so only an explicit
+ * "show on map" (`always`) moves it.
+ */
+export function focusEgg(id: string, { fly = true, always = false } = {}) {
   const egg = findEgg(id);
   if (!egg) return;
   const ui = useUi.getState();
   ui.selectEgg(id);
   if (!ui.eggsOnMap && egg.location) ui.setEggsOnMap(true);
   const map = getMap();
-  if (map && fly) showOnMap(map, egg);
+  const keepView = !always && ui.eggToggles.includes('inView');
+  if (map && fly && !keepView) showOnMap(map, egg);
 }
 
 /** Opens a random pending egg from the given list (other than the open one). */

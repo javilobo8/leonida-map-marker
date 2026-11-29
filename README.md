@@ -38,7 +38,7 @@ Requires Node.js 20.19+.
 npm install
 npm run dev      # development server with hot reload: http://127.0.0.1:5173
 npm start        # production build + local server (faster with many annotations)
-npm test         # unit tests: easter egg sorting and filters, discovery dates
+npm test         # unit tests (Node.js 22.18+): easter egg sorting and filters, discovery dates
 ```
 
 | Shortcut | Action |

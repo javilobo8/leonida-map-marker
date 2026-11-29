@@ -231,7 +231,7 @@ function EggDetailViewImpl({ id }: { id: string }) {
 
       {egg.location && (
         <div className="view-actions">
-          <button type="button" className="btn btn--ghost btn--block" onClick={() => focusEgg(egg.id)}>
+          <button type="button" className="btn btn--ghost btn--block" onClick={() => focusEgg(egg.id, { always: true })}>
             <CrosshairIcon width={16} height={16} />
             {t('eggs.locate')}
           </button>

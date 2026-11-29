@@ -38,7 +38,7 @@ Necesita Node.js 20.19 o superior.
 npm install
 npm run dev      # servidor de desarrollo con recarga en caliente: http://127.0.0.1:5173
 npm start        # build de producción + servidor local (más rápido con muchas anotaciones)
-npm test         # pruebas: orden y filtros de easter eggs, fechas de descubrimiento
+npm test         # pruebas (Node.js 22.18+): orden y filtros de easter eggs, fechas de descubrimiento
 ```
 
 | Atajo | Acción |
