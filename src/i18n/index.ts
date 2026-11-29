@@ -67,6 +67,19 @@ export function formatDate(ms: number, locale = useLocaleStore.getState().locale
   return cached(dateFormats, locale, () => new Intl.DateTimeFormat(locale, { dateStyle: 'medium', timeStyle: 'short' })).format(ms);
 }
 
+const dayFormats = new Map<Locale, Intl.DateTimeFormat>();
+const monthFormats = new Map<Locale, Intl.DateTimeFormat>();
+
+/** "19 nov 2026": a calendar day, no time. */
+export function formatDay(ms: number, locale = useLocaleStore.getState().locale): string {
+  return cached(dayFormats, locale, () => new Intl.DateTimeFormat(locale, { dateStyle: 'medium' })).format(ms);
+}
+
+/** "agosto de 2026". */
+export function formatMonth(ms: number, locale = useLocaleStore.getState().locale): string {
+  return cached(monthFormats, locale, () => new Intl.DateTimeFormat(locale, { month: 'long', year: 'numeric' })).format(ms);
+}
+
 /** "5 minutes ago", "yesterday"… falls back to a date after a week. */
 export function formatRelative(ms: number, locale = useLocaleStore.getState().locale, now = Date.now()): string {
   const diff = (ms - now) / 1000;

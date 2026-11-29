@@ -172,6 +172,8 @@ export function mergeEggs(
       }
       egg.sources = mergeSources(egg.sources, target.sources);
       egg.aliases = target.aliases;
+      // Worked out from the sources' pages by dates.ts, never by the model.
+      egg.discoveredAt = target.discoveredAt;
     }
     // "Confirmed" needs two different sites, whatever the model says.
     if (egg.status === 'confirmed' && new Set(egg.sources.map((source) => hostOf(source.url))).size < 2) {

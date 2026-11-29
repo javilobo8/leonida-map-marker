@@ -30,6 +30,7 @@ import { parseArgs } from 'node:util';
 import { emptyEggsDocument, parseEggsDocument, sanitizeUrl } from '../../src/eggs/schema.ts';
 import type { EasterEgg, EasterEggsDocument } from '../../src/eggs/types.ts';
 import { mergeEggs, type ModelEgg } from './merge.ts';
+import { refreshDiscoveryDates } from './dates.ts';
 import { loadPlaces } from './places.ts';
 import { THEMES } from './sources.ts';
 import {
@@ -102,11 +103,13 @@ async function readDataset(): Promise<EasterEggsDocument> {
   }
 }
 
-async function writeDataset(doc: EasterEggsDocument) {
+async function writeDataset(doc: EasterEggsDocument, { backup = true } = {}) {
   await mkdir(WORK_DIR, { recursive: true });
-  await copyFile(DATASET, join(WORK_DIR, 'easter-eggs.bak.json')).catch((err: NodeJS.ErrnoException) => {
-    if (err.code !== 'ENOENT') throw err;
-  });
+  if (backup) {
+    await copyFile(DATASET, join(WORK_DIR, 'easter-eggs.bak.json')).catch((err: NodeJS.ErrnoException) => {
+      if (err.code !== 'ENOENT') throw err;
+    });
+  }
   const tmp = join(WORK_DIR, `easter-eggs.${process.pid}.tmp`);
   await writeFile(tmp, `${JSON.stringify(doc, null, 2)}\n`, 'utf8');
   await rename(tmp, DATASET);
@@ -482,6 +485,19 @@ async function main() {
     });
     if (!args['dry-run']) await writeDataset(merged.doc);
 
+    // Dates come from the sources' own pages. Saved separately, after the
+    // research: a slow or failing site must never cost a paid run.
+    let datesLine = '';
+    if (!args['dry-run']) {
+      try {
+        const dates = await refreshDiscoveryDates(merged.doc, { workDir: WORK_DIR });
+        if (dates.changed) await writeDataset(dates.doc, { backup: false });
+        datesLine = `Fechas de descubrimiento: ${dates.dated} de ${dates.doc.eggs.length} con fecha (${dates.changed} cambiadas).`;
+      } catch (err) {
+        datesLine = `Fechas de descubrimiento sin actualizar (${(err as Error).message}); prueba con npm run eggs:dates.`;
+      }
+    }
+
     log('');
     log(
       `Búsquedas: ${run.searches} · páginas leídas: ${run.pages} · coste estimado: ${run.costUsd.toFixed(2)} USD` +
@@ -493,6 +509,7 @@ async function main() {
     // Only spoiler-free labels here: the terminal is visible to anyone.
     for (const egg of merged.added) log(`  + ${egg.label.es} (${where(egg)})`);
     for (const egg of merged.updated) log(`  ~ ${egg.label.es} (${where(egg)})`);
+    if (datesLine) log(datesLine);
     if (args['dry-run']) log('Modo de prueba: no se ha guardado nada.');
     else log(`Guardado en ${DATASET}.`);
   } finally {

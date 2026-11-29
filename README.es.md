@@ -18,6 +18,10 @@ La interfaz está en **español e inglés**. Usa el idioma de tu navegador, y pu
 - **Lista** con barra de progreso, búsqueda sin distinguir tildes (<kbd>/</kbd>), filtros por estado y categoría (también filtran el mapa) y orden.
 - **Zonas y barrios**: los nombres de condados, áreas y barrios aparecen sobre el mapa con una tipografía de estilo GTA, con más detalle cuanto más te acercas. Los bordes son discretos y la zona bajo el cursor se resalta. La barra inferior indica en qué zona estás. Se muestran u ocultan con el botón del mapa o con <kbd>Z</kbd>.
 - **Easter eggs sin spoilers**: una segunda pestaña reúne los easter eggs que ha encontrado la comunidad. De cada uno solo ves dónde empieza y qué necesitas (hora, clima, progreso de la historia…). Qué es, los pasos y la recompensa quedan tras el botón *Mostrar spoilers*. Márcalos como encontrados, fíltralos y míralos en el mapa (punto exacto o zona aproximada).
+  - **Ordénalos** con los pendientes primero, por fecha de descubrimiento (los más recientes o los primeros), por fecha en que se añadieron a la guía, por zona o por nombre. Al ordenar por fecha o por zona, la lista se divide en secciones (un día, un mes, o una zona con cuántos llevas encontrados en ella).
+  - **Nuevos desde tu última visita**: un aviso y una etiqueta *Nuevo* en lo que la guía ha añadido desde la última vez que entraste, con *Ver solo los nuevos* y *Marcar como vistos*.
+  - **Filtros rápidos**: *En la vista del mapa* (solo lo que cae en la parte del mapa que estás viendo; la lista cambia al mover el mapa), *Punto exacto*, *Sin requisitos* (puedes ir ya) y *Confirmados*. Se combinan con la búsqueda y el estado, y el mapa muestra los mismos que la lista.
+  - **Uno al azar** abre un easter egg pendiente de la lista, y la ficha tiene flechas de anterior y siguiente para recorrerla. También muestra cuándo se publicó la primera noticia de cada uno y cuándo se añadió a la guía.
 - **Importar y exportar** todas las anotaciones (y los easter eggs que hayas encontrado) en JSON.
 - **Adaptado al móvil**: en el teléfono el panel se abre como una hoja desde abajo.
 - **Rápido con miles de anotaciones**:
@@ -34,6 +38,7 @@ Necesita Node.js 20.19 o superior.
 npm install
 npm run dev      # servidor de desarrollo con recarga en caliente: http://127.0.0.1:5173
 npm start        # build de producción + servidor local (más rápido con muchas anotaciones)
+npm test         # pruebas: orden y filtros de easter eggs, fechas de descubrimiento
 ```
 
 | Atajo | Acción |
@@ -108,6 +113,14 @@ Opciones:
 | `--verbose` | Muestra cada búsqueda y cada página; destripa los easter eggs |
 
 La respuesta completa de cada búsqueda se guarda en `data/easter-eggs/runs/`.
+
+Las **fechas de descubrimiento** no las pone el modelo. Después de guardar, `eggs:update` lee la fecha de publicación que cada página de las fuentes declara sobre sí misma (etiquetas meta o JSON-LD) y fecha cada easter egg con la página más antigua que trata de ese easter egg en concreto:
+
+- no cuentan las páginas de referencia ni las que citan tres o más easter eggs: los artículos de recopilación suelen ser anteriores a casi todo lo que recogen;
+- tampoco las modificadas más de una semana después de publicarse, porque el easter egg pudo añadirse después;
+- una fecha conocida solo puede adelantarse, así que no baila de una búsqueda a otra.
+
+Así consigue fecha más o menos el 60 % de los easter eggs; el resto aparece como *sin fecha conocida* y va al final. Se puede lanzar por separado con `npm run eggs:dates` (`--refetch` vuelve a leer todas las páginas y `--reset` recalcula desde cero). Las fechas de las páginas se guardan en `data/easter-eggs/source-dates.json`.
 
 `scripts/easter-eggs/sources.ts` también le dice a la búsqueda dónde mirar:
 - las páginas que recopilan muchos easter eggs, que se releen al empezar cada búsqueda;
@@ -187,7 +200,7 @@ src/components/    panel lateral (lista, ficha, editor, easter eggs), controles,
 src/i18n/          textos en inglés y español, detección de idioma, formato de números y fechas
 src/map/           configuración de teselas, cámara, eventos del mapa
 scripts/           plugins de Vite: carpeta local de teselas, API de anotaciones y búsqueda de easter eggs
-scripts/easter-eggs/  el script de búsqueda: lugares, instrucciones, llamadas a Claude y fusión
+scripts/easter-eggs/  el script de búsqueda: lugares, instrucciones, llamadas a Claude, fusión y fechas de descubrimiento
 scripts/regions/   exportación de zonas: descarga, bordes compartidos, ajuste a los ríos
 ```
 

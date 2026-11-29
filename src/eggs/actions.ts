@@ -52,6 +52,18 @@ export function focusEgg(id: string, { fly = true } = {}) {
   if (map && fly) showOnMap(map, egg);
 }
 
+/** Opens a random pending egg from the given list (other than the open one). */
+export function openRandomEgg(eggs: readonly EasterEgg[]) {
+  const found = useAnnotations.getState().eggs;
+  const current = useUi.getState().selectedEggId;
+  const pool = eggs.filter((egg) => egg.id !== current && !foundOf(egg, found));
+  if (pool.length === 0) {
+    useUi.getState().showToast(t('eggs.randomNone'));
+    return;
+  }
+  focusEgg(pool[Math.floor(Math.random() * pool.length)].id);
+}
+
 /** Marks found under the egg's own id; unmarking also clears merged duplicates. */
 function setFound(egg: EasterEgg, found: boolean) {
   const store = useAnnotations.getState();

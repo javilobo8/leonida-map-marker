@@ -28,6 +28,7 @@ bots, and the themes that `--focus auto` rotates through.
 | Re-merge a saved run (free) | `npm run eggs:update -- --replay data/easter-eggs/runs/<file>.json` | when a run saved its answer but the merge failed |
 | Review (spoilers inside) | `npm run eggs:review` | compares with `HEAD`; `--fix-links` drops dead sources |
 | Merge a duplicate | `npm run eggs:merge -- <published-id> <new-id>` | keeps the published id, the other becomes an alias |
+| Re-date eggs (free) | `npm run eggs:dates` | when a run log says `Fechas de descubrimiento sin actualizar`; never while a pass runs |
 | Live check | see step 5 | |
 
 ## Procedure
@@ -50,6 +51,7 @@ bots, and the themes that `--focus auto` rotates through.
    - Never edit `public/easter-eggs.json` while one runs: the run overwrites it when it finishes.
    - Never use `--verbose`: it prints the searches and pages, which name the eggs.
    - Tell the owner once that a pass looks idle for several minutes by design: progress lines only show counts, so nothing gets spoiled.
+   - After saving, each pass dates the eggs from their sources' publication dates (no model, no cost). The log's `Fechas de descubrimiento:` line gives the count; if it says `sin actualizar`, run `npm run eggs:dates` once both passes are done.
 
 3. **Review and curate.** Run `npm run eggs:review` and work through each section:
    - **Integridad.**
@@ -64,6 +66,8 @@ bots, and the themes that `--focus auto` rotates through.
      - Both are NUEVO: keep the one with the exact pin, or with more different sites.
      - Same landmark but a different secret: keep both.
      - Matching summaries and shared source sites are the signal. A shared place word in the name is not.
+     - A NUEVO egg alone in its area never shows up in the area listing. Print it anyway and grep the whole dataset for its key words (place, object, character) before calling it unique.
+     - `eggs:merge` keeps the description with more different sites. If the published egg covers more than the NUEVO one (two things where the new one has one), merging would drop part of it: keep both.
    - **Spoilers.** The review checks new eggs and published eggs whose visible text changed. A flagged word that says where to look (garage, poster, radio, tower, motel room) is fine. A word that says what it is (the creature, character, film, object or reward) must go:
      - rewrite that egg's `label` (and `start` if needed) in both `es` and `en` with a small node edit of `public/easter-eggs.json`;
      - keep it short and neutral: place plus a neutral noun.

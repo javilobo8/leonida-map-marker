@@ -1,9 +1,13 @@
 import { memo, useEffect, useRef } from 'react';
 import { useUi, type EggFilter } from '../../state/ui';
+import { useAnnotations } from '../../annotations/store';
 import { useEggData, loadEggs } from '../../eggs/data';
-import { useEggCounts, useVisibleEggs } from '../../eggs/query';
-import { formatNumber, useLocale, useT } from '../../i18n';
-import { CloseIcon, EyeOffIcon, SearchIcon } from '../icons';
+import { foundOf, useEggCounts, useEggToggleCounts, useVisibleEggList } from '../../eggs/query';
+import { openRandomEgg } from '../../eggs/actions';
+import { useEggsSeen } from '../../eggs/seen';
+import type { EggGroup, EggSort, EggToggle } from '../../eggs/listing';
+import { formatDay, formatMonth, formatNumber, useLocale, useT } from '../../i18n';
+import { CloseIcon, DiceIcon, EyeOffIcon, SearchIcon, SortIcon, SparkIcon } from '../icons';
 import { EggRow } from './EggRow';
 import { EggUpdater, useUpdaterAvailable } from './EggUpdater';
 
@@ -12,6 +16,26 @@ const FILTERS = [
   { id: 'pending', labelKey: 'eggs.pending' },
   { id: 'found', labelKey: 'eggs.found' },
 ] as const satisfies readonly { id: EggFilter; labelKey: string }[];
+
+const SORTS = [
+  { id: 'pending', labelKey: 'eggs.sort.pending' },
+  { id: 'discovered', labelKey: 'eggs.sort.discovered' },
+  { id: 'discoveredOld', labelKey: 'eggs.sort.discoveredOld' },
+  { id: 'added', labelKey: 'eggs.sort.added' },
+  { id: 'zone', labelKey: 'eggs.sort.zone' },
+  { id: 'title', labelKey: 'eggs.sort.title' },
+] as const satisfies readonly { id: EggSort; labelKey: string }[];
+
+/** "New" has its own notice above, so it isn't a chip. */
+const QUICK_FILTERS = [
+  { id: 'inView', labelKey: 'eggs.toggle.inView', hintKey: 'eggs.toggle.inViewHint' },
+  { id: 'exact', labelKey: 'eggs.toggle.exact', hintKey: 'eggs.toggle.exactHint' },
+  { id: 'noReqs', labelKey: 'eggs.toggle.noReqs', hintKey: 'eggs.toggle.noReqsHint' },
+  { id: 'confirmed', labelKey: 'eggs.toggle.confirmed', hintKey: 'eggs.toggle.confirmedHint' },
+] as const satisfies readonly { id: EggToggle; labelKey: string; hintKey: string }[];
+
+const useFiltered = () =>
+  useUi((s) => s.eggSearch.trim() !== '' || s.eggFilter !== 'all' || s.eggToggles.length > 0);
 
 function EggProgress() {
   const t = useT();
@@ -111,18 +135,110 @@ function EggFilters() {
   );
 }
 
-function EggOptions({ shown }: { shown: number }) {
+/** Eggs added since the last visit: show only them, or mark them as seen. */
+function EggNews() {
+  const t = useT();
+  const { new: count } = useEggToggleCounts();
+  const showingNew = useUi((s) => s.eggToggles.includes('new'));
+  const toggle = useUi((s) => s.toggleEggToggle);
+  const markAllSeen = useEggsSeen((s) => s.markAllSeen);
+  if (count === 0) return null;
+  return (
+    <div className="egg-news" role="status">
+      <SparkIcon width={16} height={16} />
+      <span className="egg-news__text">{t('eggs.news', { n: count })}</span>
+      <span className="egg-news__actions">
+        <button type="button" className="text-btn" aria-pressed={showingNew} onClick={() => toggle('new')}>
+          {showingNew ? t('eggs.newsAll') : t('eggs.newsShow')}
+        </button>
+        <button
+          type="button"
+          className="text-btn"
+          onClick={() => {
+            toggle('new', false);
+            markAllSeen();
+          }}
+        >
+          {t('eggs.newsSeen')}
+        </button>
+      </span>
+    </div>
+  );
+}
+
+function EggQuickFilters() {
+  const t = useT();
+  const locale = useLocale();
+  const active = useUi((s) => s.eggToggles);
+  const toggle = useUi((s) => s.toggleEggToggle);
+  const counts = useEggToggleCounts();
+  return (
+    <div className="chips chips--scroll" role="group" aria-label={t('eggs.quickFilters')}>
+      {QUICK_FILTERS.map((option) => {
+        const on = active.includes(option.id);
+        return (
+          <button
+            key={option.id}
+            type="button"
+            aria-pressed={on}
+            className={on ? 'chip chip--egg is-active' : 'chip chip--egg'}
+            title={t(option.hintKey)}
+            onClick={() => toggle(option.id)}
+          >
+            {t(option.labelKey)}
+            <span className="chip__count">{formatNumber(counts[option.id], locale)}</span>
+          </button>
+        );
+      })}
+    </div>
+  );
+}
+
+function EggResults({ shown, eggs }: { shown: number; eggs: Parameters<typeof openRandomEgg>[0] }) {
+  const t = useT();
+  const sort = useUi((s) => s.eggSort);
+  const setSort = useUi((s) => s.setEggSort);
+  const filtered = useFiltered();
+  return (
+    <div className="results egg-results">
+      <span className="results__count">{filtered ? t('eggs.results', { n: shown }) : t('eggs.count', { n: shown })}</span>
+      <span className="egg-results__end">
+        <label className="sort">
+          <SortIcon width={15} height={15} />
+          <span className="sr-only">{t('eggs.sort')}</span>
+          <select value={sort} onChange={(e) => setSort(e.target.value as EggSort)}>
+            {SORTS.map((o) => (
+              <option key={o.id} value={o.id}>
+                {t(o.labelKey)}
+              </option>
+            ))}
+          </select>
+        </label>
+        <button
+          type="button"
+          className="icon-btn icon-btn--sm egg-random"
+          onClick={() => openRandomEgg(eggs)}
+          disabled={shown === 0}
+          title={t('eggs.randomHint')}
+        >
+          <DiceIcon width={17} height={17} />
+          <span className="sr-only">{t('eggs.random')}</span>
+        </button>
+      </span>
+    </div>
+  );
+}
+
+function EggOptions() {
   const t = useT();
   const eggsOnMap = useUi((s) => s.eggsOnMap);
   const setEggsOnMap = useUi((s) => s.setEggsOnMap);
   const showDebunked = useUi((s) => s.showDebunked);
   const setShowDebunked = useUi((s) => s.setShowDebunked);
   const { debunked } = useEggCounts();
-  const filtered = useUi((s) => s.eggSearch.trim() !== '' || s.eggFilter !== 'all');
 
   return (
     <div className="egg-options">
-      <span className="results__count">{filtered ? t('eggs.results', { n: shown }) : t('eggs.count', { n: shown })}</span>
       <div className="egg-options__toggles">
         {debunked > 0 && (
           <label className="switch">
@@ -141,12 +257,48 @@ function EggOptions({ shown }: { shown: number }) {
   );
 }
 
+/** Section heading: a day, a month, or a zone with its progress. Never anything about the eggs themselves. */
+function EggGroupHeading({ group }: { group: EggGroup }) {
+  const t = useT();
+  const locale = useLocale();
+  const found = useAnnotations((s) => group.eggs.filter((egg) => foundOf(egg, s.eggs)).length);
+  if (group.kind === 'all') return null;
+
+  let title: string;
+  let sub: string | null = null;
+  let hint: string | undefined;
+  if (group.kind === 'day') title = formatDay(group.time, locale);
+  else if (group.kind === 'month') title = formatMonth(group.time, locale);
+  else if (group.kind === 'zone') {
+    title = group.area;
+    sub = group.county;
+  } else if (group.kind === 'nozone') title = t('eggs.group.nozone');
+  else {
+    title = t('eggs.group.unknown');
+    hint = t('eggs.group.unknownHint');
+  }
+  const total = group.eggs.length;
+
+  return (
+    <h3 className="egg-group" title={hint}>
+      <span className="egg-group__title">{title}</span>
+      {sub && <span className="egg-group__sub">{sub}</span>}
+      <span className="egg-group__count" title={t('eggs.group.progress', { found, total })}>
+        <span className="sr-only">{t('eggs.group.progress', { found, total })}</span>
+        <span aria-hidden="true">
+          {formatNumber(found, locale)}/{formatNumber(total, locale)}
+        </span>
+      </span>
+    </h3>
+  );
+}
+
 function EggsEmpty() {
   const t = useT();
   const status = useEggData((s) => s.status);
   const total = useEggData((s) => s.doc.eggs.length);
   const updater = useUpdaterAvailable();
-  const filtered = useUi((s) => s.eggSearch.trim() !== '' || s.eggFilter !== 'all');
+  const filtered = useFiltered();
   const search = useUi((s) => s.eggSearch.trim());
 
   if (status === 'loading') return <div className="empty" aria-busy="true" />;
@@ -167,10 +319,7 @@ function EggsEmpty() {
         <button
           type="button"
           className="btn btn--ghost"
-          onClick={() => {
-            useUi.getState().setEggSearch('');
-            useUi.getState().setEggFilter('all');
-          }}
+          onClick={() => useUi.getState().clearEggFilters()}
         >
           {t('eggs.clearFilters')}
         </button>
@@ -187,7 +336,7 @@ function EggsEmpty() {
 
 function EggsViewImpl() {
   const t = useT();
-  const visible = useVisibleEggs();
+  const { eggs: visible, groups } = useVisibleEggList();
   const hasEggs = useEggData((s) => s.doc.eggs.length > 0);
 
   return (
@@ -201,9 +350,12 @@ function EggsViewImpl() {
               <EyeOffIcon width={15} height={15} />
               {t('eggs.spoilerNote')}
             </p>
+            <EggNews />
             <EggSearch />
             <EggFilters />
-            <EggOptions shown={visible.length} />
+            <EggQuickFilters />
+            <EggResults shown={visible.length} eggs={visible} />
+            <EggOptions />
           </>
         )}
       </div>
@@ -211,10 +363,15 @@ function EggsViewImpl() {
         {visible.length === 0 ? (
           <EggsEmpty />
         ) : (
-          visible.map((egg) => (
-            <div key={egg.id} className="list-item list-item--static">
-              <EggRow egg={egg} />
-            </div>
+          groups.map((group) => (
+            <section key={group.key} className="egg-section-list">
+              <EggGroupHeading group={group} />
+              {group.eggs.map((egg) => (
+                <div key={egg.id} className="list-item list-item--static">
+                  <EggRow egg={egg} />
+                </div>
+              ))}
+            </section>
           ))
         )}
       </div>

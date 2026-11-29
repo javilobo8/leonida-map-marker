@@ -7,6 +7,8 @@ import { useLocale, useT } from '../../i18n';
 import { CompleteToggle } from './CompleteToggle';
 import { AreaIcon, MapPinIcon } from '../icons';
 import { REQUIREMENT_ICON, StatusBadge, requirementKey } from './EggParts';
+import { useEggsSeen } from '../../eggs/seen';
+import { isNewEgg } from '../../eggs/listing';
 
 function MetaIcon({ Icon, label }: { Icon: ComponentType<SVGProps<SVGSVGElement>>; label: string }) {
   return (
@@ -24,6 +26,7 @@ function EggRowImpl({ egg }: { egg: EasterEgg }) {
   const found = Boolean(useEggFound(egg));
   const hovered = useUi((s) => s.hoveredEggId === egg.id);
   const selected = useUi((s) => s.selectedEggId === egg.id);
+  const isNew = useEggsSeen((s) => isNewEgg(egg, s.newSince));
   const label = text(egg.label, locale);
   const area = areaLabel(egg);
   const kinds = [...new Set(egg.requirements.map((r) => r.kind))];
@@ -57,6 +60,11 @@ function EggRowImpl({ egg }: { egg: EasterEgg }) {
             <MetaIcon key={kind} Icon={REQUIREMENT_ICON[kind]} label={t(requirementKey(kind))} />
           ))}
           <StatusBadge egg={egg} />
+          {isNew && (
+            <span className="egg-badge egg-badge--new" title={t('eggs.newHint')}>
+              {t('eggs.new')}
+            </span>
+          )}
         </span>
       </button>
     </div>

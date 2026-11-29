@@ -221,6 +221,7 @@ async function main() {
 
   log(`Total: ${doc.eggs.length} · ${count(doc.eggs, (egg) => egg.status)}`);
   log(`Posición: ${count(doc.eggs, (egg) => egg.location?.precision ?? 'ninguna')}`);
+  log(`Fecha de descubrimiento: ${doc.eggs.filter((egg) => egg.discoveredAt !== null).length} de ${doc.eggs.length} (npm run eggs:dates)`);
   log(`Respecto a ${args.since}: ${fresh.length} nuevos, ${updated.length} actualizados${base ? '' : ' (sin versión anterior en git)'}`);
   integrity(doc, rawCount, base);
 

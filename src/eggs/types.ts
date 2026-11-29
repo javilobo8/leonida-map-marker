@@ -82,9 +82,19 @@ export interface EasterEgg {
   sources: EggSource[];
   /** Ids of duplicates merged into this egg; progress saved under them still counts. */
   aliases: string[];
+  /**
+   * When it was first reported publicly: the earliest publication date among
+   * its sources that write about it specifically (see
+   * scripts/easter-eggs/dates.ts). null when no source gives a usable date.
+   */
+  discoveredAt: number | null;
+  /** When the research tool added it to this guide. */
   firstSeenAt: number;
   updatedAt: number;
 }
+
+/** Nothing about GTA VI was public before its first trailer (December 2023). */
+export const EARLIEST_DISCOVERY = Date.UTC(2023, 11, 1);
 
 export interface EggRun {
   at: number;

@@ -1,6 +1,7 @@
 import { create } from 'zustand';
 import type { MapLayerId } from '../map/config';
 import { DEFAULT_CATEGORY, type CategoryId } from '../annotations/types';
+import { EGG_SORTS, type EggSort, type EggToggle } from '../eggs/listing';
 
 export type StatusFilter = 'all' | 'pending' | 'completed';
 export type PanelTab = 'annotations' | 'eggs';
@@ -52,6 +53,9 @@ interface UiState {
   hoveredEggId: string | null;
   eggSearch: string;
   eggFilter: EggFilter;
+  eggSort: EggSort;
+  /** Quick filters, all of which must pass. */
+  eggToggles: EggToggle[];
   /** Also list eggs shown to be fake. */
   showDebunked: boolean;
   eggsOnMap: boolean;
@@ -86,6 +90,9 @@ interface UiState {
   setHoveredEgg: (id: string | null) => void;
   setEggSearch: (search: string) => void;
   setEggFilter: (filter: EggFilter) => void;
+  setEggSort: (sort: EggSort) => void;
+  toggleEggToggle: (toggle: EggToggle, on?: boolean) => void;
+  clearEggFilters: () => void;
   setShowDebunked: (show: boolean) => void;
   setEggsOnMap: (show: boolean) => void;
   setRegionsOnMap: (show: boolean) => void;
@@ -101,6 +108,7 @@ interface Prefs {
   tab: PanelTab;
   eggsOnMap: boolean;
   regionsOnMap: boolean;
+  eggSort: EggSort;
 }
 
 function readPrefs(): Partial<Prefs> {
@@ -113,6 +121,7 @@ function readPrefs(): Partial<Prefs> {
       tab: raw.tab === 'eggs' ? 'eggs' : 'annotations',
       eggsOnMap: typeof raw.eggsOnMap === 'boolean' ? raw.eggsOnMap : undefined,
       regionsOnMap: typeof raw.regionsOnMap === 'boolean' ? raw.regionsOnMap : undefined,
+      eggSort: EGG_SORTS.includes(raw.eggSort as EggSort) ? raw.eggSort : undefined,
     };
   } catch {
     return {};
@@ -143,6 +152,8 @@ export const useUi = create<UiState>()((set, get) => ({
   hoveredEggId: null,
   eggSearch: '',
   eggFilter: 'all',
+  eggSort: prefs.eggSort ?? 'pending',
+  eggToggles: [],
   showDebunked: false,
   eggsOnMap: prefs.eggsOnMap ?? true,
   regionsOnMap: prefs.regionsOnMap ?? true,
@@ -215,6 +226,14 @@ export const useUi = create<UiState>()((set, get) => ({
   },
   setEggSearch: (eggSearch) => set({ eggSearch }),
   setEggFilter: (eggFilter) => set({ eggFilter }),
+  setEggSort: (eggSort) => set({ eggSort }),
+  toggleEggToggle: (toggle, on) => {
+    const current = get().eggToggles;
+    const active = on ?? !current.includes(toggle);
+    if (active === current.includes(toggle)) return;
+    set({ eggToggles: active ? [...current, toggle] : current.filter((t) => t !== toggle) });
+  },
+  clearEggFilters: () => set({ eggSearch: '', eggFilter: 'all', eggToggles: [] }),
   setShowDebunked: (showDebunked) => set({ showDebunked }),
   setEggsOnMap: (eggsOnMap) => set({ eggsOnMap }),
   setRegionsOnMap: (regionsOnMap) => set({ regionsOnMap }),
@@ -236,7 +255,8 @@ useUi.subscribe((state, prev) => {
     state.sort === prev.sort &&
     state.tab === prev.tab &&
     state.eggsOnMap === prev.eggsOnMap &&
-    state.regionsOnMap === prev.regionsOnMap
+    state.regionsOnMap === prev.regionsOnMap &&
+    state.eggSort === prev.eggSort
   ) {
     return;
   }
@@ -248,6 +268,7 @@ useUi.subscribe((state, prev) => {
       tab: state.tab,
       eggsOnMap: state.eggsOnMap,
       regionsOnMap: state.regionsOnMap,
+      eggSort: state.eggSort,
     };
     localStorage.setItem(PREFS_KEY, JSON.stringify(next));
   } catch {

@@ -18,6 +18,10 @@ The interface is available in **English and Spanish**. It follows your browser l
 - **List** with a progress bar, accent-insensitive search (<kbd>/</kbd>), status and category filters (also applied to the map), and sorting.
 - **Zones and neighbourhoods**: county, area and neighbourhood names on top of the map in a GTA-style typeface, more detail as you zoom in, with soft borders and the zone under the cursor highlighted. The status bar tells you which zone you're in. Toggle them with the map button or <kbd>Z</kbd>.
 - **Easter eggs without spoilers**: a second tab lists the easter eggs players have found, showing only where each one starts and what you need (time, weather, story progress…). What it is, the steps and the reward stay behind a *Show spoilers* button. Mark them as found, filter, and see them on the map (exact spot, or the approximate area).
+  - **Sort** pending first, by discovery date (newest or earliest first), by date added to the guide, by zone or by name. Date and zone sorts split the list into sections (a day, a month, or a zone with how many you've found there).
+  - **New since your last visit**: a notice and a *New* badge on what the guide added since you were last here, with *Show only new* and *Mark as seen*.
+  - **Quick filters**: *In map view* (only what's in the part of the map you're looking at; the list follows as you move the map), *Exact spot*, *No requirements* (you can go now) and *Confirmed*. They combine with search and status, and the map shows the same eggs as the list.
+  - **Pick one** opens a random pending egg from the list, and the detail view has previous/next arrows to step through the list. It also shows when each egg was first reported and when it was added to the guide.
 - **Import/export** of all annotations (and your found easter eggs) as JSON.
 - **Responsive**: on phones the panel becomes a bottom sheet.
 - **Fast with thousands of annotations**:
@@ -34,6 +38,7 @@ Requires Node.js 20.19+.
 npm install
 npm run dev      # development server with hot reload: http://127.0.0.1:5173
 npm start        # production build + local server (faster with many annotations)
+npm test         # unit tests: easter egg sorting and filters, discovery dates
 ```
 
 | Shortcut | Action |
@@ -87,6 +92,14 @@ How it works:
 - A run takes about 5–15 minutes and, with the default model, costs a few dollars at API list prices (the terminal shows the estimate). With a Claude subscription it counts toward your plan's usage instead. When the budget runs out, the remaining candidates are left for the next run.
 
 Options: `--focus auto` (dig into the kind of easter egg searched least recently; the themes live in `scripts/easter-eggs/sources.ts`), `--focus "references to films and TV"` (any theme you like), `--model opus` (more thorough, slower), `--budget 6` (spending cap per run in USD, default 10), `--parallel 4`, `--dry-run`, `--replay data/easter-eggs/runs/<file>.json` (merge a saved run again), `--refresh-places`, `--verbose` (prints every search and page, which spoils the eggs). Each run's raw answer is saved in `data/easter-eggs/runs/`.
+
+**Discovery dates** don't come from the model. After saving, `eggs:update` reads the publication date that each source page declares about itself (meta tags or JSON-LD) and dates each egg by the earliest page that is about that egg:
+
+- hub pages, and pages cited by three or more eggs, don't count: list articles are usually older than most of what they list;
+- neither do pages modified more than a week after publishing, since the egg may have been added later;
+- a known date only ever moves earlier, so dates don't jump around between runs.
+
+About 60% of the eggs get a date this way; the rest show *date unknown* and sort last. Run it on its own with `npm run eggs:dates` (`--refetch` reads every page again, `--reset` recomputes from scratch). Page dates are cached in `data/easter-eggs/source-dates.json`.
 
 `scripts/easter-eggs/sources.ts` also tells the research where to look:
 - the hub pages that list many eggs, which every run re-reads first;
@@ -162,7 +175,7 @@ src/components/    side panel (list, detail, editor, easter eggs), map controls,
 src/i18n/          English/Spanish UI strings, locale detection, number/date formatting
 src/map/           tile configuration, camera helpers, map events
 scripts/           Vite plugins: local tile folder, annotations API, easter egg update endpoint
-scripts/easter-eggs/  the research script: place names, prompts, Claude runs, merging
+scripts/easter-eggs/  the research script: place names, prompts, Claude runs, merging, discovery dates
 scripts/regions/   the zones export: download, shared borders, fitting borders to rivers
 ```
 

@@ -274,3 +274,26 @@ export const ZonesIcon = (p: IconProps) => (
     <path d="M8.5 4.5v13M15.5 7v13" strokeDasharray="2.5 2" />
   </svg>
 );
+
+export const ChevronRightIcon = (p: IconProps) => (
+  <svg {...base(p)}>
+    <path d="m9 18 6-6-6-6" />
+  </svg>
+);
+
+export const DiceIcon = (p: IconProps) => (
+  <svg {...base(p)}>
+    <rect x="3.5" y="3.5" width="17" height="17" rx="3.5" />
+    <circle cx="8.5" cy="8.5" r="1.1" fill="currentColor" stroke="none" />
+    <circle cx="15.5" cy="8.5" r="1.1" fill="currentColor" stroke="none" />
+    <circle cx="12" cy="12" r="1.1" fill="currentColor" stroke="none" />
+    <circle cx="8.5" cy="15.5" r="1.1" fill="currentColor" stroke="none" />
+    <circle cx="15.5" cy="15.5" r="1.1" fill="currentColor" stroke="none" />
+  </svg>
+);
+
+export const SparkIcon = (p: IconProps) => (
+  <svg {...base(p)}>
+    <path d="M12 3.5 13.8 9a1 1 0 0 0 .6.6l5.1 1.9-5.1 1.9a1 1 0 0 0-.6.6L12 19.5 10.2 14a1 1 0 0 0-.6-.6l-5.1-1.9 5.1-1.9a1 1 0 0 0 .6-.6z" />
+  </svg>
+);

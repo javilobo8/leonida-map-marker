@@ -3,6 +3,7 @@
  * update script. No DOM or Node APIs in here.
  */
 import {
+  EARLIEST_DISCOVERY,
   EGG_STATUSES,
   MAX_RUNS,
   MAX_SOURCES,
@@ -78,6 +79,12 @@ function sanitizeRequirements(value: unknown): EggRequirement[] {
   return out;
 }
 
+/** A plausible "first reported" date: after the first trailer, not in the future. */
+export function sanitizeDiscoveredAt(value: unknown, now = Date.now()): number | null {
+  if (!isNumber(value)) return null;
+  return value >= EARLIEST_DISCOVERY && value <= now + 86_400_000 ? value : null;
+}
+
 function sanitizeLocation(value: unknown): EggLocation | null {
   if (!isObject(value) || !isNumber(value.lat) || !isNumber(value.lng)) return null;
   if (Math.abs(value.lat) > 85 || Math.abs(value.lng) > 180) return null;
@@ -117,6 +124,7 @@ export function sanitizeEgg(value: unknown, now = Date.now()): EasterEgg | null 
     aliases: Array.isArray(value.aliases)
       ? value.aliases.map((alias) => text(alias, 80)).filter((alias) => alias && alias !== id).slice(0, 10)
       : [],
+    discoveredAt: sanitizeDiscoveredAt(value.discoveredAt, now),
     firstSeenAt,
     updatedAt: isNumber(value.updatedAt) ? value.updatedAt : firstSeenAt,
   };

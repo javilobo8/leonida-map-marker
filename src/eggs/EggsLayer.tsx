@@ -5,7 +5,8 @@ import type { Feature, FeatureCollection, Point, Polygon } from 'geojson';
 import { useAnnotations } from '../annotations/store';
 import { useUi } from '../state/ui';
 import { useLocale } from '../i18n';
-import { useEggs, text, areaLabel, foundOf } from './query';
+import { useEggs, text, areaLabel, foundOf, useMapEggIds } from './query';
+import { trackEggViewport } from './viewport';
 import { addAllEggImages, addEggImage, eggImageId, EGG_GOLD } from './eggImages';
 import type { EggProgress } from '../annotations/types';
 import type { EasterEgg } from './types';
@@ -139,7 +140,8 @@ function EggsLayerImpl() {
   const { current: mapRef } = useMap();
   const eggs = usePlacedEggs();
   const found = useAnnotations((s) => s.eggs);
-  const filter = useUi((s) => s.eggFilter);
+  // The pins mirror what the panel lists (search, status and quick filters).
+  const listedIds = useMapEggIds();
   const visible = useUi((s) => s.eggsOnMap);
   const selectedId = useUi((s) => s.selectedEggId);
   const hoveredId = useUi((s) => s.hoveredEggId);
@@ -150,11 +152,10 @@ function EggsLayerImpl() {
   const areas = useMemo(() => toAreas(eggs), [eggs]);
   const visibility = visible ? 'visible' : 'none';
 
-  const statusFilter = useMemo<FilterSpecification>(() => {
-    if (filter === 'pending') return ['!', ['get', 'found']];
-    if (filter === 'found') return ['get', 'found'];
-    return true as unknown as FilterSpecification;
-  }, [filter]);
+  const statusFilter = useMemo<FilterSpecification>(
+    () => (listedIds ? ['in', ['get', 'id'], ['literal', listedIds]] : true) as FilterSpecification,
+    [listedIds],
+  );
 
   const pinFilter = useMemo<FilterSpecification>(
     () => (selectedId ? ['all', statusFilter, ['!=', ['get', 'id'], selectedId]] : statusFilter) as FilterSpecification,
@@ -193,7 +194,9 @@ function EggsLayerImpl() {
       map.on('mousemove', layer, onMove);
       map.on('mouseleave', layer, onLeave);
     }
+    const untrack = trackEggViewport(map);
     return () => {
+      untrack();
       map.off('styleimagemissing', onMissing);
       for (const layer of EGG_INTERACTIVE_LAYERS) {
         map.off('mousemove', layer, onMove);

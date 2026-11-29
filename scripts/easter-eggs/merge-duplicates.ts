@@ -5,10 +5,10 @@
  *   npm run eggs:merge -- <keep-id> <duplicate-id>
  *
  * The kept egg takes the better-sourced description of the two (more
- * different sites), all sources of both, the earliest "first seen" date and
- * the best map position. The duplicate's id becomes an alias, so anyone who
- * had marked it as found keeps that progress, and a later update that finds
- * it again lands on the kept egg.
+ * different sites), all sources of both, the earliest "first seen" and
+ * discovery dates, and the best map position. The duplicate's id becomes an
+ * alias, so anyone who had marked it as found keeps that progress, and a
+ * later update that finds it again lands on the kept egg.
  */
 import { readFile, rename, writeFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
@@ -21,6 +21,7 @@ const DATASET = resolve(ROOT, process.env.EGGS_DATASET ?? 'public/easter-eggs.js
 
 const sites = (egg: EasterEgg) => new Set(egg.sources.map((s) => new URL(s.url).hostname.replace(/^www\./, ''))).size;
 const rank = (egg: EasterEgg) => (!egg.location ? 0 : egg.location.precision === 'area' ? 1 : 2);
+const earliest = (a: number | null, b: number | null) => (a === null ? b : b === null ? a : Math.min(a, b));
 
 async function main() {
   const [keepId, dropId] = process.argv.slice(2);
@@ -43,6 +44,7 @@ async function main() {
       .filter((s) => !seen.has(s.url) && Boolean(seen.add(s.url)))
       .slice(0, MAX_SOURCES),
     aliases: [...new Set([...keep.aliases, drop.id, ...drop.aliases])].filter((id) => id !== keep.id),
+    discoveredAt: earliest(keep.discoveredAt, drop.discoveredAt),
     firstSeenAt: Math.min(keep.firstSeenAt, drop.firstSeenAt),
     updatedAt: Date.now(),
   };

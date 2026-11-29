@@ -1,11 +1,20 @@
 import { memo, useEffect, useRef } from 'react';
 import { useUi } from '../../state/ui';
 import { useAnnotations } from '../../annotations/store';
-import { foundOf, text, useEgg } from '../../eggs/query';
+import { foundOf, text, useEgg, useVisibleEggs } from '../../eggs/query';
 import { focusEgg, toggleEggFound } from '../../eggs/actions';
 import type { EasterEgg } from '../../eggs/types';
-import { formatDate, useLocale, useT } from '../../i18n';
-import { ArrowLeftIcon, CheckIcon, CrosshairIcon, ExternalIcon, EyeIcon, EyeOffIcon } from '../icons';
+import { formatDate, formatDay, useLocale, useT } from '../../i18n';
+import {
+  ArrowLeftIcon,
+  CheckIcon,
+  ChevronLeftIcon,
+  ChevronRightIcon,
+  CrosshairIcon,
+  ExternalIcon,
+  EyeIcon,
+  EyeOffIcon,
+} from '../icons';
 import { LocationBadge, REQUIREMENT_ICON, StatusBadge, requirementKey } from './EggParts';
 
 /** Everything that gives the egg away, behind one deliberate click. */
@@ -86,6 +95,42 @@ function SpoilerVault({ egg }: { egg: EasterEgg }) {
   );
 }
 
+/** Previous / next egg in the list as it is sorted and filtered right now. */
+function EggPager({ id }: { id: string }) {
+  const t = useT();
+  const list = useVisibleEggs();
+  const index = list.findIndex((egg) => egg.id === id);
+  // Opened from the map while the filters hide it: nothing to step through.
+  if (index === -1 || list.length < 2) return null;
+  const prev = list[index - 1];
+  const next = list[index + 1];
+  return (
+    <div className="egg-pager">
+      <button
+        type="button"
+        className="icon-btn icon-btn--sm"
+        disabled={!prev}
+        onClick={() => prev && focusEgg(prev.id)}
+        title={t('eggs.prev')}
+      >
+        <ChevronLeftIcon width={17} height={17} />
+        <span className="sr-only">{t('eggs.prev')}</span>
+      </button>
+      <span className="egg-pager__pos">{t('eggs.position', { n: index + 1, total: list.length })}</span>
+      <button
+        type="button"
+        className="icon-btn icon-btn--sm"
+        disabled={!next}
+        onClick={() => next && focusEgg(next.id)}
+        title={t('eggs.next')}
+      >
+        <ChevronRightIcon width={17} height={17} />
+        <span className="sr-only">{t('eggs.next')}</span>
+      </button>
+    </div>
+  );
+}
+
 function EggDetailViewImpl({ id }: { id: string }) {
   const t = useT();
   const locale = useLocale();
@@ -110,6 +155,7 @@ function EggDetailViewImpl({ id }: { id: string }) {
           <ArrowLeftIcon width={17} height={17} />
           {t('eggs.back')}
         </button>
+        <EggPager id={id} />
       </div>
 
       <div className="detail egg-detail">
@@ -172,8 +218,14 @@ function EggDetailViewImpl({ id }: { id: string }) {
         {!revealed && egg.sources.length > 0 && (
           <p className="egg-detail__sources">{t('eggs.sourcesSummary', { n: egg.sources.length, sites })}</p>
         )}
-        <p className="egg-detail__updated">
-          {t('eggs.updated', { date: formatDate(egg.updatedAt, locale) })}
+        <p className="egg-detail__dates">
+          <span title={t('eggs.discoveredHint')}>
+            {egg.discoveredAt !== null
+              ? t('eggs.discovered', { date: formatDay(egg.discoveredAt, locale) })
+              : t('eggs.discoveredUnknown')}
+          </span>
+          <span>{t('eggs.added', { date: formatDay(egg.firstSeenAt, locale) })}</span>
+          <span>{t('eggs.updated', { date: formatDate(egg.updatedAt, locale) })}</span>
         </p>
       </div>
 
