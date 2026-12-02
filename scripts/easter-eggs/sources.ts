@@ -28,6 +28,11 @@ export const HUB_PAGES = [
   'https://detonated.com/gta-6-easter-eggs/',
   'https://www.gta-companion.com/guides/garage-codes',
   'https://www.powerpyx.com/?p=374049',
+  'https://www.gtabase.com/gta-6/map/?feature=easter-eggs',
+  'https://gta6bugs.com/collectibles/waink-locations',
+  'https://duuro.net/blog/gta-6-waink-locations',
+  'https://www.powerpyx.com/gta-6-all-curiosities-scan-locations/',
+  'https://beebom.com/gta-6-cameos/',
 ];
 
 /** Sites that publish fetchable per-egg guides; good for confirming one egg. */
@@ -73,6 +78,16 @@ export const BLOCKED_SITES = [
   'soapcentral.com',
   'imfdb.org',
   'mensjournal.com',
+  'gtaforums.com',
+  'fandom.com',
+  'xboxachievements.com',
+  'alcasthq.com',
+  'raiderking.com',
+  'bloody-disgusting.com',
+  'egamersworld.com',
+  'bloodyelbow.com',
+  'billboard.com',
+  'x.com',
 ];
 
 /**
